@@ -1,14 +1,4 @@
 {
- "ships": {
-  "232032735": {
-   "anchor_start": null,
-   "arrival": "2026-11-26T23:20:33Z",
-   "before_log": false,
-   "first_seen": "2026-11-26T23:20:40Z",
-   "imo": 9312717,
-   "name": "CELTIC PIONEER",
-   "shipType": 70
-  }
- },
+ "ships": {},
  "started": "2026-11-24T12:38:47Z"
 }

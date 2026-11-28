@@ -1,6 +1,17 @@
 [
  {
   "anchor_start": null,
+  "arrival": "2026-11-26T23:20:33Z",
+  "before_log": false,
+  "departure": "2026-11-28T13:10:42Z",
+  "hours_at_quay": 37.8,
+  "hours_waiting": null,
+  "imo": 9312717,
+  "mmsi": "232032735",
+  "name": "CELTIC PIONEER"
+ },
+ {
+  "anchor_start": null,
   "arrival": null,
   "before_log": true,
   "departure": "2026-11-28T08:31:03Z",
