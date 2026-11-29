@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistik anlöp, Hargshamn</title>
+<style>
+  :root { --navy:#0B1F33; --cyan:#2BA8E0; --blue:#0A629E; --ink:#1F2933; --muted:#52606D; --line:#D9E2EC; --bg:#F4F7FA; --wait:#E8A33D; }
+  * { box-sizing:border-box; min-width:0; }
+  body { margin:0; font-family:Arial, Helvetica, sans-serif; color:var(--ink); background:var(--bg); }
+  .top { background:#fff; text-align:center; padding:10px 0 8px; border-bottom:1px solid var(--line); }
+  .top img { height:52px; }
+  header { background:linear-gradient(135deg,#0E2A47,#0B1F33 60%,#07131F); color:#fff; padding:14px 18px 16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  header .t1 { font-size:11px; letter-spacing:.18em; color:var(--cyan); font-weight:bold; text-transform:uppercase; }
+  header .t2 { font-size:22px; font-weight:bold; margin-top:2px; }
+  header a { margin-left:auto; color:#fff; font-size:12px; border:1px solid #2BA8E0; border-radius:4px; padding:5px 9px; text-decoration:none; white-space:nowrap; }
+  main { padding:14px; max-width:1100px; margin:0 auto; }
+  .bar { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:12px; }
+  select, .btn { font:inherit; font-size:14px; padding:9px 12px; border-radius:6px; border:1px solid var(--line); background:#fff; color:var(--ink); min-height:40px; }
+  .btn { cursor:pointer; background:var(--navy); color:#fff; border-color:var(--navy); font-weight:bold; }
+  .btn.alt { background:#fff; color:var(--blue); border-color:var(--blue); }
+  .btn:disabled { opacity:.5; cursor:default; }
+  .sp { flex:1; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:14px; }
+  .kpi { background:#fff; border-left:4px solid var(--blue); border-radius:4px; padding:10px 12px; }
+  .kpi small { display:block; font-size:10px; letter-spacing:.1em; color:var(--muted); font-weight:bold; text-transform:uppercase; }
+  .kpi b { display:block; font-size:24px; color:var(--navy); margin:2px 0; white-space:nowrap; }
+  .kpi i { font-style:normal; font-size:11px; color:var(--muted); }
+  .kpi i.good { color:#2E7D32; } .kpi i.bad { color:#C0392B; }
+  h2 { font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--blue); margin:18px 0 8px; }
+  .box { background:#fff; border:1px solid var(--line); border-radius:6px; padding:14px; }
+  .chart { position:relative; height:200px; display:flex; align-items:flex-end; gap:4px; border-bottom:1px solid var(--line); margin:4px 0 26px; }
+  .chart .c { flex:1; position:relative; display:flex; flex-direction:column-reverse; min-width:6px; max-width:48px; }
+  .chart .q { border-radius:0 0 0 0; } .chart .w { background:repeating-linear-gradient(45deg,var(--wait),var(--wait) 3px,#F6D6A0 3px,#F6D6A0 6px); border-radius:3px 3px 0 0; }
+  .chart .c .q:last-child { border-radius:3px 3px 0 0; }
+  .chart .c span { position:absolute; bottom:-19px; left:50%; transform:translateX(-50%); font-size:10px; color:var(--muted); white-space:nowrap; }
+  .chart .med { position:absolute; left:0; right:0; border-top:2px dashed var(--navy); pointer-events:none; }
+  .chart .med em { position:absolute; right:0; top:-17px; font-style:normal; font-size:11px; background:#fff; padding:0 4px; color:var(--navy); }
+  .chart .ax { position:absolute; left:0; font-size:10px; color:var(--muted); transform:translateY(50%); }
+  .lg { display:flex; gap:14px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+  .lg i { display:inline-block; width:11px; height:11px; border-radius:2px; margin-right:5px; vertical-align:-1px; }
+  .occ { display:grid; grid-template-columns:minmax(0,170px) 1fr 48px; gap:8px 10px; align-items:center; font-size:13px; }
+  .occ .t { background:var(--bg); height:12px; border-radius:6px; overflow:hidden; }
+  .occ .t i { display:block; height:100%; border-radius:6px; }
+  .occ b { text-align:right; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th { background:var(--navy); color:#fff; text-align:left; padding:7px 8px; font-size:10px; letter-spacing:.08em; text-transform:uppercase; }
+  td { padding:7px 8px; border-bottom:1px solid var(--line); }
+  td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .scroll { overflow-x:auto; }
+  .empty { padding:30px 10px; text-align:center; color:var(--muted); }
+  .note { font-size:12px; color:var(--muted); margin-top:16px; line-height:1.5; }
+  .ok { color:#2E7D32; } .late { color:#C0392B; }
+  @media (max-width:600px) {
+    header .t2 { font-size:18px; }
+    .occ { grid-template-columns:110px 1fr 42px; font-size:12px; }
+    .hide-m { display:none; }
+    table { font-size:12px; } td, th { padding:6px 5px; }
+  }
+  /* pdf-läge: fast bredd och utan knappar */
+  .pdf { width:760px; background:#fff; padding:0; }
+  .pdf .bar, .pdf .noprint { display:none !important; }
+  .pdf .box { border:none; padding:6px 0; }
+  .pdf .rephead { display:flex !important; }
+  .rephead { display:none; align-items:center; gap:14px; border-bottom:3px solid var(--navy); padding-bottom:10px; margin-bottom:14px; }
+  .rephead img { height:46px; } .rephead .r { margin-left:auto; text-align:right; font-size:11px; color:var(--muted); }
+  .rephead h1 { margin:0; font-size:18px; color:var(--navy); }
+  .pdf tr { page-break-inside:avoid; }
+</style>
+</head>
+<body>
+<div class="top"><img src="logo.png" alt="Hargs Hamn"></div>
+<header>
+  <div><div class="t1">Hargs Hamn KMA</div><div class="t2">Statistik anlöp</div></div>
+  <a href="./">Fartyg i hamnen</a>
+</header>
+<main>
+  <div class="bar">
+    <label for="per" class="hide-m" style="font-size:13px;color:var(--muted)">Period</label>
+    <select id="per" aria-label="Period"></select>
+    <span class="sp"></span>
+    <button class="btn alt" id="xls" disabled>Excel</button>
+    <button class="btn" id="pdf" disabled>Exportera PDF</button>
+  </div>
+  <div id="rep">
+    <div class="rephead"><img src="logo.png" alt=""><div><h1>Anlöp i Hargshamn</h1><div id="rpPer" style="font-size:13px"></div></div><div class="r">Rapport från KMA-appen<br><span id="rpDate"></span></div></div>
+    <div class="kpis" id="kpis"></div>
+    <h2>Tid i hamn per anlöp (timmar)</h2>
+    <div class="box"><div id="chart"></div>
+      <div class="lg"><span><i style="background:#0A629E"></i>Kaj 4 Stora kajen</span><span><i style="background:#2BA8E0"></i>Kaj 5 Nya Västra kajen</span><span><i style="background:#8A9BAD"></i>Kaj okänd</span><span><i style="background:repeating-linear-gradient(45deg,#E8A33D,#E8A33D 3px,#F6D6A0 3px,#F6D6A0 6px)"></i>Väntan på redden</span><span>– – Median vid kaj</span></div>
+    </div>
+    <h2>Kajbeläggning</h2>
+    <div class="box"><div class="occ" id="occ"></div></div>
+    <h2>Alla anlöp</h2>
+    <div class="box scroll"><table><thead><tr><th>Ankom</th><th class="hide-m">Avgick</th><th>Fartyg</th><th>Kaj</th><th class="n">Väntan</th><th class="n">Vid kaj</th><th class="n">Lots in</th></tr></thead><tbody id="tb"></tbody></table></div>
+    <div class="note" id="note"></div>
+  </div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+{
+const TZ = { timeZone:'Europe/Stockholm' };
+const KC = { 4:'#0A629E', 5:'#2BA8E0' }, KN = { 4:'Stora kajen', 5:'Nya Västra kajen' };
+const MON = ['januari','februari','mars','april','maj','juni','juli','augusti','september','oktober','november','december'];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[c]);
+const parts = d => Object.fromEntries(new Intl.DateTimeFormat('sv-SE', { ...TZ, year:'2-digit', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23' }).formatToParts(new Date(d)).map(x => [x.type, x.value]));
+const fmt = d => { if (!d) return ''; const p = parts(d); return p.year+'-'+p.month+'-'+p.day+' '+p.hour+':'+p.minute; };
+const num = (x, dec = 1) => x == null ? '–' : (Math.round(x * 10 ** dec) / 10 ** dec).toLocaleString('sv-SE', { minimumFractionDigits:0, maximumFractionDigits:dec });
+const median = a => { const s = a.filter(x => x != null).sort((x, y) => x - y); if (!s.length) return null; const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+const ym = d => { const p = parts(d); return 2000 + +p.year + '-' + p.month; };
+// periodens start och slut i svensk tid (UTC-tider räknas fram med månadens offset)
+const local = (y, m) => { const g = new Date(Date.UTC(y, m, 1)); const off = +new Intl.DateTimeFormat('sv-SE', { ...TZ, hour:'2-digit', hourCycle:'h23' }).format(g); return new Date(g.getTime() - off * 3600e3); };
+let DATA = [], CUR = null;
+
+function periods() {
+  const now = new Date(), months = new Set(DATA.map(a => ym(a.arrival)));
+  months.add(ym(now));
+  const out = [];
+  [...months].sort().reverse().forEach(k => { const [y, m] = k.split('-').map(Number); out.push({ id:'m'+k, label:MON[m - 1][0].toUpperCase() + MON[m - 1].slice(1)+' '+y, from:local(y, m - 1), to:local(y, m), len:'m', y, m }); });
+  const qs = new Set(out.map(p => p.y + '-' + Math.ceil(p.m / 3)));
+  [...qs].sort().reverse().forEach(k => { const [y, q] = k.split('-').map(Number); out.push({ id:'q'+k, label:'Kvartal '+q+' '+y, from:local(y, (q - 1) * 3), to:local(y, q * 3), len:'q', y, q }); });
+  [...new Set(out.map(p => p.y))].sort().reverse().forEach(y => out.push({ id:'y'+y, label:'Hela '+y, from:local(y, 0), to:local(y + 1, 0), len:'y', y }));
+  return out;
+}
+function prevOf(p) {
+  if (p.len === 'm') { const d = new Date(p.from); const y = p.m === 1 ? p.y - 1 : p.y, m = p.m === 1 ? 12 : p.m - 1; return { from:local(y, m - 1), to:local(y, m), name:MON[m - 1] }; }
+  if (p.len === 'q') { const y = p.q === 1 ? p.y - 1 : p.y, q = p.q === 1 ? 4 : p.q - 1; return { from:local(y, (q - 1) * 3), to:local(y, q * 3), name:'kv '+q }; }
+  return { from:local(p.y - 1, 0), to:local(p.y, 0), name:String(p.y - 1) };
+}
+const inPer = (a, p) => { const t = new Date(a.arrival); return t >= p.from && t < p.to; };
+const wait = a => a.hours_waiting || 0;
+const lotsDelay = a => a.lots_in_planned && a.lots_in_started ? (new Date(a.lots_in_started) - new Date(a.lots_in_planned)) / 3600e3 : null;
+function kpi(list) {
+  const lots = list.map(lotsDelay).filter(x => x != null);
+  return { n:list.length, quay:median(list.map(a => a.hours_at_quay)), wait:median(list.map(wait)),
+    nowait: list.length ? list.filter(a => !wait(a)).length / list.length : null,
+    lots: lots.length ? lots.filter(d => d <= 1).length / lots.length : null };
+}
+function delta(cur, prev, unit, betterLow, pct) {
+  if (cur == null || prev == null) return '<i>inget att jämföra med</i>';
+  const d = cur - prev; if (Math.abs(d) < 1e-9) return '<i>oförändrat</i>';
+  const good = betterLow ? d < 0 : d > 0;
+  return '<i class="'+(good ? 'good' : 'bad')+'">'+(d > 0 ? '▲ ' : '▼ ')+(pct ? num(Math.abs(d) * 100, 0)+' procentenheter' : num(Math.abs(d))+unit)+'</i>';
+}
+
+function render() {
+  const p = CUR, list = DATA.filter(a => inPer(a, p)), pv = prevOf(p), prev = DATA.filter(a => inPer(a, pv));
+  const k = kpi(list), kp = kpi(prev);
+  // ingen jämförelse om föregående period ligger före loggstart
+  const noPrev = !DATA.length || pv.to <= new Date(DATA[0].arrival);
+  if (noPrev) Object.keys(kp).forEach(x => kp[x] = null);
+  document.getElementById('rpPer').textContent = p.label;
+  document.getElementById('kpis').innerHTML =
+    '<div class="kpi"><small>Anlöp</small><b>'+k.n+'</b>'+(noPrev ? '<i>inget att jämföra med</i>' : '<i>'+(k.n - kp.n >= 0 ? '▲ ' : '▼ ')+Math.abs(k.n - kp.n)+' mot '+pv.name+'</i>')+'</div>'
+    + '<div class="kpi"><small>Median vid kaj</small><b>'+num(k.quay)+' tim</b>'+delta(k.quay, kp.quay, ' tim', true)+'</div>'
+    + '<div class="kpi"><small>Median väntan på redden</small><b>'+num(k.wait)+' tim</b>'+delta(k.wait, kp.wait, ' tim', true)+'</div>'
+    + '<div class="kpi"><small>Utan väntan</small><b>'+(k.nowait == null ? '–' : num(k.nowait * 100, 0)+' %')+'</b>'+delta(k.nowait, kp.nowait, '', false, true)+'</div>'
+    + '<div class="kpi"><small>Lots in i tid</small><b>'+(k.lots == null ? '–' : num(k.lots * 100, 0)+' %')+'</b><i>högst 1 tim efter plan</i></div>';
+
+  // diagram
+  const ch = document.getElementById('chart');
+  if (!list.length) ch.innerHTML = '<div class="empty">Inga avslutade anlöp under '+esc(p.label.toLowerCase())+' ännu.</div>';
+  else {
+    const max = Math.max(...list.map(a => (a.hours_at_quay || 0) + wait(a))) * 1.12, H = 200, med = median(list.map(a => a.hours_at_quay));
+    const step = list.length > 16 ? Math.ceil(list.length / 12) : 1;
+    ch.innerHTML = '<div class="chart">'+list.map((a, i) => { const p2 = parts(a.arrival);
+      return '<div class="c" title="'+esc(a.name)+': '+num(wait(a))+' tim väntan, '+num(a.hours_at_quay)+' tim vid kaj">'
+        + '<div class="q" style="height:'+((a.hours_at_quay || 0) / max * H)+'px;background:'+(KC[a.kaj] || '#8A9BAD')+'"></div>'
+        + (wait(a) ? '<div class="w" style="height:'+(wait(a) / max * H)+'px"></div>' : '')
+        + (i % step === 0 ? '<span>'+(+p2.day)+'/'+(+p2.month)+'</span>' : '')+'</div>'; }).join('')
+      + (med != null ? '<div class="med" style="bottom:'+(med / max * H)+'px"><em>median '+num(med)+' tim</em></div>' : '')+'</div>';
+  }
+
+  // kajbeläggning: andel av periodens timmar (till och med nu) med fartyg vid kajen
+  const end = Math.min(+p.to, Date.now()), start = +p.from, tot = Math.max(1, end - start);
+  const iv = k2 => DATA.filter(a => a.kaj === k2).map(a => [Math.max(start, +new Date(a.arrival)), Math.min(end, +new Date(a.departure))]).filter(x => x[1] > x[0]);
+  const sum = xs => xs.reduce((s, x) => s + x[1] - x[0], 0);
+  const i4 = iv(4), i5 = iv(5); let both = 0; i4.forEach(a => i5.forEach(b => { const o = Math.min(a[1], b[1]) - Math.max(a[0], b[0]); if (o > 0) both += o; }));
+  const row = (lab, v, col) => '<span>'+lab+'</span><span class="t"><i style="width:'+(v * 100)+'%;background:'+col+'"></i></span><b>'+num(v * 100, 0)+' %</b>';
+  const unk = DATA.filter(a => !a.kaj && inPer(a, p)).length;
+  document.getElementById('occ').innerHTML = row('Kaj 4 Stora kajen', sum(i4) / tot, KC[4]) + row('Kaj 5 Nya Västra kajen', sum(i5) / tot, KC[5]) + row('Båda samtidigt', both / tot, '#0B1F33')
+    + (unk ? '<span style="grid-column:1/-1;font-size:12px;color:var(--muted)">'+unk+' anlöp saknar kaj i lotsplanen och ingår inte.</span>' : '');
+
+  // tabell
+  document.getElementById('tb').innerHTML = list.length ? [...list].reverse().map(a => { const d = lotsDelay(a);
+    return '<tr><td class="n" style="text-align:left">'+fmt(a.arrival)+'</td><td class="n hide-m" style="text-align:left">'+fmt(a.departure)+'</td><td><b>'+esc(a.name)+'</b></td><td>'+(a.kaj ? a.kaj+' <span class="hide-m">'+esc(a.kajnamn || KN[a.kaj] || '')+'</span>' : '–')+'</td>'
+      + '<td class="n">'+(wait(a) ? num(wait(a))+' tim' : '–')+'</td><td class="n">'+num(a.hours_at_quay)+' tim</td>'
+      + '<td class="n">'+(d == null ? '–' : d <= 1 ? '<span class="ok">i tid</span>' : '<span class="late">+'+num(d)+' tim</span>')+'</td></tr>'; }).join('')
+    : '<tr><td colspan="7" class="empty">Inga anlöp i perioden.</td></tr>';
+
+  const first = DATA[0] && DATA[0].arrival;
+  document.getElementById('note').innerHTML = 'Källa: AIS-data från Digitraffic (Fintraffic) och Sjöfartsverkets lotsplan, sammanställt automatiskt. Vid kaj = fartyget ligger stilla inom 1,2 km från kajerna. Väntan = från ankring inom 25 km till förtöjning. Endast last- och tankfartyg. '
+    + 'Tiden vid kaj omfattar hela liggetiden, inte bara lossning eller lastning. Uppehåll kortare än 2 timmar räknas som samma anlöp.'
+    + (first ? ' Loggen startade '+fmt(first).slice(0, 8)+'.' : '');
+  document.getElementById('rpDate').textContent = 'Skapad '+fmt(new Date());
+}
+
+async function init() {
+  try { DATA = await (await fetch('data/anlop_kpi.json?t='+Date.now())).json(); } catch (e) { DATA = []; }
+  DATA = DATA.filter(a => a.arrival && a.departure).sort((a, b) => a.arrival.localeCompare(b.arrival));
+  const ps = periods(), sel = document.getElementById('per');
+  sel.innerHTML = ps.map(p => '<option value="'+p.id+'">'+esc(p.label)+'</option>').join('');
+  sel.onchange = () => { CUR = ps.find(p => p.id === sel.value); render(); };
+  CUR = ps[0]; render();
+  document.getElementById('pdf').disabled = !window.html2pdf;
+  document.getElementById('xls').disabled = !window.XLSX;
+}
+
+document.getElementById('pdf').onclick = async () => {
+  const b = document.getElementById('pdf'); b.disabled = true; b.textContent = 'Skapar PDF …';
+  const src = document.getElementById('rep'), wrap = document.createElement('div');
+  wrap.className = 'pdf'; wrap.innerHTML = src.innerHTML;
+  wrap.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
+  wrap.style.cssText = 'position:fixed;left:-10000px;top:0';
+  document.body.appendChild(wrap);
+  const name = 'Anlop Hargshamn '+CUR.label+'.pdf';
+  try {
+    await html2pdf().set({ margin:[12, 12, 14, 12], filename:name, image:{ type:'jpeg', quality:.95 },
+      html2canvas:{ scale:2, useCORS:true, backgroundColor:'#ffffff' }, jsPDF:{ unit:'mm', format:'a4', orientation:'portrait' },
+      pagebreak:{ mode:['css', 'legacy'], avoid:['tr', '.kpi', '.box'] } })
+      .from(wrap).toPdf().get('pdf').then(pdf => {
+        pdf.setProperties({ title:'Anlöp i Hargshamn, '+CUR.label, subject:'Statistik över anlöp', author:'Alex Lanefelt', creator:'Lex Procura AB', keywords:'Hargs Hamn, anlöp, KMA' });
+        const n = pdf.internal.getNumberOfPages();
+        for (let i = 1; i <= n; i++) { pdf.setPage(i); pdf.setFontSize(8); pdf.setTextColor(120); pdf.text('Sida '+i+' av '+n, 198, 290, { align:'right' }); }
+      }).save();
+  } catch (e) { window.print(); }
+  wrap.remove(); b.disabled = false; b.textContent = 'Exportera PDF';
+};
+
+document.getElementById('xls').onclick = () => {
+  const list = DATA.filter(a => inPer(a, CUR));
+  const rows = list.map(a => ({ 'Ankom':fmt(a.arrival), 'Avgick':fmt(a.departure), 'Fartyg':a.name, 'IMO':a.imo || '', 'Kaj':a.kaj || '', 'Kajnamn':a.kajnamn || '',
+    'Väntan redd (tim)':wait(a), 'Vid kaj (tim)':a.hours_at_quay, 'Lots in planerad':fmt(a.lots_in_planned), 'Lots in ombord':fmt(a.lots_in_started),
+    'Lots in avvikelse (tim)':lotsDelay(a) == null ? '' : Math.round(lotsDelay(a) * 10) / 10, 'Längd (m)':a.length || '' }));
+  const wb = XLSX.utils.book_new(), ws = XLSX.utils.json_to_sheet(rows.length ? rows : [{ 'Ankom':'Inga anlöp i perioden' }]);
+  ws['!cols'] = [16, 16, 22, 10, 6, 18, 16, 14, 16, 16, 20, 10].map(w => ({ wch:w }));
+  XLSX.utils.book_append_sheet(wb, ws, 'Anlöp');
+  wb.Props = { Title:'Anlöp i Hargshamn, '+CUR.label, Author:'Alex Lanefelt', LastAuthor:'Alex Lanefelt', Company:'Lex Procura AB' };
+  XLSX.writeFile(wb, 'Anlop Hargshamn '+CUR.label+'.xlsx');
+};
+
+init();
+}
+</script>
+</body>
+</html>
