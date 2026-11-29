@@ -98,7 +98,8 @@
     <div class="note" id="note"></div>
   </div>
 </main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 {
@@ -205,29 +206,49 @@ async function init() {
   sel.innerHTML = ps.map(p => '<option value="'+p.id+'">'+esc(p.label)+'</option>').join('');
   sel.onchange = () => { CUR = ps.find(p => p.id === sel.value); render(); };
   CUR = ps[0]; render();
-  document.getElementById('pdf').disabled = !window.html2pdf;
+  document.getElementById('pdf').disabled = !(window.html2canvas && window.jspdf);
   document.getElementById('xls').disabled = !window.XLSX;
 }
 
 document.getElementById('pdf').onclick = async () => {
+  // rapporten ritas i fast A4-bredd på ett vitt ark över sidan, oberoende av skärmens bredd
   const b = document.getElementById('pdf'); b.disabled = true; b.textContent = 'Skapar PDF …';
-  const src = document.getElementById('rep'), wrap = document.createElement('div');
-  wrap.className = 'pdf'; wrap.innerHTML = src.innerHTML;
+  const W = 703, S = 2, sheet = document.createElement('div'), wrap = document.createElement('div');
+  sheet.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#fff;overflow:hidden';
+  wrap.className = 'pdf'; wrap.style.cssText = 'width:'+W+'px;position:absolute;left:0;top:0';
+  wrap.innerHTML = document.getElementById('rep').innerHTML;
   wrap.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
-  // html2pdf lägger själv kopian i ett eget lager, den ska inte placeras utanför skärmen
-  const name = 'Anlop Hargshamn '+CUR.label+'.pdf';
+  sheet.appendChild(wrap); document.body.appendChild(sheet);
   try {
-    await html2pdf().set({ margin:[12, 12, 14, 12], filename:name, image:{ type:'jpeg', quality:.95 },
-      html2canvas:{ scale:2, useCORS:true, backgroundColor:'#ffffff' }, jsPDF:{ unit:'mm', format:'a4', orientation:'portrait' },
-      pagebreak:{ mode:['css', 'legacy'], avoid:['tr', '.kpi', '.box'] } })
-      .from(wrap).toPdf().get('pdf').then(pdf => {
-        pdf.setProperties({ title:'Anlöp i Hargshamn, '+CUR.label, subject:'Statistik över anlöp', author:'Alex Lanefelt', creator:'Lex Procura AB', keywords:'Hargs Hamn, anlöp, KMA' });
-        const n = pdf.internal.getNumberOfPages();
-        const stamp = fmt(new Date());
-        for (let i = 1; i <= n; i++) { pdf.setPage(i); pdf.setFontSize(8); pdf.setTextColor(110); pdf.text('Hargs Hamn, anlöp '+CUR.label.toLowerCase()+'  |  utskriven '+stamp, 12, 290); pdf.text('Sida '+i+' av '+n, 198, 290, { align:'right' }); }
-      }).save();
+    await new Promise(r => setTimeout(r, 150));
+    const c = await html2canvas(wrap, { scale:S, backgroundColor:'#ffffff', width:W, windowWidth:Math.max(innerWidth, W + 40), scrollX:0, scrollY:0, useCORS:true });
+    // sidbrytningar läggs mellan rader och block, aldrig mitt i en rad
+    const top0 = wrap.getBoundingClientRect().top;
+    const cuts = [...wrap.querySelectorAll('tr,.box,h2,.kpis,.note,.rephead')].map(e => (e.getBoundingClientRect().bottom - top0) * S).sort((x, y) => x - y);
+    const { jsPDF } = window.jspdf, pdf = new jsPDF({ unit:'mm', format:'a4' });
+    const M = 12, PW = 186, PH = 297 - 12 - 16, pxmm = c.width / PW, lim = PH * pxmm, pages = [];
+    let y = 0;
+    while (y < c.height - 2) {
+      let end = Math.min(c.height, y + lim);
+      if (end < c.height) { const ok = cuts.filter(v => v > y + 50 && v <= end); if (ok.length) end = ok[ok.length - 1]; }
+      pages.push([y, end]); y = end;
+    }
+    pages.forEach(([a, e], i) => {
+      if (i) pdf.addPage();
+      const pc = document.createElement('canvas'); pc.width = c.width; pc.height = Math.ceil(e - a);
+      pc.getContext('2d').drawImage(c, 0, a, c.width, e - a, 0, 0, c.width, e - a);
+      pdf.addImage(pc.toDataURL('image/jpeg', .92), 'JPEG', M, M, PW, (e - a) / pxmm);
+    });
+    const n = pdf.getNumberOfPages(), stamp = fmt(new Date());
+    for (let i = 1; i <= n; i++) {
+      pdf.setPage(i); pdf.setFontSize(8); pdf.setTextColor(110);
+      pdf.text('Hargs Hamn, anlöp '+CUR.label.toLowerCase()+'  |  utskriven '+stamp, M, 290);
+      pdf.text('Sida '+i+' av '+n, 198, 290, { align:'right' });
+    }
+    pdf.setProperties({ title:'Anlöp i Hargshamn, '+CUR.label, subject:'Statistik över anlöp', author:'Alex Lanefelt', creator:'Lex Procura AB', keywords:'Hargs Hamn, anlöp, KMA' });
+    pdf.save('Anlop Hargshamn '+CUR.label+'.pdf');
   } catch (e) { window.print(); }
-  wrap.remove(); b.disabled = false; b.textContent = 'Exportera PDF';
+  sheet.remove(); b.disabled = false; b.textContent = 'Exportera PDF';
 };
 
 document.getElementById('xls').onclick = () => {
