@@ -155,7 +155,18 @@ def head(text, c):
     return '<div style="font-size:12px;font-weight:bold;letter-spacing:2px;color:%s;margin:22px 4px 10px">&#9679; %s</div>' % (c, text)
 
 
-def card(c, name, tag, pin, sub, right='', foot=''):
+def dg_tag(st):
+    """Farligt gods enligt AIS: andra siffran 1-4 i fartygstypen = kategori X, Y, Z, OS (tidigare A-D)."""
+    st = st or 0
+    d, f = st % 10, st // 10
+    if f not in (2, 4, 6, 7, 8, 9) or not 1 <= d <= 4:
+        return ''
+    new, old = (('X', 'A'), ('Y', 'B'), ('Z', 'C'), ('OS', 'D'))[d - 1]
+    return (' <span style="font-size:10px;font-weight:bold;letter-spacing:1px;color:#8A3F00;background:#FFE3C2;'
+            'padding:2px 6px;border-radius:3px;vertical-align:2px;white-space:nowrap">FARLIGT GODS KAT. %s (%s)</span>') % (new, old)
+
+
+def card(c, name, tag, pin, sub, right='', foot='', dg=''):
     """Fartygskort i samma upplägg som webbsidan: namn och typ, nål med kaj, detaljer och lotsrad."""
     pin = ('<div style="font-size:13px;color:%s;margin-top:3px">&#128205; %s</div>' % (INK, pin)) if pin else ''
     sub = ('<div style="font-size:12px;color:%s;margin-top:2px">%s</div>' % (MUTED, sub)) if sub else ''
@@ -164,8 +175,8 @@ def card(c, name, tag, pin, sub, right='', foot=''):
             '<table role="presentation" width="100%%" cellspacing="0" cellpadding="0"><tr><td valign="top">'
             '<span style="font-size:17px;font-weight:bold;color:%s">%s</span>'
             ' <span style="font-size:10px;font-weight:bold;letter-spacing:1px;color:%s;background:#F0F4F8;padding:2px 6px;border-radius:3px;vertical-align:2px">%s</span>'
-            '%s%s</td><td align="right" valign="top" style="font-size:15px;font-weight:bold;color:%s;white-space:nowrap;padding-left:8px">%s</td></tr></table>%s</div>'
-            ) % (NAVY, name, c, tag.upper(), pin, sub, NAVY, right, foot)
+            '%s%s%s</td><td align="right" valign="top" style="font-size:15px;font-weight:bold;color:%s;white-space:nowrap;padding-left:8px">%s</td></tr></table>%s</div>'
+            ) % (NAVY, name, c, tag.upper(), dg, pin, sub, NAVY, right, foot)
 
 
 def empty(text):
@@ -444,7 +455,7 @@ def build(now, ships, anlop, coming, lots=None, wx=None):
         dep = ('Avgår enligt lotsplanen <b style="color:%s">%s</b>%s<br>%s' % (
             NAVY, fmt(ut['planned']), (' till <b style="color:%s">%s</b>' % (NAVY, cap(dest))) if dest and not DEST.search(dest) else '',
             status_tag(ut.get('status')))) if ut else ''
-        body += card(GREEN, s['name'], typ_, pin, ' · '.join(rest + ([size] if size else [])), '', ank + ('<br>' + dep if dep else ''))
+        body += card(GREEN, s['name'], typ_, pin, ' · '.join(rest + ([size] if size else [])), '', ank + ('<br>' + dep if dep else ''), dg_tag(s.get('shipType')))
     if not quay:
         body += empty('Inget fartyg vid kaj just nu.')
 
@@ -457,7 +468,7 @@ def build(now, ships, anlop, coming, lots=None, wx=None):
         dest = DESTS.get(str(m), '')
         sub = ' · '.join(rest + ([size] if size else []) + (['Destination ' + cap(dest)] if dest else []))
         foot = 'Ligger still sedan ' + fmt(s['anchor_start']) + ('<br>' + lots_in(inn) if inn else '')
-        body += card(ORANGE, s['name'], typ_, kaj_pin(inn, 'Planerad'), sub, dur(h), foot)
+        body += card(ORANGE, s['name'], typ_, kaj_pin(inn, 'Planerad'), sub, dur(h), foot, dg_tag(s.get('shipType')))
     if not redd:
         body += empty('Inga fartyg väntar på redden.')
 
@@ -469,7 +480,7 @@ def build(now, ships, anlop, coming, lots=None, wx=None):
         dest = DESTS.get(str(m), '')
         sub = ' · '.join(rest + ([size] if size else []) + (['Destination ' + cap(dest)] if dest else []))
         right = '<span style="font-size:13px">' + ('ETA ' + e.astimezone(TZ).strftime('%y-%m-%d %H:%M') if e else 'ETA saknas') + '</span>'
-        body += card(CYAN, name, typ_, kaj_pin(inn, 'Planerad'), sub, right, lots_in(inn))
+        body += card(CYAN, name, typ_, kaj_pin(inn, 'Planerad'), sub, right, lots_in(inn), dg_tag(st))
     for c in expected:
         body += card(CYAN, c['name'], 'Lotsplan', kaj_pin(c, 'Planerad'), 'Syns inte i AIS-området än', '', lots_in(c))
     if not coming and not expected:
