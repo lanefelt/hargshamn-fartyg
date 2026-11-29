@@ -42,6 +42,9 @@ jobs:
           MAIL_FROM: ${{ secrets.MAIL_FROM }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
         run: python scripts/sanktion.py
+      - name: Statistik över anlöp
+        continue-on-error: true
+        run: python scripts/statistik.py
       - name: Spara ändringar
         run: |
           git config user.name "github-actions[bot]"
