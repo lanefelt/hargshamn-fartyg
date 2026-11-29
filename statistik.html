@@ -212,8 +212,7 @@ document.getElementById('pdf').onclick = async () => {
   const src = document.getElementById('rep'), wrap = document.createElement('div');
   wrap.className = 'pdf'; wrap.innerHTML = src.innerHTML;
   wrap.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
-  wrap.style.cssText = 'position:fixed;left:-10000px;top:0';
-  document.body.appendChild(wrap);
+  // html2pdf lägger själv kopian i ett eget lager, den ska inte placeras utanför skärmen
   const name = 'Anlop Hargshamn '+CUR.label+'.pdf';
   try {
     await html2pdf().set({ margin:[12, 12, 14, 12], filename:name, image:{ type:'jpeg', quality:.95 },
