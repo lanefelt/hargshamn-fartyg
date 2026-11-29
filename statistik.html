@@ -58,7 +58,9 @@
     table { font-size:12px; } td, th { padding:6px 5px; }
   }
   /* pdf-läge: fast bredd och utan knappar */
-  .pdf { width:760px; background:#fff; padding:0; }
+  .pdf { width:100%; background:#fff; padding:0; }
+  .pdf .kpis { grid-template-columns:repeat(5,1fr); } .pdf .kpi b { font-size:19px; }
+  .rephead .r b { display:block; font-size:13px; color:var(--navy); }
   .pdf .bar, .pdf .noprint { display:none !important; }
   .pdf .box { border:none; padding:6px 0; }
   .pdf .rephead { display:flex !important; }
@@ -83,7 +85,7 @@
     <button class="btn" id="pdf" disabled>Exportera PDF</button>
   </div>
   <div id="rep">
-    <div class="rephead"><img src="logo.png" alt=""><div><h1>Anlöp i Hargshamn</h1><div id="rpPer" style="font-size:13px"></div></div><div class="r">Rapport från KMA-appen<br><span id="rpDate"></span></div></div>
+    <div class="rephead"><img src="logo.png" alt=""><div><h1>Anlöp i Hargshamn</h1><div id="rpPer" style="font-size:13px"></div></div><div class="r">Rapport från KMA-appen<b id="rpDate"></b></div></div>
     <div class="kpis" id="kpis"></div>
     <h2>Tid i hamn per anlöp (timmar)</h2>
     <div class="box"><div id="chart"></div>
@@ -192,8 +194,8 @@ function render() {
   const first = DATA[0] && DATA[0].arrival;
   document.getElementById('note').innerHTML = 'Källa: AIS-data från Digitraffic (Fintraffic) och Sjöfartsverkets lotsplan, sammanställt automatiskt. Vid kaj = fartyget ligger stilla inom 1,2 km från kajerna. Väntan = från ankring inom 25 km till förtöjning. Endast last- och tankfartyg. '
     + 'Tiden vid kaj omfattar hela liggetiden, inte bara lossning eller lastning. Uppehåll kortare än 2 timmar räknas som samma anlöp.'
-    + (first ? ' Loggen startade '+fmt(first).slice(0, 8)+'.' : '');
-  document.getElementById('rpDate').textContent = 'Skapad '+fmt(new Date());
+    + (first ? ' Första anlöpet med fullständiga tider: '+fmt(first).slice(0, 8)+'.' : '');
+  document.getElementById('rpDate').textContent = 'Utskriven '+fmt(new Date());
 }
 
 async function init() {
@@ -221,7 +223,8 @@ document.getElementById('pdf').onclick = async () => {
       .from(wrap).toPdf().get('pdf').then(pdf => {
         pdf.setProperties({ title:'Anlöp i Hargshamn, '+CUR.label, subject:'Statistik över anlöp', author:'Alex Lanefelt', creator:'Lex Procura AB', keywords:'Hargs Hamn, anlöp, KMA' });
         const n = pdf.internal.getNumberOfPages();
-        for (let i = 1; i <= n; i++) { pdf.setPage(i); pdf.setFontSize(8); pdf.setTextColor(120); pdf.text('Sida '+i+' av '+n, 198, 290, { align:'right' }); }
+        const stamp = fmt(new Date());
+        for (let i = 1; i <= n; i++) { pdf.setPage(i); pdf.setFontSize(8); pdf.setTextColor(110); pdf.text('Hargs Hamn, anlöp '+CUR.label.toLowerCase()+'  |  utskriven '+stamp, 12, 290); pdf.text('Sida '+i+' av '+n, 198, 290, { align:'right' }); }
       }).save();
   } catch (e) { window.print(); }
   wrap.remove(); b.disabled = false; b.textContent = 'Exportera PDF';
