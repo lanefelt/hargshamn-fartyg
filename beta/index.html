@@ -77,6 +77,13 @@
   .card .sxw.a { background:#FFF4E0; color:#7A4800; }
   .sxbox { font-size:13px; padding:8px 10px; border-radius:6px; background:var(--bg); margin:4px 0 8px; }
   .sxbox.r { background:#FCEBEB; color:#791F1F; } .sxbox.a { background:#FFF4E0; color:#7A4800; }
+  .tag.dg { background:#FFE3C2; color:#8A3F00; cursor:pointer; } .tag.dg::after { content:' ⓘ'; }
+  .dgbox { font-size:13px; padding:8px 10px; border-radius:6px; background:#FFF1E0; color:#6B3200; margin:4px 0 8px; cursor:pointer; }
+  .dgi { background:#fff; border-radius:10px; width:100%; max-width:460px; max-height:92vh; overflow:auto; padding:18px 20px; box-shadow:0 18px 50px rgba(0,0,0,.35); font-size:14px; line-height:1.5; position:relative; }
+  .dgi h3 { margin:0 0 6px; font-size:17px; color:var(--navy); } .dgi table { width:100%; border-collapse:collapse; margin:10px 0; font-size:13px; }
+  .dgi td { padding:6px; border-bottom:1px solid var(--line); vertical-align:top; } .dgi td:first-child { font-weight:bold; white-space:nowrap; color:#8A3F00; }
+  .dgi tr.on td { background:#FFF1E0; } .dgi .x { position:absolute; right:10px; top:8px; border:0; background:none; font-size:24px; cursor:pointer; color:var(--muted); }
+  .dgi .src { font-size:11px; color:var(--muted); }
   #lots .lotsub { font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:bold; margin:14px 2px 6px; }
   #lots .mob { display:none; font-size:11px; color:var(--muted); font-weight:normal; margin-top:2px; }
   @media (max-width:600px) { #lots .lo, #lots .kn { display:none; } #lots .mob { display:block; } #lots table.hist th, #lots table.hist td { padding:7px 5px; font-size:11.5px; } #lots .badge { font-size:9px; padding:2px 4px; } }
@@ -201,6 +208,7 @@ window.LOADER = (() => {
   </div>
 </main>
 <div class="dlg" id="dlg" onclick="if(event.target===this)closeShip()"><div class="shp" id="shp" role="dialog" aria-modal="true"></div></div>
+<div class="dlg" id="dgdlg" style="z-index:2100" onclick="if(event.target===this)this.classList.remove('on')"><div class="dgi" id="dgi" role="dialog" aria-modal="true" aria-label="Farligt gods"></div></div>
 <footer>
   Källa: Fintraffic, digitraffic.fi, AIS-data under licensen CC BY 4.0. Lotsningar: Sjöfartsverkets publika lotsplan (Pilotinfo), planeringsstöd som inte kan läggas till grund för anspråk mot Sjöfartsverket. Väder och vattenstånd: SMHI. Karta: © OpenStreetMap-bidragsgivare, sjömärken © OpenSeaMap.<br>
   <span id="logstart"></span>Positionerna kommer från fartygens AIS-sändare och kan vara fördröjda eller saknas. "På väg till Hargshamn" bygger på den destination besättningen själv har angett. Listorna visar last- och tankfartyg. Färjor och mindre båtar visas bara på kartan.
@@ -236,6 +244,24 @@ function sxText(h) {
 // i lotstabellen räcker ett märke: EU om det finns, annars första
 const sxTag1 = h => !h ? '' : !h.sure ? sxTags(h) : sxTags({ sure:true, lists:{ [h.lists.EU ? 'EU' : Object.keys(h.lists).sort()[0]]:'' } });
 const sxCls = h => h && h.sure && h.lists.EU ? '' : ' a';
+// ---------- farligt gods enligt AIS (andra siffran i fartygstypen, ITU-R M.1371) ----------
+const DGC = [['X','A','Störst fara för havsmiljön eller människors hälsa. Utsläpp till havet är förbjudet.'],
+  ['Y','B','Fara för havsmiljön eller människors hälsa. Utsläpp begränsas i mängd och kvalitet.'],
+  ['Z','C','Mindre fara. Mindre stränga krav på utsläpp.'],
+  ['OS','D','Övriga ämnen som bedöms ofarliga för havsmiljön vid utsläpp efter tankrengöring.']];
+const dgOf = t => { t = +t || 0; const d = t % 10, f = Math.floor(t / 10); return [2,4,6,7,8,9].includes(f) && d >= 1 && d <= 4 ? DGC[d - 1] : null; };
+const dgTag = t => { const c = dgOf(t); return c ? '<span class="tag dg" role="button" tabindex="0" title="Vad betyder det?" onclick="dgInfo(event,\''+c[0]+'\')">Farligt gods kat. '+c[0]+' ('+c[1]+')</span>' : ''; };
+function dgInfo(e, cur) {
+  if (e) { e.stopPropagation(); e.preventDefault(); }
+  document.getElementById('dgi').innerHTML = '<button class="x" onclick="document.getElementById(\'dgdlg\').classList.remove(\'on\')" aria-label="Stäng">×</button>'
+    + '<h3>Farligt gods enligt AIS</h3>'
+    + 'Märket visas när fartyget i sin AIS-sändare anger att det för farligt gods (DG), material som är farliga endast i bulk (MHB), skadliga ämnen (HS) eller marina föroreningar (MP).'
+    + '<table>'+DGC.map(c => '<tr'+(c[0] === cur ? ' class="on"' : '')+'><td>Kat. '+c[0]+'<br><span style="font-weight:normal;color:var(--muted)">tidigare '+c[1]+'</span></td><td>'+c[2]+'</td></tr>').join('')+'</table>'
+    + '<b>Viktigt att veta.</b> Kategorin ställs in manuellt av besättningen. Många fartyg anger bara last- eller tankfartyg utan kategori, även med farligt gods ombord. Ett fartyg utan märke kan alltså ändå ha farlig last. Uppgifterna om lasten finns i fartygets farligt gods-anmälan i Sjöfartsverkets Maritime Single Window.'
+    + '<p class="src">Källa: AIS-standarden ITU-R M.1371 och IMO. Kategorierna X, Y, Z och OS följer MARPOL bilaga II (tidigare A, B, C och D).</p>';
+  document.getElementById('dgdlg').classList.add('on');
+}
+const dgBox = t => { const c = dgOf(t); return c ? '<h4>Farligt gods</h4><div class="dgbox" onclick="dgInfo(event,\''+c[0]+'\')">Fartyget anger farligt gods i kategori '+c[0]+' (tidigare '+c[1]+') i AIS. '+c[2]+' <u>Läs mer</u></div>' : ''; };
 function sxBox(name, imo) {
   if (!SX) return '<h4>Sanktionskontroll</h4><div class="sxbox">Sanktionslistorna kunde inte läsas just nu.</div>';
   const h = sxFor(name, imo), src = SX.sources || {}, when = Object.values(src).map(s => s.at).filter(Boolean).sort().pop();
@@ -326,6 +352,7 @@ async function openShip(mmsi, p) {
     + '<div class="t3">'+(L_ ? num(L_)+' × '+num(B_)+' m' : '')+(v.imo ? ' · IMO '+v.imo : '')+'</div></div>'
     + '<div class="bd">' + (st ? '<div class="st">'+st+'</div>' : '')
     + '<dl>'+rows.map(([k,x]) => '<div><dt>'+k+'</dt><dd>'+esc(x)+'</dd></div>').join('')+'</dl>'
+    + dgBox(v.shipType)
     + sxBox(v.name, v.imo)
     + '<h4>Anlöp i Hargshamn</h4><div class="vis">'
     + (visits.length ? visits.length+' avslutade anlöp sedan loggstart. Senast: ankom '+(visits[0].before_log ? 'före loggstart' : fmt(visits[0].arrival))+', avgick '+fmt(visits[0].departure)+', '+dur(visits[0].hours_at_quay)+' vid kaj.'
@@ -564,7 +591,7 @@ function card(v, p, dist, extra, kind) {
       +(nxt && nxt.kaj ? '<br>'+PIN+'Planerad kaj '+nxt.kaj+' '+esc(nxt.kajnamn||'') : '');
   }
   const sx = sxFor(v.name, v.imo); if (sx && sx.sure && sx.lists.EU) d.classList.add('sxeu');
-  d.innerHTML = '<div><div class="nm">'+esc(v.name||('MMSI '+p.mmsi))+'<span class="tag">'+TYPE(v.shipType)+'</span>'+sxTags(sx)+'</div><div class="meta">'+meta+'</div></div>'
+  d.innerHTML = '<div><div class="nm">'+esc(v.name||('MMSI '+p.mmsi))+'<span class="tag">'+TYPE(v.shipType)+'</span>'+dgTag(v.shipType)+sxTags(sx)+'</div><div class="meta">'+meta+'</div></div>'
     +'<div class="right"><b>'+(p.sog!=null?p.sog.toFixed(1)+' knop':'')+'</b><br>'+(extra||dist.toFixed(1)+' km från kaj')+'<br>'+ago(p.timestampExternal)+'</div>';
   if (sx) d.innerHTML += '<div class="sxw'+sxCls(sx)+'">'+sxText(sx)+'</div>';
   const ll = logLine(p.mmsi, kind); if (ll) d.innerHTML += '<div class="log">'+ll+'</div>';
