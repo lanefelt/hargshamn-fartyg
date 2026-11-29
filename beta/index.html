@@ -271,7 +271,7 @@ function sxBox(name, imo) {
     + '<br><span style="opacity:.75">'+lists+(when ? ' · listorna hämtade '+fmt(when) : '')+'</span></div>';
 }
 const PORT = [60.1686, 18.4890];         // kajerna i Hargshamn
-const QUAY_KM = 1.2, NEAR_KM = 25;        // kajzon och närområde
+const QUAY_KM = 1.2, NEAR_KM = 25, AIS_KM = 60, WIND_KM = 25;   // kajzon, närområde (redd), kartans AIS-område, vindpartiklar
 const DEST = /HARG|SEHAN/i;               // destination som besättningen anger (SEHAN = Hargshamn)
 const NAV = {0:'Under gång',1:'Ankrad',2:'Ej manöverbar',3:'Begränsad manöverförmåga',5:'Förtöjd',8:'Seglar',15:'Ingen uppgift'};
 const TYPE = t => t>=70&&t<80?'Lastfartyg':t>=80&&t<90?'Tankfartyg':t>=60&&t<70?'Passagerarfartyg':t===52?'Bogserbåt':t===50?'Lotsbåt':t===30?'Fiskefartyg':'Övrigt';
@@ -493,6 +493,7 @@ window.addEventListener('message', e => { const m = /jotform\.com$/.test(e.origi
 const map = L.map('map', { zoomControl:true }).setView([60.19, 18.50], 11);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom:18, attribution:'© OpenStreetMap' }).addTo(map);
 L.tileLayer('https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png', { maxZoom:18, attribution:'© OpenSeaMap' }).addTo(map);
+L.circle(PORT, { radius: AIS_KM*1000, color:'#0A629E', weight:1, dashArray:'4 6', fill:false, interactive:false }).addTo(map);
 L.circle(PORT, { radius: QUAY_KM*1000, color:'#2E7D32', weight:1, fillOpacity:0.05 }).addTo(map).bindTooltip('Kajerna i Hargshamn');
 const layer = L.layerGroup().addTo(map);
 
@@ -506,12 +507,22 @@ let parts = [];
 function sizeWind() { const m = document.getElementById('map'); const r = window.devicePixelRatio || 1;
   windCanvas.width = m.clientWidth * r; windCanvas.height = m.clientHeight * r; windCanvas.style.width = m.clientWidth+'px'; windCanvas.style.height = m.clientHeight+'px';
   wctx.setTransform(r,0,0,r,0,0); parts = []; }
-function spawn(w, h) { return { x:Math.random()*w, y:Math.random()*h, age:Math.floor(Math.random()*120), t:[] }; }
+const WMINZ = 8;   // under denna zoomnivå visas inga partiklar, bara vindrutan
+function wzone() { const c = map.latLngToContainerPoint(PORT), e = map.latLngToContainerPoint([PORT[0] + WIND_KM/111.32, PORT[1]]); return { x:c.x, y:c.y, r:Math.abs(c.y - e.y) }; }
+function spawn(w, h) { const z = wzone(); let x, y;
+  for (let i = 0; i < 12; i++) { x = Math.random()*w; y = Math.random()*h; if (Math.hypot(x - z.x, y - z.y) <= z.r) break;
+    const a = Math.random()*2*Math.PI, d = z.r*Math.sqrt(Math.random()); x = z.x + Math.cos(a)*d; y = z.y + Math.sin(a)*d; }
+  return { x, y, age:Math.floor(Math.random()*120), t:[] }; }
+function wmask(w, h) { const z = wzone(), g = wctx.createRadialGradient(z.x, z.y, z.r*0.6, z.x, z.y, z.r);
+  g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  wctx.save(); wctx.globalCompositeOperation = 'destination-in'; wctx.globalAlpha = 1; wctx.fillStyle = g; wctx.fillRect(0, 0, w, h); wctx.restore(); }
 const TRAIL = 10;
 function windFrame() {
   const w = windCanvas.clientWidth, h = windCanvas.clientHeight;
-  if (WIND.dir != null && !document.hidden && w) {
-    if (!parts.length) parts = Array.from({ length: Math.round(w*h/3200) }, () => spawn(w, h));
+  if (WIND.dir != null && !document.hidden && w && map.getZoom() < WMINZ) wctx.clearRect(0, 0, w, h);
+  else if (WIND.dir != null && !document.hidden && w) {
+    if (!parts.length) { const z = wzone(); parts = Array.from({ length: Math.max(40, Math.round(Math.min(w*h, Math.PI*z.r*z.r)/3200)) }, () => spawn(w, h)); }
+    const zc = wzone();
     wctx.clearRect(0, 0, w, h);
     const to = (WIND.dir + 180) * Math.PI/180, v = 0.45 + Math.min(WIND.ms, 25) * 0.15;
     const dx = Math.sin(to)*v, dy = -Math.cos(to)*v;
@@ -519,7 +530,7 @@ function windFrame() {
       const f = 1 + (p.age % 9)/18;
       p.t.push([p.x, p.y]); if (p.t.length > TRAIL) p.t.shift();
       p.x += dx*f; p.y += dy*f; p.age++;
-      if (p.age > 160 || p.x < -20 || p.y < -20 || p.x > w+20 || p.y > h+20) Object.assign(p, spawn(w, h), { age:0 });
+      if (p.age > 160 || Math.hypot(p.x - zc.x, p.y - zc.y) > zc.r) Object.assign(p, spawn(w, h), { age:0, t:[] });
     }
     // svansen ritas i lager, svagast längst bak
     wctx.lineCap = 'round'; wctx.lineWidth = 1.3;
@@ -529,7 +540,7 @@ function windFrame() {
       for (const p of parts) { const a = p.t[k-1], b = p.t[k]; if (a && b) { wctx.moveTo(a[0], a[1]); wctx.lineTo(b[0], b[1]); } }
       wctx.stroke();
     }
-    wctx.globalAlpha = 1;
+    wctx.globalAlpha = 1; wmask(w, h);
   }
   requestAnimationFrame(windFrame);
 }
@@ -541,11 +552,11 @@ function setWind(dir, ms) {
   const b = document.getElementById('windb');
   if (b) { b.style.display = 'flex'; b.innerHTML = arrow(dir)+'<span>'+n1(ms)+' m/s från '+dirTxt(dir)+(ODOR(dir) ? ' <small style="color:#B91C1C">mot samhället</small>' : '')+'<br><small>Vind i hamnen nu, SMHI</small></span>'; }
 }
-sizeWind(); window.addEventListener('resize', sizeWind); map.on('zoomstart movestart', () => wctx.clearRect(0,0,windCanvas.width,windCanvas.height));
+sizeWind(); window.addEventListener('resize', sizeWind); map.on('zoomstart movestart', () => wctx.clearRect(0,0,windCanvas.width,windCanvas.height)); map.on('zoomend moveend', () => { parts = []; });
 // stilla vindpilar för den som har valt minskade rörelser i telefonen eller datorn
 function windStatic() {
   const w = windCanvas.clientWidth, h = windCanvas.clientHeight; wctx.clearRect(0,0,w,h);
-  if (WIND.dir == null) return;
+  if (WIND.dir == null || map.getZoom() < WMINZ) return;
   const to = (WIND.dir + 180) * Math.PI/180, L = 12 + Math.min(WIND.ms, 20);
   wctx.strokeStyle = 'rgba(10,98,158,0.5)'; wctx.fillStyle = 'rgba(10,98,158,0.5)'; wctx.lineWidth = 1.6;
   for (let y = 40; y < h; y += 70) for (let x = 40 + ((y/70) % 2) * 35; x < w; x += 70) {
@@ -554,6 +565,7 @@ function windStatic() {
     wctx.beginPath(); wctx.moveTo(ex, ey);
     wctx.lineTo(ex - Math.sin(to - 0.5)*6, ey + Math.cos(to - 0.5)*6); wctx.lineTo(ex - Math.sin(to + 0.5)*6, ey + Math.cos(to + 0.5)*6); wctx.fill();
   }
+  wmask(w, h);
 }
 if (calm) { window.addEventListener('resize', () => setTimeout(windStatic, 50)); map.on('zoomend moveend', windStatic); }
 else requestAnimationFrame(windFrame);
@@ -602,7 +614,7 @@ function card(v, p, dist, extra, kind) {
 async function load() {
   try {
     await loadLog();
-    const r = await fetch(API+'/locations?latitude='+PORT[0]+'&longitude='+PORT[1]+'&radius='+NEAR_KM, HDR);
+    const r = await fetch(API+'/locations?latitude='+PORT[0]+'&longitude='+PORT[1]+'&radius='+AIS_KM, HDR);
     const near = (await r.json()).features.map(f => ({ ...f.properties, lon:f.geometry.coordinates[0], lat:f.geometry.coordinates[1] }));
     const since = Date.now()-36*3600*1000;
     const all = await (await fetch(API+'/vessels?from='+since, HDR)).json();
@@ -617,7 +629,7 @@ async function load() {
       const relevant = big(v.shipType);
       let col = '#8795A1';
       if (relevant && dist <= QUAY_KM && still) { q.push([v,p,dist]); col='#2E7D32'; }
-      else if (relevant && still && p.navStat !== 5) { s.push([v,p,dist]); col='#C2410C'; }
+      else if (relevant && still && p.navStat !== 5 && dist <= NEAR_KM) { s.push([v,p,dist]); col='#C2410C'; }
       else if (relevant && DEST.test(v.destination||'')) { w.push([v,p,dist]); col='#2BA8E0'; }
       else if (relevant) col='#0A629E';
       POS[p.mmsi] = p;
