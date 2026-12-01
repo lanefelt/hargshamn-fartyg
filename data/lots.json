@@ -8,10 +8,10 @@
    "kaj": 5,
    "kajnamn": "Nya Västra kajen",
    "name": "CHIOS VICTORY",
-   "ordered": "2026-12-02T12:00:00Z",
+   "ordered": "2026-12-03T06:00:00Z",
    "planned": "2026-12-03T06:00:00Z",
    "started": null,
-   "status": "Definitiv",
+   "status": "Bekräftad",
    "to": "5 - Nya Västra kajen - Hargshamn"
   },
   {
@@ -72,5 +72,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-01T13:31:03Z"
+ "updated": "2026-12-01T14:01:42Z"
 }
