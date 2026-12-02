@@ -1,4 +1,14 @@
 {
- "ships": {},
+ "ships": {
+  "241337000": {
+   "anchor_start": "2026-12-02T16:31:04Z",
+   "arrival": null,
+   "before_log": false,
+   "first_seen": "2026-12-02T16:31:04Z",
+   "imo": 9680243,
+   "name": "CHIOS VICTORY",
+   "shipType": 70
+  }
+ },
  "started": "2026-11-24T12:38:47Z"
 }
