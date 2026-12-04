@@ -1,14 +1,5 @@
 {
  "ships": {
-  "212802000": {
-   "anchor_start": "2026-12-03T17:10:42Z",
-   "arrival": null,
-   "before_log": false,
-   "first_seen": "2026-12-03T17:10:42Z",
-   "imo": 9344514,
-   "name": "FRI LIEPAJA",
-   "shipType": 70
-  },
   "241337000": {
    "anchor_start": "2026-12-02T16:31:04Z",
    "arrival": "2026-12-03T08:30:59Z",
