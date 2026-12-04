@@ -15,6 +15,20 @@
    "to": "N 3M ENE fyr Svartklubben"
   },
   {
+   "assigned": false,
+   "dir": "in",
+   "finished": null,
+   "from": "S 2,5 M SE fyr Svartklubben",
+   "kaj": 4,
+   "kajnamn": "Stora kajen",
+   "name": "UNDEN",
+   "ordered": "2026-12-06T07:00:00Z",
+   "planned": "2026-12-06T07:00:00Z",
+   "started": null,
+   "status": "Definitiv",
+   "to": "4 - Stora kajen - Hargshamn"
+  },
+  {
    "assigned": true,
    "dir": "in",
    "finished": "2026-12-03T09:15:00Z",
@@ -86,5 +100,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-03T09:31:08Z"
+ "updated": "2026-12-04T08:01:12Z"
 }
