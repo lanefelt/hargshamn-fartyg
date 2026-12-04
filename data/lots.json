@@ -15,7 +15,7 @@
    "to": "N 3M ENE fyr Svartklubben"
   },
   {
-   "assigned": false,
+   "assigned": true,
    "dir": "in",
    "finished": null,
    "from": "S 2,5 M SE fyr Svartklubben",
@@ -100,5 +100,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-04T09:31:04Z"
+ "updated": "2026-12-04T19:01:15Z"
 }
