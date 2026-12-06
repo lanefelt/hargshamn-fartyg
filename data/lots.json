@@ -38,8 +38,8 @@
    "name": "UNDEN",
    "ordered": "2026-12-06T07:00:00Z",
    "planned": "2026-12-06T07:00:00Z",
-   "started": null,
-   "status": "Bekräftad",
+   "started": "2026-12-06T06:45:00Z",
+   "status": "Pågående",
    "to": "4 - Stora kajen - Hargshamn"
   },
   {
@@ -114,5 +114,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-05T23:01:10Z"
+ "updated": "2026-12-06T07:01:08Z"
 }
