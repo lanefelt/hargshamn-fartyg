@@ -30,6 +30,20 @@
   },
   {
    "assigned": true,
+   "dir": "ut",
+   "finished": null,
+   "from": "5 - Nya Västra kajen - Hargshamn",
+   "kaj": 5,
+   "kajnamn": "Nya Västra kajen",
+   "name": "CHIOS VICTORY",
+   "ordered": "2026-12-08T13:00:00Z",
+   "planned": "2026-12-09T07:00:00Z",
+   "started": null,
+   "status": "Definitiv",
+   "to": "N 3M ENE fyr Svartklubben"
+  },
+  {
+   "assigned": true,
    "dir": "in",
    "finished": null,
    "from": "S 2,5 M SE fyr Svartklubben",
@@ -41,20 +55,6 @@
    "started": null,
    "status": "Bekräftad",
    "to": "5 - Nya Västra kajen - Hargshamn"
-  },
-  {
-   "assigned": true,
-   "dir": "ut",
-   "finished": null,
-   "from": "5 - Nya Västra kajen - Hargshamn",
-   "kaj": 5,
-   "kajnamn": "Nya Västra kajen",
-   "name": "CHIOS VICTORY",
-   "ordered": "2026-12-08T13:00:00Z",
-   "planned": "2026-12-08T13:00:00Z",
-   "started": null,
-   "status": "Bekräftad",
-   "to": "N 3M ENE fyr Svartklubben"
   },
   {
    "assigned": true,
@@ -142,5 +142,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-07T09:31:04Z"
+ "updated": "2026-12-07T14:01:15Z"
 }
