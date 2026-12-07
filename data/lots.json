@@ -15,7 +15,7 @@
    "to": "5 - Nya Västra kajen - Hargshamn"
   },
   {
-   "assigned": false,
+   "assigned": true,
    "dir": "ut",
    "finished": null,
    "from": "5 - Nya Västra kajen - Hargshamn",
@@ -114,5 +114,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-07T08:31:00Z"
+ "updated": "2026-12-07T09:01:10Z"
 }
