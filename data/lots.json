@@ -36,10 +36,10 @@
    "kaj": 5,
    "kajnamn": "Nya Västra kajen",
    "name": "CHIOS VICTORY",
-   "ordered": "2026-12-08T13:00:00Z",
+   "ordered": "2026-12-09T07:00:00Z",
    "planned": "2026-12-09T07:00:00Z",
    "started": null,
-   "status": "Definitiv",
+   "status": "Bekräftad",
    "to": "N 3M ENE fyr Svartklubben"
   },
   {
@@ -142,5 +142,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-07T14:01:15Z"
+ "updated": "2026-12-07T14:31:03Z"
 }
