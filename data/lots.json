@@ -4,6 +4,20 @@
    "assigned": false,
    "dir": "ut",
    "finished": null,
+   "from": "4 - Stora kajen - Hargshamn",
+   "kaj": 4,
+   "kajnamn": "Stora kajen",
+   "name": "NORDLAND",
+   "ordered": "2026-12-12T17:00:00Z",
+   "planned": "2026-12-12T17:00:00Z",
+   "started": null,
+   "status": "Definitiv",
+   "to": "S 2,5 M SE fyr Svartklubben"
+  },
+  {
+   "assigned": false,
+   "dir": "ut",
+   "finished": null,
    "from": "5 - Nya Västra kajen - Hargshamn",
    "kaj": 5,
    "kajnamn": "Nya Västra kajen",
@@ -29,6 +43,20 @@
    "to": "N 3M ENE fyr Svartklubben"
   },
   {
+   "assigned": false,
+   "dir": "in",
+   "finished": null,
+   "from": "S 2,5 M SE fyr Svartklubben",
+   "kaj": 4,
+   "kajnamn": "Stora kajen",
+   "name": "NORDLAND",
+   "ordered": "2026-12-11T06:00:00Z",
+   "planned": "2026-12-11T06:00:00Z",
+   "started": null,
+   "status": "Definitiv",
+   "to": "4 - Stora kajen - Hargshamn"
+  },
+  {
    "assigned": true,
    "dir": "in",
    "finished": null,
@@ -51,9 +79,9 @@
    "kajnamn": "Nya Västra kajen",
    "name": "KATRIN",
    "ordered": "2026-12-10T05:00:00Z",
-   "planned": "2026-12-10T05:00:00Z",
+   "planned": "2026-12-10T06:00:00Z",
    "started": null,
-   "status": "Bekräftad",
+   "status": "Definitiv",
    "to": "5 - Nya Västra kajen - Hargshamn"
   },
   {
@@ -170,5 +198,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-08T12:01:15Z"
+ "updated": "2026-12-08T13:31:03Z"
 }
