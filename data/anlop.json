@@ -1,5 +1,16 @@
 [
  {
+  "anchor_start": "2026-12-05T19:10:39Z",
+  "arrival": "2026-12-06T08:40:40Z",
+  "before_log": false,
+  "departure": "2026-12-08T18:50:40Z",
+  "hours_at_quay": 58.2,
+  "hours_waiting": 13.5,
+  "imo": 9961910,
+  "mmsi": "218041490",
+  "name": "UNDEN"
+ },
+ {
   "anchor_start": null,
   "arrival": "2026-11-26T23:20:33Z",
   "before_log": false,

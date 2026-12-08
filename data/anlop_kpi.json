@@ -16,5 +16,21 @@
   "mmsi": "232032735",
   "name": "CELTIC PIONEER",
   "shipType": 70
+ },
+ {
+  "anchor_start": "2026-12-05T19:10:39Z",
+  "arrival": "2026-12-06T08:40:40Z",
+  "departure": "2026-12-08T18:50:40Z",
+  "hours_at_quay": 58.2,
+  "hours_waiting": 13.5,
+  "imo": 9961910,
+  "kaj": 4,
+  "kajnamn": "Stora kajen",
+  "length": 87,
+  "lots_in_planned": "2026-12-06T07:00:00Z",
+  "lots_in_started": "2026-12-06T06:45:00Z",
+  "mmsi": "218041490",
+  "name": "UNDEN",
+  "shipType": 70
  }
 ]
