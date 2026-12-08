@@ -9,15 +9,6 @@
    "name": "UNDEN",
    "shipType": 70
   },
-  "230042000": {
-   "anchor_start": "2026-12-06T08:50:46Z",
-   "arrival": null,
-   "before_log": false,
-   "first_seen": "2026-12-06T08:50:46Z",
-   "imo": 9129263,
-   "name": "BALTIC BRIGHT",
-   "shipType": 70
-  },
   "241337000": {
    "anchor_start": "2026-12-02T16:31:04Z",
    "arrival": "2026-12-03T08:30:59Z",
