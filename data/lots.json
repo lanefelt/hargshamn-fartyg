@@ -8,8 +8,8 @@
    "kaj": 4,
    "kajnamn": "Stora kajen",
    "name": "NORDLAND",
-   "ordered": "2026-12-14T17:00:00Z",
-   "planned": "2026-12-14T17:00:00Z",
+   "ordered": "2026-12-14T21:00:00Z",
+   "planned": "2026-12-14T21:00:00Z",
    "started": null,
    "status": "Bekräftad",
    "to": "S 2,5 M SE fyr Svartklubben"
@@ -25,8 +25,22 @@
    "ordered": "2026-12-13T13:00:00Z",
    "planned": "2026-12-13T13:00:00Z",
    "started": null,
-   "status": "Definitiv",
+   "status": "Bekräftad",
    "to": "S 2,5 M SE fyr Svartklubben"
+  },
+  {
+   "assigned": false,
+   "dir": "in",
+   "finished": null,
+   "from": "S 2,5 M SE fyr Svartklubben",
+   "kaj": 4,
+   "kajnamn": "Stora kajen",
+   "name": "NORDLAND",
+   "ordered": "2026-12-13T08:00:00Z",
+   "planned": "2026-12-13T08:00:00Z",
+   "started": null,
+   "status": "Bekräftad",
+   "to": "4 - Stora kajen - Hargshamn"
   },
   {
    "assigned": false,
@@ -39,7 +53,7 @@
    "ordered": "2026-12-12T02:00:00Z",
    "planned": "2026-12-12T02:00:00Z",
    "started": null,
-   "status": "Definitiv",
+   "status": "Bekräftad",
    "to": "5 - Nya Västra kajen - Hargshamn"
   },
   {
@@ -50,10 +64,10 @@
    "kaj": 5,
    "kajnamn": "Nya Västra kajen",
    "name": "KATRIN",
-   "ordered": "2026-12-11T09:00:00Z",
+   "ordered": "2026-12-11T23:30:00Z",
    "planned": "2026-12-11T23:30:00Z",
    "started": null,
-   "status": "Definitiv",
+   "status": "Bekräftad",
    "to": "S 2,5 M SE fyr Svartklubben"
   },
   {
@@ -69,20 +83,6 @@
    "started": null,
    "status": "Preliminär",
    "to": "N 3M ENE fyr Svartklubben"
-  },
-  {
-   "assigned": false,
-   "dir": "in",
-   "finished": null,
-   "from": "S 2,5 M SE fyr Svartklubben",
-   "kaj": 4,
-   "kajnamn": "Stora kajen",
-   "name": "NORDLAND",
-   "ordered": "2026-12-11T06:00:00Z",
-   "planned": "2026-12-11T06:00:00Z",
-   "started": null,
-   "status": "Bekräftad",
-   "to": "4 - Stora kajen - Hargshamn"
   },
   {
    "assigned": true,
@@ -226,5 +226,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-09T11:31:00Z"
+ "updated": "2026-12-09T12:01:14Z"
 }
