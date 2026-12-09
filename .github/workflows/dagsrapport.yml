@@ -24,4 +24,7 @@ jobs:
           MAIL_FROM: ${{ secrets.MAIL_FROM }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
           JOTFORM_API_KEY: ${{ secrets.JOTFORM_API_KEY }}
-        run: python scripts/dagsrapport.py
+          BATLISTA_PASS: ${{ secrets.BATLISTA_PASS }}
+        run: |
+          pip install -q openpyxl
+          python scripts/dagsrapport.py
