@@ -105,15 +105,15 @@
   .wxc .v small { font-size:13px; color:var(--muted); font-weight:normal; }
   .wxc .s { font-size:12px; color:var(--muted); margin-top:4px; line-height:1.4; }
   .arr { display:inline-block; width:22px; height:22px; }
-  .fc { display:flex; gap:6px; overflow-x:auto; padding:10px 2px 4px; }
-  .fc div { flex:0 0 58px; background:#fff; border:1px solid var(--line); border-radius:6px; text-align:center; padding:6px 2px; font-size:11px; color:var(--muted); }
+  .fc { display:flex; gap:5px; overflow-x:hidden; padding:10px 2px 4px; }
+  .fc div { flex:1 1 0; min-width:44px; background:#fff; border:1px solid var(--line); border-radius:6px; text-align:center; padding:6px 2px; font-size:11px; color:var(--muted); }
   .fc b { display:block; color:var(--navy); font-size:14px; margin:2px 0; }
   .fc .arr { display:block; margin:3px auto 0; width:18px; height:18px; }
   .fc .hi { border-color:#C2410C; background:#FDF2EC; } .fc .hi b { color:#C2410C; }
   .fc .odor { border-color:#B91C1C; background:#FDECEC; border-width:2px; } .fc .odor b { color:#B91C1C; }
   .fc .odorsoon { border:2px dashed #B91C1C; } .fc .os { display:block; font-size:10px; font-weight:bold; color:#B91C1C; margin-top:2px; }
   .warn.odorw { background:#FDECEC; border-left-color:#B91C1C; line-height:1.45; }
-  .fc .day { flex-basis:auto; background:none; border:0; writing-mode:vertical-rl; transform:rotate(180deg); font-weight:bold; color:var(--blue); padding:0; }
+  .fc .day { flex:0 0 auto; min-width:0; background:none; border:0; writing-mode:vertical-rl; transform:rotate(180deg); font-weight:bold; color:var(--blue); padding:0; }
   .warn { background:#FFF4E0; border-left:4px solid #E8A33D; border-radius:4px; padding:9px 12px; font-size:13px; margin:10px 0 0; }
   .ice { background:#EAF4FB; border-left:4px solid var(--cyan); border-radius:4px; padding:9px 12px; font-size:13px; margin:10px 0 0; line-height:1.45; }
   .note { font-size:11px; color:var(--muted); margin-top:8px; line-height:1.45; }
@@ -426,7 +426,8 @@ async function loadWeather() {
     document.getElementById('wxws').textContent = 'Från '+dirTxt(c.wind_from_direction)+', byar '+n1(c.wind_speed_of_gust)+' m/s · '+n1(c.air_temperature)+' °C · '+(SKY[c.symbol_code]||'')+' (prognos)';
     let html = '', lastDay = '';
     const H = 3600e3, odorAt = new Set(ts.filter(t => ODOR(t.data.wind_from_direction)).map(t => new Date(t.time).getTime()));
-    ts.filter((t,i) => new Date(t.time).getUTCHours() % 3 === 0).slice(0,17).forEach(t => {
+    const fcN = Math.max(5, Math.min(17, Math.floor((document.getElementById('wxfc').clientWidth - 40) / 50)));   // så många rutor som får plats utan scroll
+    ts.filter((t,i) => new Date(t.time).getUTCHours() % 3 === 0).slice(0,fcN).forEach(t => {
       const d = new Date(t.time), day = d.toLocaleDateString('sv-SE',{...tz,weekday:'short'});
       if (day !== lastDay) { html += '<div class="day">'+day+'</div>'; lastDay = day; }
       const g = t.data.wind_speed_of_gust;
