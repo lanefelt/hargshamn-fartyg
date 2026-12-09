@@ -92,8 +92,8 @@
    "kaj": 6,
    "kajnamn": "Nya Östra kajen",
    "name": "LIANNE",
-   "ordered": "2026-12-09T13:30:00Z",
-   "planned": "2026-12-09T13:30:00Z",
+   "ordered": "2026-12-09T14:30:00Z",
+   "planned": "2026-12-09T14:30:00Z",
    "started": null,
    "status": "Bekräftad",
    "to": "6 - Nya Östra kajen - Hargshamn"
@@ -109,7 +109,7 @@
    "ordered": "2026-12-09T07:05:00Z",
    "planned": "2026-12-09T07:05:00Z",
    "started": "2026-12-09T07:00:00Z",
-   "status": "Pågående",
+   "status": "Avslutad",
    "to": "N 3M ENE fyr Svartklubben"
   },
   {
@@ -198,5 +198,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-09T09:31:02Z"
+ "updated": "2026-12-09T10:01:13Z"
 }
