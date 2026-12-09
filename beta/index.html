@@ -84,9 +84,15 @@
   .dgi td { padding:6px; border-bottom:1px solid var(--line); vertical-align:top; } .dgi td:first-child { font-weight:bold; white-space:nowrap; color:#8A3F00; }
   .dgi tr.on td { background:#FFF1E0; } .dgi .x { position:absolute; right:10px; top:8px; border:0; background:none; font-size:24px; cursor:pointer; color:var(--muted); }
   .dgi .src { font-size:11px; color:var(--muted); }
-  #lots .lotsub { font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:bold; margin:14px 2px 6px; }
+  #lots .lotsub { font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:bold; margin:18px 2px 6px; }
+  #lots .lotsub.k { color:#0A629E; margin-top:4px; }
+  #lots table.hist { table-layout:fixed; }   /* samma kolumnbredder i båda tabellerna, så att de linjerar */
+  #lots col.c1 { width:17%; } #lots col.c2 { width:9%; } #lots col.c3 { width:22%; } #lots col.c4 { width:20%; } #lots col.c5 { width:13%; } #lots col.lo { width:19%; }
+  #lots table.done th { background:#DCE5EE; color:#3E4C59; }   /* avslutade: ljus rubrikrad och dämpad text */
+  #lots table.done td { color:#52606D; } #lots table.done td b { color:#3E4C59; font-weight:600; }
+  #lots table.hist tr.now td { background:#E8F4FB; }   /* pågående lotsning markeras */
   #lots .mob { display:none; font-size:11px; color:var(--muted); font-weight:normal; margin-top:2px; }
-  @media (max-width:600px) { #lots .lo, #lots .kn { display:none; } #lots .mob { display:block; } #lots table.hist th, #lots table.hist td { padding:7px 5px; font-size:11.5px; } #lots .badge { font-size:9px; padding:2px 4px; } }
+  @media (max-width:600px) { #lots .lo, #lots .kn { display:none; } #lots col.c1 { width:24%; } #lots col.c2 { width:13%; } #lots col.c3 { width:30%; } #lots col.c4 { width:12%; } #lots col.c5 { width:21%; } #lots .mob { display:block; } #lots table.hist th, #lots table.hist td { padding:7px 5px; font-size:11.5px; } #lots .badge { font-size:9px; padding:2px 4px; } }
   .badge { display:inline-block; font-size:10px; font-weight:bold; letter-spacing:.06em; padding:2px 6px; border-radius:3px; text-transform:uppercase; }
   .b-in { background:#E3F1E4; color:#2E7D32; } .b-ut { background:#E2EEF7; color:#0A629E; }
   .badge.dir, #lots .badge.dir { display:inline-flex; align-items:center; justify-content:center; gap:2px; box-sizing:border-box; width:40px; padding:2px 0; font-size:10px; letter-spacing:.04em; }
@@ -383,16 +389,16 @@ const ombord = c => fmt(c.started)+(c.finished ? '–'+new Date(c.finished).toLo
 function renderLots() {
   const el = document.getElementById('lots'); if (!el) return;
   const now = Date.now(), T = c => new Date(c.planned || c.ordered).getTime();
-  const row = (c, done) => '<tr><td>'+fmt(done ? (c.finished || c.started || c.planned) : c.planned)+'</td><td>'+DIRB(c.dir)+'</td><td><b>'+esc(c.name)+'</b>'+sxTag1(sxFor(c.name, (Object.values(names).find(x => sxNorm(x.name) === sxNorm(c.name))||{}).imo))+(c.started ? '<div class="mob">Lots ombord '+ombord(c)+'</div>' : '')+'</td><td>'+(c.kaj ? c.kaj+'<span class="kn"> '+esc(c.kajnamn||'')+'</span>' : '')
+  const row = (c, done) => '<tr'+(!done && c.started ? ' class="now"' : '')+'><td>'+fmt(done ? (c.finished || c.started || c.planned) : c.planned)+'</td><td>'+DIRB(c.dir)+'</td><td><b>'+esc(c.name)+'</b>'+sxTag1(sxFor(c.name, (Object.values(names).find(x => sxNorm(x.name) === sxNorm(c.name))||{}).imo))+(c.started ? '<div class="mob">Lots ombord '+ombord(c)+'</div>' : '')+'</td><td>'+(c.kaj ? c.kaj+'<span class="kn"> '+esc(c.kajnamn||'')+'</span>' : '')
       +'</td><td><span class="badge '+(STATUS_CLS[c.status]||'b-st')+'">'+esc(c.status)+'</span></td><td class="lo">'+(c.started ? ombord(c) : '')+'</td></tr>';
-  const table = (rows, done) => '<table class="hist"><tr><th>'+(done ? 'Avslutad' : 'Planerad')+'</th><th></th><th>Fartyg</th><th>Kaj</th><th>Status</th><th class="lo">Lots ombord</th></tr>'+rows.map(c => row(c, done)).join('')+'</table>';
+  const table = (rows, done) => '<table class="hist'+(done ? ' done' : '')+'"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col class="lo"></colgroup><tr><th>'+(done ? 'Avslutad' : 'Planerad')+'</th><th></th><th>Fartyg</th><th>Kaj</th><th>Status</th><th class="lo">Lots ombord</th></tr>'+rows.map(c => row(c, done)).join('')+'</table>';
   // aktuella: allt som inte är avslutat, äldsta först
   const cur = LOTS.filter(c => open_(c) && T(c) > now - 12*3600e3).sort((a,b) => T(a) - T(b));
   // avslutade: de fem senaste inom en vecka, nyaste först
   const done = LOTS.filter(c => !open_(c) && T(c) > now - 7*24*3600e3).sort((a,b) => T(b) - T(a)).slice(0, 5);
   if (!LOTS.length) { el.innerHTML = '<div class="empty">Lotsplanen har inte hämtats än.</div>'; return; }
-  el.innerHTML = (cur.length ? table(cur, false) : '<div class="empty">Inga beställda lotsningar till eller från Hargshamn just nu.</div>')
-    + (done.length ? '<div class="lotsub">Senast avslutade</div>' + table(done, true) : '');
+  el.innerHTML = '<div class="lotsub k">Kommande och pågående</div>' + (cur.length ? table(cur, false) : '<div class="empty">Inga beställda lotsningar till eller från Hargshamn just nu.</div>')
+    + (done.length ? '<div class="lotsub">Avslutade senaste veckan</div>' + table(done, true) : '');
 }
 
 // ---------- väder, vattenstånd och vintersjöfart ----------
