@@ -21,11 +21,39 @@
    "from": "5 - Nya Västra kajen - Hargshamn",
    "kaj": 5,
    "kajnamn": "Nya Västra kajen",
+   "name": "LAPPLAND",
+   "ordered": "2026-12-13T13:00:00Z",
+   "planned": "2026-12-13T13:00:00Z",
+   "started": null,
+   "status": "Definitiv",
+   "to": "S 2,5 M SE fyr Svartklubben"
+  },
+  {
+   "assigned": false,
+   "dir": "in",
+   "finished": null,
+   "from": "N 3M ENE fyr Svartklubben",
+   "kaj": 5,
+   "kajnamn": "Nya Västra kajen",
+   "name": "LAPPLAND",
+   "ordered": "2026-12-12T02:00:00Z",
+   "planned": "2026-12-12T02:00:00Z",
+   "started": null,
+   "status": "Definitiv",
+   "to": "5 - Nya Västra kajen - Hargshamn"
+  },
+  {
+   "assigned": false,
+   "dir": "ut",
+   "finished": null,
+   "from": "5 - Nya Västra kajen - Hargshamn",
+   "kaj": 5,
+   "kajnamn": "Nya Västra kajen",
    "name": "KATRIN",
    "ordered": "2026-12-11T09:00:00Z",
-   "planned": "2026-12-11T09:00:00Z",
+   "planned": "2026-12-11T23:30:00Z",
    "started": null,
-   "status": "Bekräftad",
+   "status": "Definitiv",
    "to": "S 2,5 M SE fyr Svartklubben"
   },
   {
@@ -36,8 +64,8 @@
    "kaj": 1,
    "kajnamn": "Lilla kajen",
    "name": "WILSON HORTEN",
-   "ordered": "2026-12-11T09:00:00Z",
-   "planned": "2026-12-11T09:00:00Z",
+   "ordered": "2026-12-11T15:00:00Z",
+   "planned": "2026-12-11T15:00:00Z",
    "started": null,
    "status": "Preliminär",
    "to": "N 3M ENE fyr Svartklubben"
@@ -198,5 +226,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-09T10:01:13Z"
+ "updated": "2026-12-09T11:31:00Z"
 }
