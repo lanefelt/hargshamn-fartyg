@@ -18,6 +18,24 @@
   "shipType": 70
  },
  {
+  "anchor_start": "2026-12-02T16:31:04Z",
+  "arrival": "2026-12-03T08:30:59Z",
+  "departure": "2026-12-09T07:50:39Z",
+  "hours_at_quay": 143.3,
+  "hours_waiting": 16.0,
+  "imo": 9680243,
+  "kaj": 5,
+  "kajnamn": "Nya Västra kajen",
+  "length": 180,
+  "lots_in_planned": "2026-12-03T06:00:00Z",
+  "lots_in_started": "2026-12-03T06:00:00Z",
+  "lots_ut_planned": "2026-12-09T07:05:00Z",
+  "lots_ut_started": "2026-12-09T07:05:00Z",
+  "mmsi": "241337000",
+  "name": "CHIOS VICTORY",
+  "shipType": 70
+ },
+ {
   "anchor_start": "2026-12-05T19:10:39Z",
   "arrival": "2026-12-06T08:40:40Z",
   "departure": "2026-12-08T18:50:40Z",

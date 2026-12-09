@@ -1,5 +1,16 @@
 [
  {
+  "anchor_start": "2026-12-02T16:31:04Z",
+  "arrival": "2026-12-03T08:30:59Z",
+  "before_log": false,
+  "departure": "2026-12-09T07:50:39Z",
+  "hours_at_quay": 143.3,
+  "hours_waiting": 16.0,
+  "imo": 9680243,
+  "mmsi": "241337000",
+  "name": "CHIOS VICTORY"
+ },
+ {
   "anchor_start": "2026-12-05T19:10:39Z",
   "arrival": "2026-12-06T08:40:40Z",
   "before_log": false,
