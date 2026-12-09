@@ -15,6 +15,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(__file__))
 import logg
+import batlista
 
 TZ = ZoneInfo('Europe/Stockholm')
 PAGE = 'https://hargshamn.hamnlogg.se/'
@@ -371,12 +372,12 @@ def lots_in(inn):
     return ('Lots in beställd <b style="color:%s">%s</b><br>%s' % (NAVY, fmt(inn['planned']), status_tag(inn.get('status')))) if inn else ''
 
 
-def lots_table(lots, now):
+def lots_table(lots, now, pidx=None, used=None):
     show = sorted([c for c in lots if c.get('status') != 'Avslutad' and c.get('planned')
                    and now - timedelta(hours=6) < t(c['planned']) < now + timedelta(days=4)], key=lambda c: c['planned'])
     if not show:
         return empty('Inga beställda lotsningar till eller från Hargshamn de närmaste dagarna.')
-    return lots_rows(show, False)
+    return lots_rows(show, False, pidx, used)
 
 
 def lots_done(lots, now):
@@ -387,7 +388,7 @@ def lots_done(lots, now):
     return lots_rows(done[:5], True) if done else ''
 
 
-def lots_rows(show, done):
+def lots_rows(show, done, pidx=None, used=None):
     def when(c):
         return fmt(c.get('finished') or c.get('started') or c['planned']) if done else fmt(c['planned'])
 
@@ -397,13 +398,23 @@ def lots_rows(show, done):
         if done and c.get('started'):
             k = ' · '.join(x for x in (k, 'lots ombord ' + fmt(c['started']) + ('–' + t(c['finished']).astimezone(TZ).strftime('%H:%M') if c.get('finished') else '')) if x)
         return k
+
+    def bx(c):
+        p = (pidx or {}).get(pnorm(c['name']))
+        if not p or done:
+            return ''
+        if used is not None:
+            used.add(pnorm(c['name']))
+        ic, lab = cargo_icon(p.get('last'))
+        return '<br><span style="font-size:12px;color:%s" title="%s">%s <b style="color:%s">%s</b>%s</span>' % (
+            MUTED, lab, ic, NAVY, p.get('last') or 'Last ej angiven', (' · ' + p['kund']) if p.get('kund') and p['kund'] != p.get('last') else '')
     rows = ''.join(
         '<tr><td style="padding:8px 0;border-bottom:1px solid %s;font-size:13px;font-weight:bold;color:%s;white-space:nowrap;font-family:Arial,Helvetica,sans-serif">%s</td>'
         '<td style="padding:8px 6px;border-bottom:1px solid %s;font-size:11px;font-weight:bold;color:%s;font-family:Arial,Helvetica,sans-serif">%s</td>'
-        '<td style="padding:8px 0;border-bottom:1px solid %s;font-size:13px;color:%s;font-family:Arial,Helvetica,sans-serif"><b>%s</b><br><span style="color:%s;font-size:12px">%s</span></td>'
+        '<td style="padding:8px 0;border-bottom:1px solid %s;font-size:13px;color:%s;font-family:Arial,Helvetica,sans-serif"><b>%s</b><br><span style="color:%s;font-size:12px">%s</span>%s</td>'
         '<td align="right" style="padding:8px 0;border-bottom:1px solid %s">%s</td></tr>' % (
             LINE, NAVY, when(c), LINE, GREEN if c['dir'] == 'in' else BLUE, dir_pill(c['dir']),
-            LINE, INK, c['name'], MUTED, sub(c), LINE, status_tag(c.get('status')))
+            LINE, INK, c['name'], MUTED, sub(c), bx(c), LINE, status_tag(c.get('status')))
         for c in show)
     th = '<td style="padding:8px 0 6px;border-bottom:2px solid %s;font-size:10px;font-weight:bold;letter-spacing:1px;color:%s;font-family:Arial,Helvetica,sans-serif"%s>%s</td>'
     hdr = '<tr>' + ''.join(th % (NAVY, MUTED, a, x) for x, a in (('AVSLUTAD' if done else 'PLANERAD', ''), ('', ''), ('FARTYG OCH KAJ', ''), ('STATUS', ' align="right"'))) + '</tr>'
@@ -428,7 +439,98 @@ def sanctions_block():
         '#FCEBEB' if red else '#FFF4E0', '#791F1F' if red else '#7A4800', rows)
 
 
-def build(now, ships, anlop, coming, lots=None, wx=None):
+VD = ['må', 'ti', 'on', 'to', 'fr', 'lö', 'sö']
+
+
+def pnorm(x):
+    return re.sub(r'[^A-ZÅÄÖ0-9]', '', (x or '').upper())
+
+
+def plan_days(c):
+    if c.get('fran') and c.get('till'):
+        n = (datetime.strptime(c['till'], '%Y-%m-%d') - datetime.strptime(c['fran'], '%Y-%m-%d')).days + 1
+        return '%d %s vid kaj' % (n, 'dag' if n == 1 else 'dagar')
+    return ''
+
+
+CARGO = [  # första träff vinner, ordningen spelar roll (RT-flis är returbränsle, inte biobränsle)
+    (('RDF', 'SRF', 'RT-FLIS', 'RETUR', 'AVFALL'), '&#9851;&#65039;', 'Returbränsle'),
+    (('SÅG', 'VIRKE', 'PLANK', 'TRÄ'), '&#129717;', 'Sågade trävaror'),
+    (('MASSAVED', 'TIMMER', 'RUNDVIRKE', 'MASSA'), '&#127794;', 'Rundvirke'),
+    (('FLIS', 'PELLET', 'BIO', 'TORV', 'BARK'), '&#128293;', 'Biobränsle'),
+    (('VETE', 'KORN', 'HAVRE', 'RÅG', 'RAPS', 'SPANNMÅL', 'MALT'), '&#127806;', 'Spannmål'),
+    (('SKROT', 'STÅL', 'PLÅT', 'JÄRN', 'METALL'), '&#128297;', 'Metall och skrot'),
+    (('PUMICE', 'STEN', 'GRUS', 'SAND', 'KALK', 'MINERAL', 'DOLOMIT', 'MALM'), '&#129704;', 'Mineraler'),
+    (('CEMENT', 'BETONG'), '&#129521;', 'Cement'),
+    (('SALT',), '&#129474;', 'Salt'),
+    (('PROJEKT',), '&#127959;&#65039;', 'Projektlast'),
+    (('GÖDSEL', 'GÖDNING'), '&#127793;', 'Gödsel'),
+]
+
+
+def cargo_icon(last):
+    u = (last or '').upper()
+    return next(((ic, lab) for keys, ic, lab in CARGO if any(k in u for k in keys)), ('&#128230;', 'Övrig last'))
+
+
+def plan_meta(c, with_kaj=False):
+    d = datetime.strptime(c['eta'], '%Y-%m-%d') if c.get('eta') else None
+    parts = ['BÅTLISTAN', ('ETA ' + VD[d.weekday()] + ' ' + d.strftime('%y-%m-%d')) if d else ('I hamn' if c.get('i_hamn') else '')]
+    if with_kaj and c.get('kaj'):
+        parts.append(('Kaj %s %s' % (c['kaj'], c.get('kajnamn') or '')).strip())
+    parts.append(plan_days(c))
+    return ' · '.join(p for p in parts if p)
+
+
+def cargo_box(c, meta=''):
+    """Liten ruta med ikon för lasttypen, last och kund. Bara i mejlet, aldrig på sidan."""
+    ic, lab = cargo_icon(c.get('last'))
+    last = c.get('last') or 'Last ej angiven'
+    kund = ('<span style="color:%s;font-weight:normal"> &middot; %s</span>' % (MUTED, c['kund'])) if c.get('kund') and c['kund'] != c.get('last') else ''
+    meta = ('<div style="font-size:11px;color:%s;margin-top:2px;letter-spacing:.3px">%s</div>' % (MUTED, meta)) if meta else ''
+    return ('<table role="presentation" cellspacing="0" cellpadding="0" style="margin-top:6px;background:%s;border-radius:6px;width:100%%"><tr>'
+            '<td width="34" align="center" valign="middle" style="padding:7px 0 7px 6px;font-size:20px;line-height:1" title="%s">%s</td>'
+            '<td valign="middle" style="padding:7px 10px 7px 6px;font-family:Arial,Helvetica,sans-serif">'
+            '<div style="font-size:13px;font-weight:bold;color:%s">%s%s</div>%s</td></tr></table>') % (BG, lab, ic, NAVY, last, kund, meta)
+
+
+def plan_line(c, with_kaj=False):
+    """Båtlistans uppgifter i ett fartygskort: last och kund i en ruta, ETA och dagar vid kaj under."""
+    return cargo_box(c, plan_meta(c, with_kaj))
+
+
+def plan_block(plan, now, used=()):
+    """Anlöp i båtlistan som inte redan syns i ett fartygskort, med last och kund (bara i mejlet, aldrig på sidan)."""
+    if plan is None:
+        return ''
+    today = now.astimezone(TZ).date().isoformat()
+    calls = sorted([c for c in plan['calls'] if c.get('eta') and c['eta'] >= today and pnorm(c['name']) not in used], key=lambda c: c['eta'])
+    vd = VD
+    out = head('LÄNGRE FRAM ENLIGT BÅTLISTAN', NAVY)
+    if not calls:
+        return out + empty('Inga fler kommande anlöp i den senaste båtlistan.')
+    rows = ''
+    for c in calls:
+        d = datetime.strptime(c['eta'], '%Y-%m-%d')
+        kaj = ('Kaj %s %s' % (c['kaj'], c.get('kajnamn') or '')).strip() if c.get('kaj') else 'Kaj ej angiven'
+        rows += ('<tr><td style="padding:10px 0;border-bottom:1px solid %s;font-family:Arial,Helvetica,sans-serif">'
+                 '<table role="presentation" width="100%%" cellspacing="0" cellpadding="0"><tr>'
+                 '<td style="font-size:14px;font-weight:bold;color:%s">%s</td>'
+                 '<td align="right" style="font-size:12px;font-weight:bold;color:%s;white-space:nowrap">ETA %s %s</td></tr></table>'
+                 '<div style="font-size:12px;color:%s;margin-top:2px">%s</div>%s</td></tr>') % (
+            LINE, NAVY, c['name'], NAVY, vd[d.weekday()], d.strftime('%y-%m-%d'), MUTED,
+            ' · '.join(x for x in (kaj, plan_days(c)) if x), cargo_box(c))
+    mott = t(plan['received']).astimezone(TZ).strftime('%y-%m-%d %H:%M') if plan.get('received') else ''
+    return out + ('<div style="background:#ffffff;border-radius:8px;padding:4px 16px 6px"><table role="presentation" width="100%%" cellspacing="0" cellpadding="0">%s</table>'
+                  '%s</div>') % (rows, '' if used else '<div style="font-size:11px;color:%s;padding:6px 0 4px">Björsbo Shipping, lista mottagen %s. Last och kund visas bara i detta mejl.</div>' % (MUTED, mott))
+
+
+def plan_note(plan):
+    mott = t(plan['received']).astimezone(TZ).strftime('%y-%m-%d %H:%M') if plan.get('received') else ''
+    return '<div style="font-size:11px;color:%s;padding:2px 4px 0">Last och kund enligt Björsbo Shippings båtlista, mottagen %s. Visas bara i detta mejl, aldrig på webbsidan.</div>' % (MUTED, mott)
+
+
+def build(now, ships, anlop, coming, lots=None, wx=None, plan=None):
     day = now - timedelta(hours=24)
     quay = [(m, s) for m, s in ships.items() if s.get('arrival') or s.get('before_log')]
     redd = [(m, s) for m, s in ships.items() if s.get('anchor_start') and not s.get('arrival') and not s.get('before_log')]
@@ -436,6 +538,16 @@ def build(now, ships, anlop, coming, lots=None, wx=None):
     known = {(s.get('name') or '').strip().upper() for s in ships.values()} | {n.strip().upper() for _, n, _, _ in coming}
     expected = [c for c in sorted(lots, key=lambda c: c.get('planned') or '')
                 if c['dir'] == 'in' and c.get('status') != 'Avslutad' and c['name'] not in known]
+
+    pidx = {pnorm(c['name']): c for c in (plan or {}).get('calls', [])}
+    used = set()
+
+    def bl(name, with_kaj=False):
+        c = pidx.get(pnorm(name))
+        if not c:
+            return ''
+        used.add(pnorm(name))
+        return plan_line(c, with_kaj)
 
     body = sanctions_block() + head('VID KAJ', GREEN)
     for m, s in sorted(quay, key=lambda x: x[1].get('arrival') or ''):
@@ -455,7 +567,7 @@ def build(now, ships, anlop, coming, lots=None, wx=None):
         dep = ('Avgår enligt lotsplanen <b style="color:%s">%s</b>%s<br>%s' % (
             NAVY, fmt(ut['planned']), (' till <b style="color:%s">%s</b>' % (NAVY, cap(dest))) if dest and not DEST.search(dest) else '',
             status_tag(ut.get('status')))) if ut else ''
-        body += card(GREEN, s['name'], typ_, pin, ' · '.join(rest + ([size] if size else [])), '', ank + ('<br>' + dep if dep else ''), dg_tag(s.get('shipType')))
+        body += card(GREEN, s['name'], typ_, pin, ' · '.join(rest + ([size] if size else [])), '', ank + ('<br>' + dep if dep else '') + bl(s['name']), dg_tag(s.get('shipType')))
     if not quay:
         body += empty('Inget fartyg vid kaj just nu.')
 
@@ -467,7 +579,7 @@ def build(now, ships, anlop, coming, lots=None, wx=None):
         inn = next((c for c in lots_for(lots, s['name']) if c['dir'] == 'in' and c.get('status') != 'Avslutad'), None)
         dest = DESTS.get(str(m), '')
         sub = ' · '.join(rest + ([size] if size else []) + (['Destination ' + cap(dest)] if dest else []))
-        foot = 'Ligger still sedan ' + fmt(s['anchor_start']) + ('<br>' + lots_in(inn) if inn else '')
+        foot = 'Ligger still sedan ' + fmt(s['anchor_start']) + ('<br>' + lots_in(inn) if inn else '') + bl(s['name'], not inn)
         body += card(ORANGE, s['name'], typ_, kaj_pin(inn, 'Planerad'), sub, dur(h), foot, dg_tag(s.get('shipType')))
     if not redd:
         body += empty('Inga fartyg väntar på redden.')
@@ -480,13 +592,14 @@ def build(now, ships, anlop, coming, lots=None, wx=None):
         dest = DESTS.get(str(m), '')
         sub = ' · '.join(rest + ([size] if size else []) + (['Destination ' + cap(dest)] if dest else []))
         right = '<span style="font-size:13px">' + ('ETA ' + e.astimezone(TZ).strftime('%y-%m-%d %H:%M') if e else 'ETA saknas') + '</span>'
-        body += card(CYAN, name, typ_, kaj_pin(inn, 'Planerad'), sub, right, lots_in(inn), dg_tag(st))
+        body += card(CYAN, name, typ_, kaj_pin(inn, 'Planerad'), sub, right, (lots_in(inn) or '') + bl(name, not inn), dg_tag(st))
     for c in expected:
-        body += card(CYAN, c['name'], 'Lotsplan', kaj_pin(c, 'Planerad'), 'Syns inte i AIS-området än', '', lots_in(c))
+        body += card(CYAN, c['name'], 'Lotsplan', kaj_pin(c, 'Planerad'), 'Syns inte i AIS-området än', '', lots_in(c) + bl(c['name']))
     if not coming and not expected:
         body += empty('Inget fartyg har angett Hargshamn som destination.')
-
-    body += head('LOTSPLAN', BLUE) + lots_table(lots, now)
+    lt = lots_table(lots, now, pidx, used)
+    body += plan_block(plan, now, used)
+    body += head('LOTSPLAN', BLUE) + lt + (plan_note(plan) if used else '')
     done = lots_done(lots, now)
     if done:
         body += ('<div style="font-size:11px;font-weight:bold;letter-spacing:2px;color:%s;margin:14px 4px 8px">AVSLUTADE SENASTE DYGNET</div>' % MUTED) + done
@@ -542,6 +655,15 @@ def build(now, ships, anlop, coming, lots=None, wx=None):
     return html, text
 
 
+def plan_full():
+    """Båtlistan med last och kund direkt ur brevlådan. None om den inte går att hämta."""
+    try:
+        return batlista.latest(full=True)
+    except Exception as ex:
+        print('Båtlistan kunde inte hämtas:', ex)
+        return None
+
+
 def main():
     need = ['SMTP_HOST', 'SMTP_PORT', 'SMTP_USER', 'SMTP_PASS', 'MAIL_FROM']
     if not all(os.environ.get(k) for k in need):
@@ -557,7 +679,7 @@ def main():
     state = logg.load('state.json', {'ships': {}})
     ships = state.get('ships', {})
     html, text = build(now, ships, logg.load('anlop.json', []), on_the_way(ships, now),
-                       logg.load('lots.json', {}).get('calls', []), weather(now))
+                       logg.load('lots.json', {}).get('calls', []), weather(now), plan_full())
     datum = now.astimezone(TZ).strftime('%Y-%m-%d')
 
     # de fasta mottagarna (MAIL_TO) får också en rad om vilka som får mejlet
