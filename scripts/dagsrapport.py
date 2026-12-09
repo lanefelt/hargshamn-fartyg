@@ -503,6 +503,8 @@ def plan_block(plan, now, used=()):
     """Anlöp i båtlistan som inte redan syns i ett fartygskort, med last och kund (bara i mejlet, aldrig på sidan)."""
     if plan is None:
         return ''
+    if plan.get('error'):
+        return head('LÄNGRE FRAM ENLIGT BÅTLISTAN', NAVY) + empty('Båtlistan kunde inte läsas i morse (%s). Kontrollera att Björsbos mall inte har ändrats.' % plan['error'])
     today = now.astimezone(TZ).date().isoformat()
     calls = sorted([c for c in plan['calls'] if c.get('eta') and c['eta'] >= today and pnorm(c['name']) not in used], key=lambda c: c['eta'])
     vd = VD
@@ -661,7 +663,7 @@ def plan_full():
         return batlista.latest(full=True)
     except Exception as ex:
         print('Båtlistan kunde inte hämtas:', ex)
-        return None
+        return {'error': str(ex), 'calls': []}
 
 
 def main():
