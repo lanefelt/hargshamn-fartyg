@@ -106,8 +106,8 @@
    "kaj": 5,
    "kajnamn": "Nya Västra kajen",
    "name": "KATRIN",
-   "ordered": "2026-12-10T07:30:00Z",
-   "planned": "2026-12-10T07:30:00Z",
+   "ordered": "2026-12-10T07:45:00Z",
+   "planned": "2026-12-10T07:45:00Z",
    "started": null,
    "status": "Bekräftad",
    "to": "5 - Nya Västra kajen - Hargshamn"
@@ -226,5 +226,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-09T17:01:20Z"
+ "updated": "2026-12-09T20:01:12Z"
 }
