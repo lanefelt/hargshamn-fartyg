@@ -185,7 +185,7 @@ def alert(hits):
     msg['To'] = ', '.join(to)
     msg.set_content('Sanktionskontrollen för Hargshamn har hittat:\n\n' + '\n'.join('- ' + x for x in lines)
                     + '\n\nKontrollera uppgifterna mot listan innan beslut. EU-listan: ' + DMA
-                    + '\nSe fartyget på https://lanefelt.github.io/hargshamn-fartyg/\n')
+                    + '\nSe fartyget på https://hargshamn.hamnlogg.se/\n')
     port = int(os.environ['SMTP_PORT'])
     if port == 465:
         with smtplib.SMTP_SSL(os.environ['SMTP_HOST'], port, context=ssl.create_default_context()) as s:

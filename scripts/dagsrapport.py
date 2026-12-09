@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import logg
 
 TZ = ZoneInfo('Europe/Stockholm')
-PAGE = 'https://lanefelt.github.io/hargshamn-fartyg/'
+PAGE = 'https://hargshamn.hamnlogg.se/'
 FORM_ID = '263273393605056'
 FORM_URL = PAGE + '#prenumerera'
 DOMAINS = re.compile(r'^[^@\s]+@(hargshamn|sveahamn)\.se$', re.I)
