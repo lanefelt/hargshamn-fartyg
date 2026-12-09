@@ -67,7 +67,7 @@
    "ordered": "2026-12-10T08:00:00Z",
    "planned": "2026-12-10T08:00:00Z",
    "started": null,
-   "status": "Definitiv",
+   "status": "Bekräftad",
    "to": "1 - Lilla kajen - Hargshamn"
   },
   {
@@ -108,7 +108,7 @@
    "name": "CHIOS VICTORY",
    "ordered": "2026-12-09T07:05:00Z",
    "planned": "2026-12-09T07:05:00Z",
-   "started": "2026-12-09T07:05:00Z",
+   "started": "2026-12-09T07:00:00Z",
    "status": "Pågående",
    "to": "N 3M ENE fyr Svartklubben"
   },
@@ -198,5 +198,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-09T07:31:00Z"
+ "updated": "2026-12-09T08:01:14Z"
 }
