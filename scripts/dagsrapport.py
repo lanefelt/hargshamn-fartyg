@@ -405,9 +405,10 @@ def lots_rows(show, done, pidx=None, used=None):
             return ''
         if used is not None:
             used.add(pnorm(c['name']))
-        ic, lab = cargo_icon(p.get('last'))
-        return '<br><span style="font-size:12px;color:%s" title="%s">%s <b style="color:%s">%s</b>%s</span>' % (
-            MUTED, lab, ic, NAVY, p.get('last') or 'Last ej angiven', (' · ' + p['kund']) if p.get('kund') and p['kund'] != p.get('last') else '')
+        col, lab = cargo_kind(p.get('last'))
+        return ('<br><span style="font-size:12px;color:%s"><span style="display:inline-block;width:8px;height:8px;border-radius:4px;background:%s;vertical-align:0"></span>'
+                ' <b style="color:%s">%s</b>%s</span>') % (
+            MUTED, col, NAVY, p.get('last') or 'Last ej angiven', (' · ' + p['kund']) if p.get('kund') and p['kund'] != p.get('last') else '')
     rows = ''.join(
         '<tr><td style="padding:8px 0;border-bottom:1px solid %s;font-size:13px;font-weight:bold;color:%s;white-space:nowrap;font-family:Arial,Helvetica,sans-serif">%s</td>'
         '<td style="padding:8px 6px;border-bottom:1px solid %s;font-size:11px;font-weight:bold;color:%s;font-family:Arial,Helvetica,sans-serif">%s</td>'
@@ -454,23 +455,24 @@ def plan_days(c):
 
 
 CARGO = [  # första träff vinner, ordningen spelar roll (RT-flis är returbränsle, inte biobränsle)
-    (('RDF', 'SRF', 'RT-FLIS', 'RETUR', 'AVFALL'), '&#9851;&#65039;', 'Returbränsle'),
-    (('SÅG', 'VIRKE', 'PLANK', 'TRÄ'), '&#129717;', 'Sågade trävaror'),
-    (('MASSAVED', 'TIMMER', 'RUNDVIRKE', 'MASSA'), '&#127794;', 'Rundvirke'),
-    (('FLIS', 'PELLET', 'BIO', 'TORV', 'BARK'), '&#128293;', 'Biobränsle'),
-    (('VETE', 'KORN', 'HAVRE', 'RÅG', 'RAPS', 'SPANNMÅL', 'MALT'), '&#127806;', 'Spannmål'),
-    (('SKROT', 'STÅL', 'PLÅT', 'JÄRN', 'METALL'), '&#128297;', 'Metall och skrot'),
-    (('PUMICE', 'STEN', 'GRUS', 'SAND', 'KALK', 'MINERAL', 'DOLOMIT', 'MALM'), '&#129704;', 'Mineraler'),
-    (('CEMENT', 'BETONG'), '&#129521;', 'Cement'),
-    (('SALT',), '&#129474;', 'Salt'),
-    (('PROJEKT',), '&#127959;&#65039;', 'Projektlast'),
-    (('GÖDSEL', 'GÖDNING'), '&#127793;', 'Gödsel'),
+    (('RDF', 'SRF', 'RT-FLIS', 'RETUR', 'AVFALL'), '#6B7F3A', 'Returbränsle'),
+    (('SÅG', 'VIRKE', 'PLANK', 'TRÄ'), '#A0632B', 'Sågade trävaror'),
+    (('MASSAVED', 'TIMMER', 'RUNDVIRKE', 'MASSA'), '#3F6E4A', 'Rundvirke'),
+    (('FLIS', 'PELLET', 'BIO', 'TORV', 'BARK'), '#B5651D', 'Biobränsle'),
+    (('VETE', 'KORN', 'HAVRE', 'RÅG', 'RAPS', 'SPANNMÅL', 'MALT'), '#C99A2E', 'Spannmål'),
+    (('SKROT', 'STÅL', 'PLÅT', 'JÄRN', 'METALL'), '#5B6B7A', 'Metall och skrot'),
+    (('PUMICE', 'STEN', 'GRUS', 'SAND', 'KALK', 'MINERAL', 'DOLOMIT', 'MALM'), '#7A6F64', 'Mineraler'),
+    (('CEMENT', 'BETONG'), '#8A8F96', 'Cement'),
+    (('SALT',), '#4F7FA6', 'Salt'),
+    (('PROJEKT',), '#8C5A9E', 'Projektlast'),
+    (('GÖDSEL', 'GÖDNING'), '#5E8B3A', 'Gödsel'),
 ]
 
 
-def cargo_icon(last):
+def cargo_kind(last):
+    """Färg och kategori för lasten. Färgen används som en kant eller prick, inga ikoner (de kan ge skräppostpoäng)."""
     u = (last or '').upper()
-    return next(((ic, lab) for keys, ic, lab in CARGO if any(k in u for k in keys)), ('&#128230;', 'Övrig last'))
+    return next(((col, lab) for keys, col, lab in CARGO if any(k in u for k in keys)), (MUTED, 'Övrig last'))
 
 
 def plan_meta(c, with_kaj=False):
@@ -483,15 +485,15 @@ def plan_meta(c, with_kaj=False):
 
 
 def cargo_box(c, meta=''):
-    """Liten ruta med ikon för lasttypen, last och kund. Bara i mejlet, aldrig på sidan."""
-    ic, lab = cargo_icon(c.get('last'))
+    """Ruta med lastens kategori, last och kund. Bara i mejlet, aldrig på sidan."""
+    col, lab = cargo_kind(c.get('last'))
     last = c.get('last') or 'Last ej angiven'
     kund = ('<span style="color:%s;font-weight:normal"> &middot; %s</span>' % (MUTED, c['kund'])) if c.get('kund') and c['kund'] != c.get('last') else ''
-    meta = ('<div style="font-size:11px;color:%s;margin-top:2px;letter-spacing:.3px">%s</div>' % (MUTED, meta)) if meta else ''
-    return ('<table role="presentation" cellspacing="0" cellpadding="0" style="margin-top:6px;background:%s;border-radius:6px;width:100%%"><tr>'
-            '<td width="34" align="center" valign="middle" style="padding:7px 0 7px 6px;font-size:20px;line-height:1" title="%s">%s</td>'
-            '<td valign="middle" style="padding:7px 10px 7px 6px;font-family:Arial,Helvetica,sans-serif">'
-            '<div style="font-size:13px;font-weight:bold;color:%s">%s%s</div>%s</td></tr></table>') % (BG, lab, ic, NAVY, last, kund, meta)
+    meta = ('<div style="font-size:11px;color:%s;margin-top:3px">%s</div>' % (MUTED, meta)) if meta else ''
+    return ('<div style="margin-top:8px;background:%s;border-left:3px solid %s;border-radius:0 6px 6px 0;padding:7px 10px;font-family:Arial,Helvetica,sans-serif">'
+            '<div style="font-size:10px;font-weight:bold;letter-spacing:1px;color:%s">%s</div>'
+            '<div style="font-size:13px;font-weight:bold;color:%s;margin-top:2px">%s%s</div>%s</div>') % (
+        BG, col, col, lab.upper(), NAVY, last, kund, meta)
 
 
 def plan_line(c, with_kaj=False):
