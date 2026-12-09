@@ -122,8 +122,8 @@
    "name": "LIANNE",
    "ordered": "2026-12-09T14:30:00Z",
    "planned": "2026-12-09T14:30:00Z",
-   "started": null,
-   "status": "Bekräftad",
+   "started": "2026-12-09T14:10:00Z",
+   "status": "Pågående",
    "to": "6 - Nya Östra kajen - Hargshamn"
   },
   {
@@ -226,5 +226,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-09T12:01:14Z"
+ "updated": "2026-12-09T14:31:08Z"
 }
