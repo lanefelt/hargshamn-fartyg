@@ -1,0 +1,39 @@
+name: Kontrollera båtlistan
+
+# Läser senaste båtlistan i batlista@hamnlogg.se utan att skicka något eller spara något.
+# Loggen är öppen, därför skrivs bara antal och tid ut, aldrig namn, last eller kund.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kontroll:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Läs båtlistan
+        env:
+          BATLISTA_PASS: ${{ secrets.BATLISTA_PASS }}
+        run: |
+          pip install -q openpyxl
+          cd scripts
+          python - <<'PY'
+          from datetime import date
+          import batlista
+          p = batlista.latest(full=True)
+          if not p:
+              print('Ingen båtlista hittades i brevlådan.')
+          else:
+              c = p['calls']
+              idag = date.today().isoformat()
+              print('Mottagen (UTC):', p['received'])
+              print('Fartyg i Hargshamn-delen:', len(c))
+              print('Med ETA i dag eller senare:', sum(1 for x in c if x.get('eta') and x['eta'] >= idag))
+              print('Med last ifylld:', sum(1 for x in c if x.get('last')))
+              print('Med kund ifylld:', sum(1 for x in c if x.get('kund')))
+          PY
