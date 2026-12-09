@@ -516,29 +516,44 @@ function spawn(w, h) { const z = wzone(); let x, y;
 function wmask(w, h) { const z = wzone(), g = wctx.createRadialGradient(z.x, z.y, z.r*0.6, z.x, z.y, z.r);
   g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
   wctx.save(); wctx.globalCompositeOperation = 'destination-in'; wctx.globalAlpha = 1; wctx.fillStyle = g; wctx.fillRect(0, 0, w, h); wctx.restore(); }
-const TRAIL = 10;
+// vindpilar: genomskinliga konturpilar som böjer sig efter ett mjukt flöde runt SMHI:s riktning
+// storleken anpassas efter skärmen (mindre på mobil), antalet efter hur stor del av vindzonen som syns
+const WLIFE = 420;
+function wscale(w, h) { return Math.max(0.6, Math.min(1, Math.min(w, h) / 700)); }
+function wplen(p) { let s = 0; for (let k = 1; k < p.length; k++) s += Math.hypot(p[k][0]-p[k-1][0], p[k][1]-p[k-1][1]); return s; }
+function wresample(p, n) { const step = wplen(p)/(n-1), out = [p[0]]; let acc = 0, k = 1, need = step, prev = p[0];
+  while (k < p.length && out.length < n-1) { const cur = p[k], seg = Math.hypot(cur[0]-prev[0], cur[1]-prev[1]);
+    if (acc + seg >= need) { const r = (need-acc)/seg, q = [prev[0]+(cur[0]-prev[0])*r, prev[1]+(cur[1]-prev[1])*r]; out.push(q); prev = q; acc = 0; }
+    else { acc += seg; prev = cur; k++; } }
+  out.push(p[p.length-1]); return out; }
+function wArrow(pts, bw, alpha, col) {
+  if (pts.length < 2 || wplen(pts) < 8) return; pts = wresample(pts, 12);
+  const L = [], R = [];
+  for (let k = 0; k < pts.length; k++) { const a = pts[Math.max(0,k-1)], b = pts[Math.min(pts.length-1,k+1)], dx = b[0]-a[0], dy = b[1]-a[1], m = Math.hypot(dx,dy) || 1, w = bw/2*(0.45 + 0.55*k/(pts.length-1));
+    L.push([pts[k][0] - dy/m*w, pts[k][1] + dx/m*w]); R.push([pts[k][0] + dy/m*w, pts[k][1] - dx/m*w]); }
+  const e = pts[pts.length-1], q = pts[pts.length-3]; let dx = e[0]-q[0], dy = e[1]-q[1]; const m = Math.hypot(dx,dy) || 1; dx /= m; dy /= m;
+  wctx.beginPath(); wctx.moveTo(L[0][0], L[0][1]); for (const p of L) wctx.lineTo(p[0], p[1]);
+  wctx.lineTo(e[0] - dy*bw, e[1] + dx*bw); wctx.lineTo(e[0] + dx*bw*1.1, e[1] + dy*bw*1.1); wctx.lineTo(e[0] + dy*bw, e[1] - dx*bw);
+  for (let k = R.length-1; k >= 0; k--) wctx.lineTo(R[k][0], R[k][1]);
+  wctx.closePath(); wctx.strokeStyle = col; wctx.globalAlpha = alpha; wctx.stroke(); }
+let wt = 0;
 function windFrame() {
   const w = windCanvas.clientWidth, h = windCanvas.clientHeight;
   if (WIND.dir != null && !document.hidden && w && map.getZoom() < WMINZ) wctx.clearRect(0, 0, w, h);
   else if (WIND.dir != null && !document.hidden && w) {
-    if (!parts.length) { const z = wzone(); parts = Array.from({ length: Math.max(40, Math.round(Math.min(w*h, Math.PI*z.r*z.r)/3200)) }, () => spawn(w, h)); }
-    const zc = wzone();
-    wctx.clearRect(0, 0, w, h);
-    const to = (WIND.dir + 180) * Math.PI/180, v = 0.45 + Math.min(WIND.ms, 25) * 0.15;
-    const dx = Math.sin(to)*v, dy = -Math.cos(to)*v;
+    const S = wscale(w, h), zc = wzone();
+    if (!parts.length) { const vis = Math.min(w*h, Math.PI*zc.r*zc.r); parts = Array.from({ length: Math.max(8, Math.min(60, Math.round(vis/(11300*S*S)))) }, () => Object.assign(spawn(w, h), { age: Math.floor(Math.random()*WLIFE) })); }
+    wctx.clearRect(0, 0, w, h); wt++;
+    const base = (WIND.dir + 180) * Math.PI/180, d = Math.max(0.5, WIND.ms) * 0.11 * S, target = (26 + Math.min(WIND.ms, 20)*0.8) * S, bw = 10*S;
+    wctx.lineWidth = 1.2; wctx.lineJoin = 'round';
+    const col = ODOR(WIND.dir) ? '#B91C1C' : '#0A629E';
     for (const p of parts) {
-      const f = 1 + (p.age % 9)/18;
-      p.t.push([p.x, p.y]); if (p.t.length > TRAIL) p.t.shift();
-      p.x += dx*f; p.y += dy*f; p.age++;
-      if (p.age > 160 || Math.hypot(p.x - zc.x, p.y - zc.y) > zc.r) Object.assign(p, spawn(w, h), { age:0, t:[] });
-    }
-    // svansen ritas i lager, svagast längst bak
-    wctx.lineCap = 'round'; wctx.lineWidth = 1.3;
-    wctx.strokeStyle = ODOR(WIND.dir) ? '#B91C1C' : '#0B1F33';
-    for (let k = 1; k < TRAIL; k++) {
-      wctx.globalAlpha = 0.38 * k / TRAIL; wctx.beginPath();
-      for (const p of parts) { const a = p.t[k-1], b = p.t[k]; if (a && b) { wctx.moveTo(a[0], a[1]); wctx.lineTo(b[0], b[1]); } }
-      wctx.stroke();
+      const hd = base + Math.sin(p.x*0.012 + wt*0.004)*0.18 + Math.cos(p.y*0.015 - wt*0.003)*0.12;
+      p.x += Math.sin(hd)*d; p.y -= Math.cos(hd)*d; p.age++;
+      p.t.push([p.x, p.y]); while (p.t.length > 2 && wplen(p.t.slice(1)) >= target) p.t.shift();
+      const fade = Math.min(1, p.age/80) * Math.min(1, (WLIFE - p.age)/80) * Math.min(1, wplen(p.t)/target);
+      wArrow(p.t, bw, 0.16*fade, col);
+      if (p.age > WLIFE || Math.hypot(p.x - zc.x, p.y - zc.y) > zc.r) Object.assign(p, spawn(w, h), { age:0, t:[] });
     }
     wctx.globalAlpha = 1; wmask(w, h);
   }
@@ -557,15 +572,11 @@ sizeWind(); window.addEventListener('resize', sizeWind); map.on('zoomstart moves
 function windStatic() {
   const w = windCanvas.clientWidth, h = windCanvas.clientHeight; wctx.clearRect(0,0,w,h);
   if (WIND.dir == null || map.getZoom() < WMINZ) return;
-  const to = (WIND.dir + 180) * Math.PI/180, L = 12 + Math.min(WIND.ms, 20);
-  wctx.strokeStyle = 'rgba(10,98,158,0.5)'; wctx.fillStyle = 'rgba(10,98,158,0.5)'; wctx.lineWidth = 1.6;
-  for (let y = 40; y < h; y += 70) for (let x = 40 + ((y/70) % 2) * 35; x < w; x += 70) {
-    const ex = x + Math.sin(to)*L/2, ey = y - Math.cos(to)*L/2, sx = x - Math.sin(to)*L/2, sy = y + Math.cos(to)*L/2;
-    wctx.beginPath(); wctx.moveTo(sx, sy); wctx.lineTo(ex, ey); wctx.stroke();
-    wctx.beginPath(); wctx.moveTo(ex, ey);
-    wctx.lineTo(ex - Math.sin(to - 0.5)*6, ey + Math.cos(to - 0.5)*6); wctx.lineTo(ex - Math.sin(to + 0.5)*6, ey + Math.cos(to + 0.5)*6); wctx.fill();
-  }
-  wmask(w, h);
+  const S = wscale(w, h), to = (WIND.dir + 180) * Math.PI/180, len = (26 + Math.min(WIND.ms, 20)*0.8) * S, sx = Math.sin(to), sy = -Math.cos(to), g = 90*S;
+  wctx.lineWidth = 1.2; wctx.lineJoin = 'round'; const col = ODOR(WIND.dir) ? '#B91C1C' : '#0A629E';
+  for (let y = g/2; y < h; y += g) for (let x = g/2 + ((Math.round(y/g)) % 2) * g/2; x < w; x += g)
+    wArrow([[x - sx*len/2, y - sy*len/2], [x, y], [x + sx*len/2, y + sy*len/2]], 10*S, 0.22, col);
+  wctx.globalAlpha = 1; wmask(w, h);
 }
 if (calm) { window.addEventListener('resize', () => setTimeout(windStatic, 50)); map.on('zoomend moveend', windStatic); }
 else requestAnimationFrame(windFrame);
