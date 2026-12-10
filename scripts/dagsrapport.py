@@ -11,6 +11,7 @@ adress gäller, och bara adresser på @hargshamn.se och @sveahamn.se tas med.
 import os, sys, smtplib, ssl, json, re, urllib.request
 from datetime import datetime, timezone, timedelta
 from email.message import EmailMessage
+from email.utils import formatdate, make_msgid
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -689,17 +690,18 @@ def main():
     # de fasta mottagarna (MAIL_TO) får också en rad om vilka som får mejlet
     admin = ('<p style="font-size:11px;color:#52606D;border-top:1px solid #D9E2EC;padding:8px 4px 0;margin:8px 0 0">'
              'Bara till dig: i dag skickat till %d mottagare: %s</p>') % (len(to), ', '.join(to))
+    # Ett mejl per mottagare med mottagaren i To. Mejl till avsändaren själv med alla i Bcc
+    # är ett typiskt skräppostmönster och fick rapporten att hamna i skräpposten.
     msgs = []
-    for rcpt, body in ((fixed, html.replace('<!--ADMIN-->', admin)), (subs, html)):
-        if not rcpt:
-            continue
+    for rcpt in to:
         msg = EmailMessage()
         msg['Subject'] = 'Fartyg i Hargshamn %s' % datum
         msg['From'] = os.environ['MAIL_FROM']
-        msg['To'] = os.environ['MAIL_FROM']
-        msg['Bcc'] = ', '.join(rcpt)
+        msg['To'] = rcpt
+        msg['Date'] = formatdate(localtime=False)
+        msg['Message-ID'] = make_msgid(domain=os.environ['MAIL_FROM'].split('@')[-1].strip('> '))
         msg.set_content(text)
-        msg.add_alternative(body, subtype='html')
+        msg.add_alternative(html.replace('<!--ADMIN-->', admin) if rcpt in fixed else html, subtype='html')
         msgs.append(msg)
     port = int(os.environ['SMTP_PORT'])
     if port == 465:
