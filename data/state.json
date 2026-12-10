@@ -8,6 +8,15 @@
    "imo": 9155987,
    "name": "KATRIN",
    "shipType": 70
+  },
+  "314628000": {
+   "anchor_start": null,
+   "arrival": "2026-12-10T10:10:35Z",
+   "before_log": false,
+   "first_seen": "2026-12-10T10:10:41Z",
+   "imo": 9119579,
+   "name": "WILSON HORTEN",
+   "shipType": 70
   }
  },
  "started": "2026-11-24T12:38:47Z"
