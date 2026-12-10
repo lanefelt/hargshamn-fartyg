@@ -43,7 +43,7 @@
    "to": "4 - Stora kajen - Hargshamn"
   },
   {
-   "assigned": false,
+   "assigned": true,
    "dir": "in",
    "finished": null,
    "from": "N 3M ENE fyr Svartklubben",
@@ -226,5 +226,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-10T14:01:18Z"
+ "updated": "2026-12-10T19:31:07Z"
 }
