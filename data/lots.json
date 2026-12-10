@@ -57,7 +57,7 @@
    "to": "5 - Nya Västra kajen - Hargshamn"
   },
   {
-   "assigned": false,
+   "assigned": true,
    "dir": "ut",
    "finished": null,
    "from": "5 - Nya Västra kajen - Hargshamn",
@@ -71,7 +71,7 @@
    "to": "S 2,5 M SE fyr Svartklubben"
   },
   {
-   "assigned": false,
+   "assigned": true,
    "dir": "ut",
    "finished": null,
    "from": "1 - Lilla kajen - Hargshamn",
@@ -226,5 +226,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-09T20:01:12Z"
+ "updated": "2026-12-10T06:31:03Z"
 }
