@@ -108,8 +108,8 @@
    "name": "KATRIN",
    "ordered": "2026-12-10T07:45:00Z",
    "planned": "2026-12-10T07:45:00Z",
-   "started": null,
-   "status": "Bekräftad",
+   "started": "2026-12-10T07:45:00Z",
+   "status": "Pågående",
    "to": "5 - Nya Västra kajen - Hargshamn"
   },
   {
@@ -226,5 +226,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-10T06:31:03Z"
+ "updated": "2026-12-10T08:01:11Z"
 }
