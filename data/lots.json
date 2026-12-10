@@ -94,8 +94,8 @@
    "name": "WILSON HORTEN",
    "ordered": "2026-12-10T08:00:00Z",
    "planned": "2026-12-10T08:00:00Z",
-   "started": null,
-   "status": "Bekräftad",
+   "started": "2026-12-10T08:00:00Z",
+   "status": "Pågående",
    "to": "1 - Lilla kajen - Hargshamn"
   },
   {
@@ -226,5 +226,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-10T08:01:11Z"
+ "updated": "2026-12-10T09:01:19Z"
 }
