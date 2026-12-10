@@ -23,9 +23,9 @@
    "kajnamn": "Nya Västra kajen",
    "name": "LAPPLAND",
    "ordered": "2026-12-13T13:00:00Z",
-   "planned": "2026-12-13T13:00:00Z",
+   "planned": "2026-12-13T23:30:00Z",
    "started": null,
-   "status": "Bekräftad",
+   "status": "Definitiv",
    "to": "S 2,5 M SE fyr Svartklubben"
   },
   {
@@ -226,5 +226,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-10T11:01:19Z"
+ "updated": "2026-12-10T12:01:16Z"
 }
