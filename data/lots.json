@@ -87,7 +87,7 @@
   {
    "assigned": true,
    "dir": "in",
-   "finished": null,
+   "finished": "2026-12-10T10:30:00Z",
    "from": "N 3M ENE fyr Svartklubben",
    "kaj": 1,
    "kajnamn": "Lilla kajen",
@@ -95,7 +95,7 @@
    "ordered": "2026-12-10T08:00:00Z",
    "planned": "2026-12-10T08:00:00Z",
    "started": "2026-12-10T08:00:00Z",
-   "status": "Pågående",
+   "status": "Avslutad",
    "to": "1 - Lilla kajen - Hargshamn"
   },
   {
@@ -226,5 +226,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-10T10:31:02Z"
+ "updated": "2026-12-10T11:01:19Z"
 }
