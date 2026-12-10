@@ -1,4 +1,14 @@
 {
- "ships": {},
+ "ships": {
+  "305511000": {
+   "anchor_start": null,
+   "arrival": "2026-12-10T10:01:07Z",
+   "before_log": false,
+   "first_seen": "2026-12-10T10:01:11Z",
+   "imo": 9155987,
+   "name": "KATRIN",
+   "shipType": 70
+  }
+ },
  "started": "2026-11-24T12:38:47Z"
 }
