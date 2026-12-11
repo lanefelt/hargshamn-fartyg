@@ -15,15 +15,15 @@
    "to": "S 2,5 M SE fyr Svartklubben"
   },
   {
-   "assigned": true,
+   "assigned": false,
    "dir": "ut",
    "finished": null,
    "from": "5 - Nya Västra kajen - Hargshamn",
    "kaj": 5,
    "kajnamn": "Nya Västra kajen",
    "name": "LAPPLAND",
-   "ordered": "2026-12-13T13:00:00Z",
-   "planned": "2026-12-13T13:00:00Z",
+   "ordered": "2026-12-14T11:00:00Z",
+   "planned": "2026-12-14T11:00:00Z",
    "started": null,
    "status": "Bekräftad",
    "to": "S 2,5 M SE fyr Svartklubben"
@@ -226,5 +226,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-11T19:31:10Z"
+ "updated": "2026-12-11T22:01:10Z"
 }
