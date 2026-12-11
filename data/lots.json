@@ -32,15 +32,43 @@
    "assigned": true,
    "dir": "in",
    "finished": null,
+   "from": "N 3M ENE fyr Svartklubben",
+   "kaj": 5,
+   "kajnamn": "Nya Västra kajen",
+   "name": "LAPPLAND",
+   "ordered": "2026-12-12T09:30:00Z",
+   "planned": "2026-12-12T09:30:00Z",
+   "started": null,
+   "status": "Bekräftad",
+   "to": "5 - Nya Västra kajen - Hargshamn"
+  },
+  {
+   "assigned": true,
+   "dir": "in",
+   "finished": null,
    "from": "S 2,5 M SE fyr Svartklubben",
    "kaj": 4,
    "kajnamn": "Stora kajen",
    "name": "NORDLAND",
-   "ordered": "2026-12-12T07:45:00Z",
-   "planned": "2026-12-12T07:45:00Z",
+   "ordered": "2026-12-12T09:30:00Z",
+   "planned": "2026-12-12T09:30:00Z",
    "started": null,
    "status": "Bekräftad",
    "to": "4 - Stora kajen - Hargshamn"
+  },
+  {
+   "assigned": true,
+   "dir": "ut",
+   "finished": null,
+   "from": "5 - Nya Västra kajen - Hargshamn",
+   "kaj": 5,
+   "kajnamn": "Nya Västra kajen",
+   "name": "KATRIN",
+   "ordered": "2026-12-12T05:00:00Z",
+   "planned": "2026-12-12T05:00:00Z",
+   "started": null,
+   "status": "Bekräftad",
+   "to": "S 2,5 M SE fyr Svartklubben"
   },
   {
    "assigned": true,
@@ -55,34 +83,6 @@
    "started": null,
    "status": "Bekräftad",
    "to": "N 3M ENE fyr Svartklubben"
-  },
-  {
-   "assigned": true,
-   "dir": "in",
-   "finished": null,
-   "from": "N 3M ENE fyr Svartklubben",
-   "kaj": 5,
-   "kajnamn": "Nya Västra kajen",
-   "name": "LAPPLAND",
-   "ordered": "2026-12-12T01:30:00Z",
-   "planned": "2026-12-12T01:30:00Z",
-   "started": null,
-   "status": "Bekräftad",
-   "to": "5 - Nya Västra kajen - Hargshamn"
-  },
-  {
-   "assigned": true,
-   "dir": "ut",
-   "finished": null,
-   "from": "5 - Nya Västra kajen - Hargshamn",
-   "kaj": 5,
-   "kajnamn": "Nya Västra kajen",
-   "name": "KATRIN",
-   "ordered": "2026-12-12T00:00:00Z",
-   "planned": "2026-12-12T00:00:00Z",
-   "started": null,
-   "status": "Bekräftad",
-   "to": "S 2,5 M SE fyr Svartklubben"
   },
   {
    "assigned": true,
@@ -226,5 +226,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-11T18:31:05Z"
+ "updated": "2026-12-11T19:31:10Z"
 }
