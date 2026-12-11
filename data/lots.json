@@ -44,6 +44,20 @@
   },
   {
    "assigned": true,
+   "dir": "ut",
+   "finished": null,
+   "from": "1 - Lilla kajen - Hargshamn",
+   "kaj": 1,
+   "kajnamn": "Lilla kajen",
+   "name": "WILSON HORTEN",
+   "ordered": "2026-12-12T05:00:00Z",
+   "planned": "2026-12-12T05:00:00Z",
+   "started": null,
+   "status": "Bekräftad",
+   "to": "N 3M ENE fyr Svartklubben"
+  },
+  {
+   "assigned": true,
    "dir": "in",
    "finished": null,
    "from": "N 3M ENE fyr Svartklubben",
@@ -69,20 +83,6 @@
    "started": null,
    "status": "Bekräftad",
    "to": "S 2,5 M SE fyr Svartklubben"
-  },
-  {
-   "assigned": true,
-   "dir": "ut",
-   "finished": null,
-   "from": "1 - Lilla kajen - Hargshamn",
-   "kaj": 1,
-   "kajnamn": "Lilla kajen",
-   "name": "WILSON HORTEN",
-   "ordered": "2026-12-11T21:00:00Z",
-   "planned": "2026-12-11T21:00:00Z",
-   "started": null,
-   "status": "Preliminär",
-   "to": "N 3M ENE fyr Svartklubben"
   },
   {
    "assigned": true,
@@ -226,5 +226,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-10T19:31:07Z"
+ "updated": "2026-12-11T06:31:01Z"
 }
