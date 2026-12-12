@@ -1,5 +1,16 @@
 [
  {
+  "anchor_start": null,
+  "arrival": "2026-12-10T10:01:07Z",
+  "before_log": false,
+  "departure": "2026-12-12T05:20:38Z",
+  "hours_at_quay": 43.3,
+  "hours_waiting": null,
+  "imo": 9155987,
+  "mmsi": "305511000",
+  "name": "KATRIN"
+ },
+ {
   "anchor_start": "2026-12-02T16:31:04Z",
   "arrival": "2026-12-03T08:30:59Z",
   "before_log": false,

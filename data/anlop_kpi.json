@@ -50,5 +50,23 @@
   "mmsi": "218041490",
   "name": "UNDEN",
   "shipType": 70
+ },
+ {
+  "anchor_start": null,
+  "arrival": "2026-12-10T10:01:07Z",
+  "departure": "2026-12-12T05:20:38Z",
+  "hours_at_quay": 43.3,
+  "hours_waiting": null,
+  "imo": 9155987,
+  "kaj": 5,
+  "kajnamn": "Nya Västra kajen",
+  "length": 99,
+  "lots_in_planned": "2026-12-10T07:45:00Z",
+  "lots_in_started": "2026-12-10T07:45:00Z",
+  "lots_ut_planned": "2026-12-12T05:00:00Z",
+  "lots_ut_started": null,
+  "mmsi": "305511000",
+  "name": "KATRIN",
+  "shipType": 70
  }
 ]
