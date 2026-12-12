@@ -38,8 +38,8 @@
    "name": "LAPPLAND",
    "ordered": "2026-12-12T09:30:00Z",
    "planned": "2026-12-12T09:30:00Z",
-   "started": null,
-   "status": "Bekräftad",
+   "started": "2026-12-12T09:50:00Z",
+   "status": "Pågående",
    "to": "5 - Nya Västra kajen - Hargshamn"
   },
   {
@@ -226,5 +226,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-12T08:01:14Z"
+ "updated": "2026-12-12T10:01:09Z"
 }
