@@ -32,20 +32,6 @@
    "assigned": true,
    "dir": "in",
    "finished": null,
-   "from": "N 3M ENE fyr Svartklubben",
-   "kaj": 5,
-   "kajnamn": "Nya Västra kajen",
-   "name": "LAPPLAND",
-   "ordered": "2026-12-12T09:30:00Z",
-   "planned": "2026-12-12T09:30:00Z",
-   "started": "2026-12-12T09:50:00Z",
-   "status": "Pågående",
-   "to": "5 - Nya Västra kajen - Hargshamn"
-  },
-  {
-   "assigned": true,
-   "dir": "in",
-   "finished": null,
    "from": "S 2,5 M SE fyr Svartklubben",
    "kaj": 4,
    "kajnamn": "Stora kajen",
@@ -55,6 +41,20 @@
    "started": "2026-12-12T11:15:00Z",
    "status": "Pågående",
    "to": "4 - Stora kajen - Hargshamn"
+  },
+  {
+   "assigned": true,
+   "dir": "in",
+   "finished": "2026-12-12T12:10:00Z",
+   "from": "N 3M ENE fyr Svartklubben",
+   "kaj": 5,
+   "kajnamn": "Nya Västra kajen",
+   "name": "LAPPLAND",
+   "ordered": "2026-12-12T09:30:00Z",
+   "planned": "2026-12-12T09:30:00Z",
+   "started": "2026-12-12T09:50:00Z",
+   "status": "Avslutad",
+   "to": "5 - Nya Västra kajen - Hargshamn"
   },
   {
    "assigned": true,
@@ -226,5 +226,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-12T11:31:00Z"
+ "updated": "2026-12-12T12:31:00Z"
 }
