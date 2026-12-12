@@ -1,6 +1,17 @@
 [
  {
   "anchor_start": null,
+  "arrival": "2026-12-10T10:10:35Z",
+  "before_log": false,
+  "departure": "2026-12-12T05:40:38Z",
+  "hours_at_quay": 43.5,
+  "hours_waiting": null,
+  "imo": 9119579,
+  "mmsi": "314628000",
+  "name": "WILSON HORTEN"
+ },
+ {
+  "anchor_start": null,
   "arrival": "2026-12-10T10:01:07Z",
   "before_log": false,
   "departure": "2026-12-12T05:20:38Z",
