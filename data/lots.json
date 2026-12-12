@@ -66,8 +66,8 @@
    "name": "KATRIN",
    "ordered": "2026-12-12T05:00:00Z",
    "planned": "2026-12-12T05:00:00Z",
-   "started": null,
-   "status": "Bekräftad",
+   "started": "2026-12-12T05:00:00Z",
+   "status": "Pågående",
    "to": "S 2,5 M SE fyr Svartklubben"
   },
   {
@@ -226,5 +226,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-11T22:01:10Z"
+ "updated": "2026-12-12T05:30:56Z"
 }
