@@ -52,8 +52,8 @@
    "name": "NORDLAND",
    "ordered": "2026-12-12T09:30:00Z",
    "planned": "2026-12-12T09:30:00Z",
-   "started": null,
-   "status": "Bekräftad",
+   "started": "2026-12-12T11:15:00Z",
+   "status": "Pågående",
    "to": "4 - Stora kajen - Hargshamn"
   },
   {
@@ -226,5 +226,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-12T10:01:09Z"
+ "updated": "2026-12-12T11:31:00Z"
 }
