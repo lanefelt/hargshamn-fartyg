@@ -8,6 +8,15 @@
    "imo": 9505132,
    "name": "LAPPLAND",
    "shipType": 70
+  },
+  "275519000": {
+   "anchor_start": null,
+   "arrival": "2026-12-12T13:20:34Z",
+   "before_log": false,
+   "first_seen": "2026-12-12T13:20:41Z",
+   "imo": 9281786,
+   "name": "NORDLAND",
+   "shipType": 70
   }
  },
  "started": "2026-11-24T12:38:47Z"
