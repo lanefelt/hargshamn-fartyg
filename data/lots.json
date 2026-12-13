@@ -9,9 +9,9 @@
    "kajnamn": "Stora kajen",
    "name": "NORDLAND",
    "ordered": "2026-12-15T17:00:00Z",
-   "planned": "2026-12-15T17:00:00Z",
+   "planned": "2026-12-15T13:00:00Z",
    "started": null,
-   "status": "Bekräftad",
+   "status": "Definitiv",
    "to": "S 2,5 M SE fyr Svartklubben"
   },
   {
@@ -226,5 +226,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-13T09:01:10Z"
+ "updated": "2026-12-13T13:01:11Z"
 }
