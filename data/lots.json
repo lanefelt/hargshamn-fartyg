@@ -1,7 +1,7 @@
 {
  "calls": [
   {
-   "assigned": false,
+   "assigned": true,
    "dir": "ut",
    "finished": null,
    "from": "4 - Stora kajen - Hargshamn",
@@ -15,7 +15,7 @@
    "to": "S 2,5 M SE fyr Svartklubben"
   },
   {
-   "assigned": false,
+   "assigned": true,
    "dir": "ut",
    "finished": null,
    "from": "4 - Stora kajen - Hargshamn",
@@ -29,7 +29,7 @@
    "to": "S 2,5 M SE fyr Svartklubben"
   },
   {
-   "assigned": false,
+   "assigned": true,
    "dir": "in",
    "finished": null,
    "from": "S 2,5 M SE fyr Svartklubben",
@@ -50,8 +50,8 @@
    "kaj": 5,
    "kajnamn": "Nya Västra kajen",
    "name": "LAPPLAND",
-   "ordered": "2026-12-14T13:00:00Z",
-   "planned": "2026-12-14T13:00:00Z",
+   "ordered": "2026-12-14T14:45:00Z",
+   "planned": "2026-12-14T14:45:00Z",
    "started": null,
    "status": "Bekräftad",
    "to": "S 2,5 M SE fyr Svartklubben"
@@ -254,5 +254,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-14T07:31:02Z"
+ "updated": "2026-12-14T08:01:13Z"
 }
