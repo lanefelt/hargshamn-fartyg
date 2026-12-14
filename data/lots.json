@@ -15,7 +15,7 @@
    "to": "S 2,5 M SE fyr Svartklubben"
   },
   {
-   "assigned": true,
+   "assigned": false,
    "dir": "ut",
    "finished": null,
    "from": "4 - Stora kajen - Hargshamn",
@@ -282,5 +282,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-14T14:31:08Z"
+ "updated": "2026-12-14T15:31:14Z"
 }
