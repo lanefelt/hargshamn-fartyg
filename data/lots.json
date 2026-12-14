@@ -11,11 +11,11 @@
    "ordered": "2026-12-16T18:00:00Z",
    "planned": "2026-12-16T18:00:00Z",
    "started": null,
-   "status": "Definitiv",
+   "status": "Bekräftad",
    "to": "S 2,5 M SE fyr Svartklubben"
   },
   {
-   "assigned": false,
+   "assigned": true,
    "dir": "ut",
    "finished": null,
    "from": "4 - Stora kajen - Hargshamn",
@@ -29,7 +29,7 @@
    "to": "S 2,5 M SE fyr Svartklubben"
   },
   {
-   "assigned": false,
+   "assigned": true,
    "dir": "in",
    "finished": null,
    "from": "N 3M ENE fyr Svartklubben",
@@ -39,7 +39,7 @@
    "ordered": "2026-12-15T18:00:00Z",
    "planned": "2026-12-15T18:00:00Z",
    "started": null,
-   "status": "Definitiv",
+   "status": "Bekräftad",
    "to": "1 - Lilla kajen - Hargshamn"
   },
   {
@@ -282,5 +282,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-14T11:01:28Z"
+ "updated": "2026-12-14T12:01:16Z"
 }
