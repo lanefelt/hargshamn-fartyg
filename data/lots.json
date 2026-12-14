@@ -29,6 +29,20 @@
    "to": "S 2,5 M SE fyr Svartklubben"
   },
   {
+   "assigned": false,
+   "dir": "in",
+   "finished": null,
+   "from": "N 3M ENE fyr Svartklubben",
+   "kaj": 1,
+   "kajnamn": "Lilla kajen",
+   "name": "MAI LEHMANN",
+   "ordered": "2026-12-15T18:00:00Z",
+   "planned": "2026-12-15T18:00:00Z",
+   "started": null,
+   "status": "Definitiv",
+   "to": "1 - Lilla kajen - Hargshamn"
+  },
+  {
    "assigned": true,
    "dir": "ut",
    "finished": null,
@@ -268,5 +282,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-14T10:01:18Z"
+ "updated": "2026-12-14T10:31:05Z"
 }
