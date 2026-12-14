@@ -86,5 +86,23 @@
   "mmsi": "314628000",
   "name": "WILSON HORTEN",
   "shipType": 70
+ },
+ {
+  "anchor_start": null,
+  "arrival": "2026-12-12T12:01:05Z",
+  "departure": "2026-12-14T14:40:42Z",
+  "hours_at_quay": 50.7,
+  "hours_waiting": null,
+  "imo": 9505132,
+  "kaj": 5,
+  "kajnamn": "Nya Västra kajen",
+  "length": 115,
+  "lots_in_planned": "2026-12-12T09:30:00Z",
+  "lots_in_started": "2026-12-12T09:50:00Z",
+  "lots_ut_planned": "2026-12-14T14:45:00Z",
+  "lots_ut_started": "2026-12-14T14:15:00Z",
+  "mmsi": "255806291",
+  "name": "LAPPLAND",
+  "shipType": 70
  }
 ]
