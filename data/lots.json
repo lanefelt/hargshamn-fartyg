@@ -36,8 +36,8 @@
    "kaj": 1,
    "kajnamn": "Lilla kajen",
    "name": "MAI LEHMANN",
-   "ordered": "2026-12-15T17:00:00Z",
-   "planned": "2026-12-15T17:00:00Z",
+   "ordered": "2026-12-15T17:31:00Z",
+   "planned": "2026-12-15T17:31:00Z",
    "started": null,
    "status": "Bekräftad",
    "to": "1 - Lilla kajen - Hargshamn"
@@ -50,8 +50,8 @@
    "kaj": 4,
    "kajnamn": "Stora kajen",
    "name": "NORDLAND",
-   "ordered": "2026-12-15T14:00:00Z",
-   "planned": "2026-12-15T14:00:00Z",
+   "ordered": "2026-12-15T15:30:00Z",
+   "planned": "2026-12-15T15:30:00Z",
    "started": null,
    "status": "Bekräftad",
    "to": "S 2,5 M SE fyr Svartklubben"
@@ -282,5 +282,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-15T10:01:19Z"
+ "updated": "2026-12-15T11:01:20Z"
 }
