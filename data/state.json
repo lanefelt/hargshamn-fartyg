@@ -1,5 +1,14 @@
 {
  "ships": {
+  "212179000": {
+   "anchor_start": null,
+   "arrival": "2026-12-15T09:01:09Z",
+   "before_log": false,
+   "first_seen": "2026-12-15T09:01:15Z",
+   "imo": 9194074,
+   "name": "SWE-TRADER",
+   "shipType": 70
+  },
   "275519000": {
    "anchor_start": null,
    "arrival": "2026-12-12T13:20:34Z",
