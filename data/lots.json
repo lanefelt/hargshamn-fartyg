@@ -38,14 +38,14 @@
    "name": "SWE-TRADER",
    "ordered": "2026-12-15T20:00:00Z",
    "planned": "2026-12-15T20:00:00Z",
-   "started": null,
-   "status": "Bekräftad",
+   "started": "2026-12-15T19:55:00Z",
+   "status": "Pågående",
    "to": "S 2,5 M SE fyr Svartklubben"
   },
   {
    "assigned": true,
    "dir": "in",
-   "finished": null,
+   "finished": "2026-12-15T19:40:00Z",
    "from": "N 3M ENE fyr Svartklubben",
    "kaj": 1,
    "kajnamn": "Lilla kajen",
@@ -53,7 +53,7 @@
    "ordered": "2026-12-15T17:31:00Z",
    "planned": "2026-12-15T17:31:00Z",
    "started": "2026-12-15T17:40:00Z",
-   "status": "Pågående",
+   "status": "Avslutad",
    "to": "1 - Lilla kajen - Hargshamn"
   },
   {
@@ -296,5 +296,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-15T18:01:19Z"
+ "updated": "2026-12-15T20:01:18Z"
 }
