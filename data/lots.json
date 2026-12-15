@@ -66,8 +66,8 @@
    "name": "NORDLAND",
    "ordered": "2026-12-15T15:30:00Z",
    "planned": "2026-12-15T15:30:00Z",
-   "started": null,
-   "status": "Bekräftad",
+   "started": "2026-12-15T15:50:00Z",
+   "status": "Pågående",
    "to": "S 2,5 M SE fyr Svartklubben"
   },
   {
@@ -296,5 +296,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-15T14:01:21Z"
+ "updated": "2026-12-15T16:01:19Z"
 }
