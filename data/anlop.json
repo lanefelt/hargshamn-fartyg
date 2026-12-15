@@ -1,6 +1,17 @@
 [
  {
   "anchor_start": null,
+  "arrival": "2026-12-15T09:01:09Z",
+  "before_log": false,
+  "departure": "2026-12-15T20:10:45Z",
+  "hours_at_quay": 11.2,
+  "hours_waiting": null,
+  "imo": 9194074,
+  "mmsi": "212179000",
+  "name": "SWE-TRADER"
+ },
+ {
+  "anchor_start": null,
   "arrival": "2026-12-12T13:20:34Z",
   "before_log": false,
   "departure": "2026-12-15T16:10:46Z",
