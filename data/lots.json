@@ -43,7 +43,7 @@
    "to": "1 - Lilla kajen - Hargshamn"
   },
   {
-   "assigned": false,
+   "assigned": true,
    "dir": "ut",
    "finished": null,
    "from": "4 - Stora kajen - Hargshamn",
@@ -282,5 +282,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-14T23:31:04Z"
+ "updated": "2026-12-15T07:01:12Z"
 }
