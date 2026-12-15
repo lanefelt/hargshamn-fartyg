@@ -50,8 +50,8 @@
    "kaj": 4,
    "kajnamn": "Stora kajen",
    "name": "NORDLAND",
-   "ordered": "2026-12-15T13:00:00Z",
-   "planned": "2026-12-15T13:00:00Z",
+   "ordered": "2026-12-15T14:00:00Z",
+   "planned": "2026-12-15T14:00:00Z",
    "started": null,
    "status": "Bekräftad",
    "to": "S 2,5 M SE fyr Svartklubben"
@@ -66,8 +66,8 @@
    "name": "SWE-TRADER",
    "ordered": "2026-12-15T07:00:00Z",
    "planned": "2026-12-15T07:00:00Z",
-   "started": null,
-   "status": "Bekräftad",
+   "started": "2026-12-15T07:00:00Z",
+   "status": "Pågående",
    "to": "4 - Stora kajen - Hargshamn"
   },
   {
@@ -282,5 +282,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-15T07:01:12Z"
+ "updated": "2026-12-15T07:31:02Z"
 }
