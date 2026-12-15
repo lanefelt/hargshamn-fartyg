@@ -52,14 +52,14 @@
    "name": "MAI LEHMANN",
    "ordered": "2026-12-15T17:31:00Z",
    "planned": "2026-12-15T17:31:00Z",
-   "started": null,
-   "status": "Bekräftad",
+   "started": "2026-12-15T17:40:00Z",
+   "status": "Pågående",
    "to": "1 - Lilla kajen - Hargshamn"
   },
   {
    "assigned": true,
    "dir": "ut",
-   "finished": null,
+   "finished": "2026-12-15T17:25:00Z",
    "from": "4 - Stora kajen - Hargshamn",
    "kaj": 4,
    "kajnamn": "Stora kajen",
@@ -67,7 +67,7 @@
    "ordered": "2026-12-15T15:30:00Z",
    "planned": "2026-12-15T15:30:00Z",
    "started": "2026-12-15T15:50:00Z",
-   "status": "Pågående",
+   "status": "Avslutad",
    "to": "S 2,5 M SE fyr Svartklubben"
   },
   {
@@ -296,5 +296,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-15T16:01:19Z"
+ "updated": "2026-12-15T18:01:19Z"
 }
