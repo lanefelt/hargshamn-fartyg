@@ -1,4 +1,14 @@
 {
- "ships": {},
+ "ships": {
+  "305804000": {
+   "anchor_start": null,
+   "arrival": "2026-12-16T00:43:43Z",
+   "before_log": false,
+   "first_seen": "2026-12-16T00:50:43Z",
+   "imo": 9196175,
+   "name": "MAI LEHMANN",
+   "shipType": 70
+  }
+ },
  "started": "2026-11-24T12:38:47Z"
 }
