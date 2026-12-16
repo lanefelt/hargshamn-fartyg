@@ -2,6 +2,34 @@
  "calls": [
   {
    "assigned": true,
+   "dir": "in",
+   "finished": null,
+   "from": "S 2,5 M SE fyr Svartklubben",
+   "kaj": 5,
+   "kajnamn": "Nya Västra kajen",
+   "name": "VISTEN",
+   "ordered": "2026-12-17T19:30:00Z",
+   "planned": "2026-12-17T19:30:00Z",
+   "started": null,
+   "status": "Bekräftad",
+   "to": "5 - Nya Västra kajen - Hargshamn"
+  },
+  {
+   "assigned": true,
+   "dir": "in",
+   "finished": null,
+   "from": "S 2,5 M SE fyr Svartklubben",
+   "kaj": 4,
+   "kajnamn": "Stora kajen",
+   "name": "SWE-TRADER",
+   "ordered": "2026-12-17T11:00:00Z",
+   "planned": "2026-12-17T11:00:00Z",
+   "started": null,
+   "status": "Bekräftad",
+   "to": "4 - Stora kajen - Hargshamn"
+  },
+  {
+   "assigned": true,
    "dir": "ut",
    "finished": null,
    "from": "1 - Lilla kajen - Hargshamn",
@@ -282,5 +310,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-16T19:31:08Z"
+ "updated": "2026-12-16T20:01:38Z"
 }
