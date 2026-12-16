@@ -9,24 +9,10 @@
    "kajnamn": "Nya Västra kajen",
    "name": "VISTEN",
    "ordered": "2026-12-17T20:30:00Z",
-   "planned": "2026-12-17T20:30:00Z",
+   "planned": "2026-12-17T19:30:00Z",
    "started": null,
-   "status": "Bekräftad",
+   "status": "Definitiv",
    "to": "5 - Nya Västra kajen - Hargshamn"
-  },
-  {
-   "assigned": true,
-   "dir": "ut",
-   "finished": null,
-   "from": "1 - Lilla kajen - Hargshamn",
-   "kaj": 1,
-   "kajnamn": "Lilla kajen",
-   "name": "MAI LEHMANN",
-   "ordered": "2026-12-16T18:00:00Z",
-   "planned": "2026-12-16T18:00:00Z",
-   "started": null,
-   "status": "Bekräftad",
-   "to": "S 2,5 M SE fyr Svartklubben"
   },
   {
    "assigned": true,
@@ -282,5 +268,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-16T08:01:18Z"
+ "updated": "2026-12-16T08:31:09Z"
 }
