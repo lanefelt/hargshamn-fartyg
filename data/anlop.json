@@ -1,6 +1,17 @@
 [
  {
   "anchor_start": null,
+  "arrival": "2026-12-16T00:43:43Z",
+  "before_log": false,
+  "departure": "2026-12-16T21:20:48Z",
+  "hours_at_quay": 20.6,
+  "hours_waiting": null,
+  "imo": 9196175,
+  "mmsi": "305804000",
+  "name": "MAI LEHMANN"
+ },
+ {
+  "anchor_start": null,
   "arrival": "2026-12-15T09:01:09Z",
   "before_log": false,
   "departure": "2026-12-15T20:10:45Z",
