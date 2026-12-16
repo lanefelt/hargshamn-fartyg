@@ -1,18 +1,18 @@
 {
  "calls": [
   {
-   "assigned": false,
-   "dir": "ut",
+   "assigned": true,
+   "dir": "in",
    "finished": null,
-   "from": "4 - Stora kajen - Hargshamn",
-   "kaj": 4,
-   "kajnamn": "Stora kajen",
-   "name": "SWE-TRADER",
-   "ordered": "2026-12-18T00:00:00Z",
-   "planned": "2026-12-18T00:00:00Z",
+   "from": "S 2,5 M SE fyr Svartklubben",
+   "kaj": 5,
+   "kajnamn": "Nya Västra kajen",
+   "name": "VISTEN",
+   "ordered": "2026-12-17T19:30:00Z",
+   "planned": "2026-12-17T19:30:00Z",
    "started": null,
-   "status": "Preliminär",
-   "to": "S 2,5 M SE fyr Svartklubben"
+   "status": "Bekräftad",
+   "to": "5 - Nya Västra kajen - Hargshamn"
   },
   {
    "assigned": true,
@@ -97,20 +97,6 @@
    "started": "2026-12-15T07:00:00Z",
    "status": "Avslutad",
    "to": "4 - Stora kajen - Hargshamn"
-  },
-  {
-   "assigned": true,
-   "dir": "ut",
-   "finished": "2026-12-14T16:15:00Z",
-   "from": "5 - Nya Västra kajen - Hargshamn",
-   "kaj": 5,
-   "kajnamn": "Nya Västra kajen",
-   "name": "LAPPLAND",
-   "ordered": "2026-12-14T14:45:00Z",
-   "planned": "2026-12-14T14:45:00Z",
-   "started": "2026-12-14T14:15:00Z",
-   "status": "Avslutad",
-   "to": "S 2,5 M SE fyr Svartklubben"
   },
   {
    "assigned": true,
@@ -310,5 +296,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-16T11:01:22Z"
+ "updated": "2026-12-16T11:31:08Z"
 }
