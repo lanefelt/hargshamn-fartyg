@@ -2,6 +2,20 @@
  "calls": [
   {
    "assigned": true,
+   "dir": "ut",
+   "finished": null,
+   "from": "4 - Stora kajen - Hargshamn",
+   "kaj": 4,
+   "kajnamn": "Stora kajen",
+   "name": "SWE-TRADER",
+   "ordered": "2026-12-18T00:00:00Z",
+   "planned": "2026-12-18T00:00:00Z",
+   "started": null,
+   "status": "Preliminär",
+   "to": "S 2,5 M SE fyr Svartklubben"
+  },
+  {
+   "assigned": true,
    "dir": "in",
    "finished": null,
    "from": "S 2,5 M SE fyr Svartklubben",
@@ -282,5 +296,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-17T02:31:02Z"
+ "updated": "2026-12-17T03:01:15Z"
 }
