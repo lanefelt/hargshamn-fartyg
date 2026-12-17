@@ -36,8 +36,8 @@
    "kaj": 4,
    "kajnamn": "Stora kajen",
    "name": "SWE-TRADER",
-   "ordered": "2026-12-17T11:00:00Z",
-   "planned": "2026-12-17T11:00:00Z",
+   "ordered": "2026-12-17T15:00:00Z",
+   "planned": "2026-12-17T15:00:00Z",
    "started": null,
    "status": "Bekräftad",
    "to": "4 - Stora kajen - Hargshamn"
@@ -310,5 +310,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-17T06:01:17Z"
+ "updated": "2026-12-17T06:31:07Z"
 }
