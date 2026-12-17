@@ -2,6 +2,20 @@
  "calls": [
   {
    "assigned": true,
+   "dir": "ut",
+   "finished": null,
+   "from": "4 - Stora kajen - Hargshamn",
+   "kaj": 4,
+   "kajnamn": "Stora kajen",
+   "name": "SWE-TRADER",
+   "ordered": "2026-12-18T00:00:00Z",
+   "planned": "2026-12-18T00:00:00Z",
+   "started": null,
+   "status": "Preliminär",
+   "to": "S 2,5 M SE fyr Svartklubben"
+  },
+  {
+   "assigned": true,
    "dir": "in",
    "finished": null,
    "from": "S 2,5 M SE fyr Svartklubben",
@@ -27,6 +41,20 @@
    "started": null,
    "status": "Bekräftad",
    "to": "4 - Stora kajen - Hargshamn"
+  },
+  {
+   "assigned": true,
+   "dir": "ut",
+   "finished": "2026-12-16T22:40:00Z",
+   "from": "1 - Lilla kajen - Hargshamn",
+   "kaj": 1,
+   "kajnamn": "Lilla kajen",
+   "name": "MAI LEHMANN",
+   "ordered": "2026-12-16T21:00:00Z",
+   "planned": "2026-12-16T21:00:00Z",
+   "started": "2026-12-16T20:55:00Z",
+   "status": "Avslutad",
+   "to": "S 2,5 M SE fyr Svartklubben"
   },
   {
    "assigned": true,
@@ -282,5 +310,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-16T23:30:57Z"
+ "updated": "2026-12-17T00:01:25Z"
 }
