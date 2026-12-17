@@ -24,8 +24,8 @@
    "name": "VISTEN",
    "ordered": "2026-12-17T19:30:00Z",
    "planned": "2026-12-17T19:30:00Z",
-   "started": null,
-   "status": "Bekräftad",
+   "started": "2026-12-17T19:30:00Z",
+   "status": "Pågående",
    "to": "5 - Nya Västra kajen - Hargshamn"
   },
   {
@@ -310,5 +310,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-17T17:31:12Z"
+ "updated": "2026-12-17T20:01:17Z"
 }
