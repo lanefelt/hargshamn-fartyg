@@ -8,10 +8,10 @@
    "kaj": 4,
    "kajnamn": "Stora kajen",
    "name": "SWE-TRADER",
-   "ordered": "2026-12-18T17:00:00Z",
-   "planned": "2026-12-18T17:00:00Z",
+   "ordered": "2026-12-18T10:00:00Z",
+   "planned": "2026-12-18T10:00:00Z",
    "started": null,
-   "status": "Preliminär",
+   "status": "Bekräftad",
    "to": "S 2,5 M SE fyr Svartklubben"
   },
   {
@@ -310,5 +310,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-17T20:01:17Z"
+ "updated": "2026-12-17T21:31:01Z"
 }
