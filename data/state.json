@@ -1,5 +1,14 @@
 {
  "ships": {
+  "210889000": {
+   "anchor_start": null,
+   "arrival": "2026-12-17T21:40:18Z",
+   "before_log": false,
+   "first_seen": "2026-12-17T21:40:44Z",
+   "imo": 9528495,
+   "name": "VISTEN",
+   "shipType": 70
+  },
   "212179000": {
    "anchor_start": null,
    "arrival": "2026-12-17T17:01:10Z",
