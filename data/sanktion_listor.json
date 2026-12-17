@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-17T05:01:36Z",
+ "checked": "2026-12-17T17:01:36Z",
  "lists": {
   "EU": {
    "1021570": {
@@ -20,6 +20,12 @@
     ],
     "r": "bilaga XLII (Ryssland)"
    },
+   "1065289": {
+    "n": [
+     "Larus"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
    "7303803": {
     "n": [
      "AN SAN 1"
@@ -37,6 +43,12 @@
      "SAM JONG 2"
     ],
     "r": "Nordkorea"
+   },
+   "7427659": {
+    "n": [
+     "S II"
+    ],
+    "r": "bilaga XLII (Ryssland)"
    },
    "7640378": {
     "n": [
@@ -73,6 +85,12 @@
      "1. JON JIN 2. RYONG RIM 3. SIN PHO 99"
     ],
     "r": "Nordkorea"
+   },
+   "8027705": {
+    "n": [
+     "AEGEAN"
+    ],
+    "r": "Libyen"
    },
    "8106496": {
     "n": [
@@ -260,6 +278,12 @@
     ],
     "r": "bilaga XLII (Ryssland)"
    },
+   "8727941": {
+    "n": [
+     "Kapitan Pshenitsin"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
    "8747604": {
     "n": [
      "HAO FAN 2"
@@ -314,6 +338,12 @@
     ],
     "r": "bilaga XLII (Ryssland)"
    },
+   "8892007": {
+    "n": [
+     "Igor Orlov"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
    "8898740": {
     "n": [
      "JI SONG 6"
@@ -325,6 +355,12 @@
      "1. BLUE NOUVELLE 2. GREENLIGHT 3. CHONG BONG"
     ],
     "r": "Nordkorea"
+   },
+   "8914855": {
+    "n": [
+     "Argo"
+    ],
+    "r": "bilaga XLII (Ryssland)"
    },
    "8914934": {
     "n": [
@@ -380,23 +416,35 @@
     ],
     "r": "bilaga XLII (Ryssland)"
    },
+   "8925438": {
+    "n": [
+     "Volgoneft-209"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
+   "8934269": {
+    "n": [
+     "Naviger-3"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
    "8937675": {
     "n": [
      "TONG SAN 2"
     ],
     "r": "Nordkorea"
    },
-   "8984848": {
-    "n": [
-     "Bilal Bey"
-    ],
-    "r": "bilaga XLII (Ryssland)"
-   },
    "8987333": {
     "n": [
      "RYO MYONG"
     ],
     "r": "Nordkorea"
+   },
+   "9000247": {
+    "n": [
+     "Boris Vilkitskiy"
+    ],
+    "r": "bilaga XLII (Ryssland)"
    },
    "9004700": {
     "n": [
@@ -458,6 +506,12 @@
     ],
     "r": "bilaga XLII (Ryssland)"
    },
+   "9038969": {
+    "n": [
+     "Taurus"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
    "9041552": {
     "n": [
      "HOE RYONG"
@@ -509,6 +563,12 @@
    "9105140": {
     "n": [
      "Taimyr"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
+   "9109823": {
+    "n": [
+     "As-Tanker 3"
     ],
     "r": "bilaga XLII (Ryssland)"
    },
@@ -579,6 +639,12 @@
     ],
     "r": "bilaga XLII (Ryssland)"
    },
+   "9163752": {
+    "n": [
+     "Aram Khachaturian"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
    "9163764": {
     "n": [
      "Arno Babajanyan"
@@ -621,6 +687,12 @@
     ],
     "r": "bilaga XLII (Ryssland)"
    },
+   "9174086": {
+    "n": [
+     "Mozart 1"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
    "9175078": {
     "n": [
      "Zambra"
@@ -645,6 +717,12 @@
     ],
     "r": "bilaga XLII (Ryssland)"
    },
+   "9185530": {
+    "n": [
+     "Sanar"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
    "9186625": {
     "n": [
      "Star Mm"
@@ -663,6 +741,12 @@
     ],
     "r": "bilaga XLII (Ryssland)"
    },
+   "9191723": {
+    "n": [
+     "Tulip"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
    "9191773": {
     "n": [
      "BILLIONS NO. 18"
@@ -671,7 +755,7 @@
    },
    "9194012": {
     "n": [
-     "Anabar"
+     "Anbar"
     ],
     "r": "bilaga XLII (Ryssland)"
    },
@@ -765,6 +849,12 @@
     ],
     "r": "bilaga XLII (Ryssland)"
    },
+   "9221918": {
+    "n": [
+     "Kitakaze"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
    "9222560": {
     "n": [
      "Cheetah II"
@@ -799,6 +889,18 @@
    "9227443": {
     "n": [
      "Arlan"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
+   "9227948": {
+    "n": [
+     "Mirame"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
+   "9229350": {
+    "n": [
+     "Marine Pearl"
     ],
     "r": "bilaga XLII (Ryssland)"
    },
@@ -936,6 +1038,12 @@
     ],
     "r": "bilaga XLII (Ryssland)"
    },
+   "9237072": {
+    "n": [
+     "Ligera"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
    "9237228": {
     "n": [
      "Thane"
@@ -951,6 +1059,12 @@
    "9240885": {
     "n": [
      "Longevity 7"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
+   "9241102": {
+    "n": [
+     "Njord"
     ],
     "r": "bilaga XLII (Ryssland)"
    },
@@ -1021,12 +1135,6 @@
     ],
     "r": "bilaga XLII (Ryssland)"
    },
-   "9248796": {
-    "n": [
-     "Iron Wave"
-    ],
-    "r": "bilaga XLII (Ryssland)"
-   },
    "9248801": {
     "n": [
      "Ascendant"
@@ -1036,6 +1144,12 @@
    "9248849": {
     "n": [
      "Silvera"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
+   "9249087": {
+    "n": [
+     "Akvilon"
     ],
     "r": "bilaga XLII (Ryssland)"
    },
@@ -1126,6 +1240,12 @@
    "9253076": {
     "n": [
      "Reus"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
+   "9253117": {
+    "n": [
+     "Anshun II"
     ],
     "r": "bilaga XLII (Ryssland)"
    },
@@ -1274,6 +1394,12 @@
     ],
     "r": "bilaga XLII (Ryssland)"
    },
+   "9258351": {
+    "n": [
+     "Aurora"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
    "9258478": {
     "n": [
      "Gt Honor"
@@ -1372,27 +1498,21 @@
     ],
     "r": "bilaga XLII (Ryssland)"
    },
+   "9262170": {
+    "n": [
+     "Mercury"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
    "9262924": {
     "n": [
      "Utaki"
     ],
     "r": "bilaga XLII (Ryssland)"
    },
-   "9263186": {
-    "n": [
-     "South Star"
-    ],
-    "r": "bilaga XLII (Ryssland)"
-   },
    "9263198": {
     "n": [
      "Saint"
-    ],
-    "r": "bilaga XLII (Ryssland)"
-   },
-   "9263203": {
-    "n": [
-     "Soul"
     ],
     "r": "bilaga XLII (Ryssland)"
    },
@@ -1411,6 +1531,12 @@
    "9264570": {
     "n": [
      "Themis"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
+   "9265756": {
+    "n": [
+     "Altis"
     ],
     "r": "bilaga XLII (Ryssland)"
    },
@@ -1465,6 +1591,12 @@
    "9268710": {
     "n": [
      "Sparta"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
+   "9269245": {
+    "n": [
+     "Blue Star II"
     ],
     "r": "bilaga XLII (Ryssland)"
    },
@@ -1604,6 +1736,18 @@
     ],
     "r": "bilaga XLII (Ryssland)"
    },
+   "9279757": {
+    "n": [
+     "Jinchen"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
+   "9280184": {
+    "n": [
+     "Ebru"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
    "9280885": {
     "n": [
      "Apus"
@@ -1661,6 +1805,12 @@
    "9282493": {
     "n": [
      "Fiora"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
+   "9282508": {
+    "n": [
+     "Cauveri"
     ],
     "r": "bilaga XLII (Ryssland)"
    },
@@ -1736,12 +1886,6 @@
     ],
     "r": "bilaga XLII (Ryssland)"
    },
-   "9286023": {
-    "n": [
-     "Next"
-    ],
-    "r": "bilaga XLII (Ryssland)"
-   },
    "9286073": {
     "n": [
      "T Cereal",
@@ -1764,6 +1908,12 @@
    "9286657": {
     "n": [
      "Lokosao"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
+   "9288083": {
+    "n": [
+     "Evilon"
     ],
     "r": "bilaga XLII (Ryssland)"
    },
@@ -1825,6 +1975,12 @@
    "9288930": {
     "n": [
      "Pacificos"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
+   "9288992": {
+    "n": [
+     "Suzdal"
     ],
     "r": "bilaga XLII (Ryssland)"
    },
@@ -1900,6 +2056,12 @@
    "9290921": {
     "n": [
      "Beast"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
+   "9291250": {
+    "n": [
+     "Stilgar"
     ],
     "r": "bilaga XLII (Ryssland)"
    },
@@ -2069,6 +2231,12 @@
     ],
     "r": "bilaga XLII (Ryssland)"
    },
+   "9297199": {
+    "n": [
+     "Aslan Khadarcev"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
    "9297357": {
     "n": [
      "Yanhu"
@@ -2196,12 +2364,6 @@
     ],
     "r": "bilaga XLII (Ryssland)"
    },
-   "9299874": {
-    "n": [
-     "Viper"
-    ],
-    "r": "bilaga XLII (Ryssland)"
-   },
    "9299886": {
     "n": [
      "Wall"
@@ -2268,6 +2430,12 @@
     ],
     "r": "bilaga XLII (Ryssland)"
    },
+   "9302968": {
+    "n": [
+     "Matelo"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
    "9303869": {
     "n": [
      "Abinsk"
@@ -2304,12 +2472,6 @@
     ],
     "r": "bilaga XLII (Ryssland)"
    },
-   "9306562": {
-    "n": [
-     "Rhein"
-    ],
-    "r": "bilaga XLII (Ryssland)"
-   },
    "9306627": {
     "n": [
      "Huang He"
@@ -2334,6 +2496,12 @@
     ],
     "r": "bilaga XLII (Ryssland)"
    },
+   "9307645": {
+    "n": [
+     "Karina"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
    "9307815": {
     "n": [
      "Tasta"
@@ -2349,12 +2517,6 @@
    "9308077": {
     "n": [
      "Tyche 1"
-    ],
-    "r": "bilaga XLII (Ryssland)"
-   },
-   "9308132": {
-    "n": [
-     "Tempest Dream"
     ],
     "r": "bilaga XLII (Ryssland)"
    },
@@ -2410,12 +2572,6 @@
    "9310525": {
     "n": [
      "Oilstar"
-    ],
-    "r": "bilaga XLII (Ryssland)"
-   },
-   "9310707": {
-    "n": [
-     "Vault"
     ],
     "r": "bilaga XLII (Ryssland)"
    },
@@ -2613,6 +2769,12 @@
     ],
     "r": "bilaga XLII (Ryssland)"
    },
+   "9320843": {
+    "n": [
+     "Lamd"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
    "9321172": {
     "n": [
      "Sea Owl I"
@@ -2665,6 +2827,12 @@
    "9321976": {
     "n": [
      "Heidi A"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
+   "9322267": {
+    "n": [
+     "Asgard"
     ],
     "r": "bilaga XLII (Ryssland)"
    },
@@ -2795,6 +2963,12 @@
     ],
     "r": "bilaga XLII (Ryssland)"
    },
+   "9330604": {
+    "n": [
+     "Nachos"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
    "9331141": {
     "n": [
      "Kelly Grace",
@@ -2818,6 +2992,18 @@
    "9332171": {
     "n": [
      "Virent"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
+   "9332315": {
+    "n": [
+     "Mishell"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
+   "9332389": {
+    "n": [
+     "Sanar-1"
     ],
     "r": "bilaga XLII (Ryssland)"
    },
@@ -2981,6 +3167,12 @@
     ],
     "r": "bilaga XLII (Ryssland)"
    },
+   "9340879": {
+    "n": [
+     "Sinar-12"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
    "9341067": {
     "n": [
      "Kaliningrad"
@@ -3048,6 +3240,12 @@
     ],
     "r": "bilaga XLII (Ryssland)"
    },
+   "9346885": {
+    "n": [
+     "Stavrolit"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
    "9347308": {
     "n": [
      "Aura Maris"
@@ -3088,6 +3286,12 @@
    "9353125": {
     "n": [
      "Chandra"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
+   "9353149": {
+    "n": [
+     "Artemida"
     ],
     "r": "bilaga XLII (Ryssland)"
    },
@@ -3340,6 +3544,12 @@
     ],
     "r": "bilaga XLII (Ryssland)"
    },
+   "9385879": {
+    "n": [
+     "Grumant"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
    "9386536": {
     "n": [
      "Spring Fortune"
@@ -3443,10 +3653,9 @@
     ],
     "r": "bilaga XLII (Ryssland)"
    },
-   "9394935": {
+   "9393668": {
     "n": [
-     "Ozanno",
-     "Ocean AMZ"
+     "Waler"
     ],
     "r": "bilaga XLII (Ryssland)"
    },
@@ -3477,6 +3686,12 @@
    "9400980": {
     "n": [
      "Omni"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
+   "9402328": {
+    "n": [
+     "Sara Sky"
     ],
     "r": "bilaga XLII (Ryssland)"
    },
@@ -3563,6 +3778,12 @@
    "9409467": {
     "n": [
      "Pravasi"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
+   "9410894": {
+    "n": [
+     "Aksel"
     ],
     "r": "bilaga XLII (Ryssland)"
    },
@@ -3695,6 +3916,12 @@
    "9419450": {
     "n": [
      "Jewel"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
+   "9421958": {
+    "n": [
+     "Doride"
     ],
     "r": "bilaga XLII (Ryssland)"
    },
@@ -3844,9 +4071,27 @@
     ],
     "r": "bilaga XLII (Ryssland)"
    },
+   "9470131": {
+    "n": [
+     "Turmalin"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
    "9472634": {
     "n": [
      "Aura 1"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
+   "9476771": {
+    "n": [
+     "Sanar-4"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
+   "9476783": {
+    "n": [
+     "Sanar-5"
     ],
     "r": "bilaga XLII (Ryssland)"
    },
@@ -3899,6 +4144,18 @@
     ],
     "r": "bilaga XLII (Ryssland)"
    },
+   "9517094": {
+    "n": [
+     "Japetus"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
+   "9517109": {
+    "n": [
+     "Tethys"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
    "9522324": {
     "n": [
      "Sierra"
@@ -3929,6 +4186,24 @@
     ],
     "r": "bilaga XLII (Ryssland)"
    },
+   "9540302": {
+    "n": [
+     "Calliope"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
+   "9540352": {
+    "n": [
+     "Teti"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
+   "9540364": {
+    "n": [
+     "Penelope"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
    "9544281": {
     "n": [
      "Corum"
@@ -3944,6 +4219,12 @@
    "9550682": {
     "n": [
      "Xing Chen"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
+   "9560936": {
+    "n": [
+     "Gheba"
     ],
     "r": "bilaga XLII (Ryssland)"
    },
@@ -3977,6 +4258,12 @@
     ],
     "r": "bilaga XLII (Ryssland)"
    },
+   "9585273": {
+    "n": [
+     "Enisey"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
    "9585912": {
     "n": [
      "Marlin"
@@ -4001,6 +4288,12 @@
     ],
     "r": "bilaga XLII (Ryssland)"
    },
+   "9593921": {
+    "n": [
+     "Cloe"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
    "9599341": {
     "n": [
      "Jupiter I"
@@ -4010,6 +4303,12 @@
    "9599353": {
     "n": [
      "Venus Iii"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
+   "9610262": {
+    "n": [
+     "Valentin Serov"
     ],
     "r": "bilaga XLII (Ryssland)"
    },
@@ -4037,6 +4336,18 @@
     ],
     "r": "bilaga XLII (Ryssland)"
    },
+   "9612911": {
+    "n": [
+     "Pavel Yudin"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
+   "9612923": {
+    "n": [
+     "Yuliy Makarenkov"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
    "9621558": {
     "n": [
      "Karakuz"
@@ -4061,9 +4372,21 @@
     ],
     "r": "bilaga XLII (Ryssland)"
    },
+   "9624304": {
+    "n": [
+     "Assia"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
    "9624316": {
     "n": [
      "Aura"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
+   "9626699": {
+    "n": [
+     "Nikolai Dubovskoy"
     ],
     "r": "bilaga XLII (Ryssland)"
    },
@@ -4076,6 +4399,12 @@
    "9630028": {
     "n": [
      "Pearl"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
+   "9637583": {
+    "n": [
+     "Kore"
     ],
     "r": "bilaga XLII (Ryssland)"
    },
@@ -4094,6 +4423,12 @@
    "9640499": {
     "n": [
      "Ivan Kramskoy"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
+   "9640504": {
+    "n": [
+     "Ilya Repin"
     ],
     "r": "bilaga XLII (Ryssland)"
    },
@@ -4124,6 +4459,18 @@
    "9645061": {
     "n": [
      "Aleksey Savrasov"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
+   "9645982": {
+    "n": [
+     "Liberty"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
+   "9648221": {
+    "n": [
+     "Midvolga-1"
     ],
     "r": "bilaga XLII (Ryssland)"
    },
@@ -4169,12 +4516,6 @@
     ],
     "r": "bilaga XLII (Ryssland)"
    },
-   "9687992": {
-    "n": [
-     "Orenburg"
-    ],
-    "r": "bilaga XLII (Ryssland)"
-   },
    "9690212": {
     "n": [
      "Stalingrad"
@@ -4190,6 +4531,12 @@
    "9720263": {
     "n": [
      "Zafar"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
+   "9735139": {
+    "n": [
+     "Midvolga-2"
     ],
     "r": "bilaga XLII (Ryssland)"
    },
@@ -4280,6 +4627,12 @@
    "9809538": {
     "n": [
      "Kumana"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
+   "9823039": {
+    "n": [
+     "Volgotrans-2701"
     ],
     "r": "bilaga XLII (Ryssland)"
    },
@@ -4374,6 +4727,18 @@
     ],
     "r": "bilaga XLII (Ryssland)"
    },
+   "9884150": {
+    "n": [
+     "Sergey Lvov"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
+   "9884162": {
+    "n": [
+     "Azimuth"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
    "9885879": {
     "n": [
      "Valentin Pikul"
@@ -4443,6 +4808,24 @@
    "9953535": {
     "n": [
      "North Way"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
+   "9958298": {
+    "n": [
+     "Aeolus"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
+   "9958303": {
+    "n": [
+     "Melicertes"
+    ],
+    "r": "bilaga XLII (Ryssland)"
+   },
+   "9958315": {
+    "n": [
+     "Neleus"
     ],
     "r": "bilaga XLII (Ryssland)"
    }
@@ -18039,17 +18422,17 @@
  },
  "sources": {
   "EU": {
-   "at": "2026-12-17T05:01:36Z",
-   "n": 733,
+   "at": "2026-12-17T17:01:36Z",
+   "n": 797,
    "ok": true
   },
   "UK": {
-   "at": "2026-12-17T05:01:36Z",
+   "at": "2026-12-17T17:01:36Z",
    "n": 693,
    "ok": true
   },
   "US": {
-   "at": "2026-12-17T05:01:36Z",
+   "at": "2026-12-17T17:01:36Z",
    "n": 1549,
    "ok": true
   }
