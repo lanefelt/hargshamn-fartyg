@@ -8,6 +8,15 @@
    "imo": 9528495,
    "name": "VISTEN",
    "shipType": 70
+  },
+  "304936000": {
+   "anchor_start": null,
+   "arrival": "2026-12-18T08:40:41Z",
+   "before_log": false,
+   "first_seen": "2026-12-18T08:41:08Z",
+   "imo": 9353395,
+   "name": "EKNOE",
+   "shipType": 70
   }
  },
  "started": "2026-11-24T12:38:47Z"
