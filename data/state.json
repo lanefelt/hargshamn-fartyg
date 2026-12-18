@@ -8,15 +8,6 @@
    "imo": 9528495,
    "name": "VISTEN",
    "shipType": 70
-  },
-  "212179000": {
-   "anchor_start": null,
-   "arrival": "2026-12-17T17:01:10Z",
-   "before_log": false,
-   "first_seen": "2026-12-17T17:01:16Z",
-   "imo": 9194074,
-   "name": "SWE-TRADER",
-   "shipType": 70
   }
  },
  "started": "2026-11-24T12:38:47Z"
