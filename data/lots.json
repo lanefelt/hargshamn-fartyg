@@ -8,8 +8,8 @@
    "kaj": 5,
    "kajnamn": "Nya Västra kajen",
    "name": "VISTEN",
-   "ordered": "2026-12-18T23:30:00Z",
-   "planned": "2026-12-18T23:30:00Z",
+   "ordered": "2026-12-19T00:00:00Z",
+   "planned": "2026-12-19T00:00:00Z",
    "started": null,
    "status": "Bekräftad",
    "to": "N 3M ENE fyr Svartklubben"
@@ -324,5 +324,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-18T09:31:14Z"
+ "updated": "2026-12-18T12:31:05Z"
 }
