@@ -24,8 +24,8 @@
    "name": "SWE-TRADER",
    "ordered": "2026-12-18T07:00:00Z",
    "planned": "2026-12-18T07:00:00Z",
-   "started": null,
-   "status": "Bekräftad",
+   "started": "2026-12-18T07:00:00Z",
+   "status": "Pågående",
    "to": "S 2,5 M SE fyr Svartklubben"
   },
   {
@@ -324,5 +324,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-18T01:31:01Z"
+ "updated": "2026-12-18T07:01:24Z"
 }
