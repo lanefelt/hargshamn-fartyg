@@ -17,7 +17,7 @@
   {
    "assigned": true,
    "dir": "ut",
-   "finished": null,
+   "finished": "2026-12-18T08:35:00Z",
    "from": "4 - Stora kajen - Hargshamn",
    "kaj": 4,
    "kajnamn": "Stora kajen",
@@ -25,7 +25,7 @@
    "ordered": "2026-12-18T07:00:00Z",
    "planned": "2026-12-18T07:00:00Z",
    "started": "2026-12-18T07:00:00Z",
-   "status": "Pågående",
+   "status": "Avslutad",
    "to": "S 2,5 M SE fyr Svartklubben"
   },
   {
@@ -324,5 +324,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-18T07:01:24Z"
+ "updated": "2026-12-18T09:01:23Z"
 }
