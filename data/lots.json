@@ -10,8 +10,8 @@
    "name": "VISTEN",
    "ordered": "2026-12-19T00:00:00Z",
    "planned": "2026-12-19T00:00:00Z",
-   "started": null,
-   "status": "Bekräftad",
+   "started": "2026-12-19T00:00:00Z",
+   "status": "Pågående",
    "to": "N 3M ENE fyr Svartklubben"
   },
   {
@@ -324,5 +324,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-18T12:31:05Z"
+ "updated": "2026-12-19T00:31:04Z"
 }
