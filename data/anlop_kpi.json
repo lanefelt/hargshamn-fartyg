@@ -176,5 +176,23 @@
   "mmsi": "212179000",
   "name": "SWE-TRADER",
   "shipType": 70
+ },
+ {
+  "anchor_start": null,
+  "arrival": "2026-12-17T21:40:18Z",
+  "departure": "2026-12-19T00:10:48Z",
+  "hours_at_quay": 26.5,
+  "hours_waiting": null,
+  "imo": 9528495,
+  "kaj": 5,
+  "kajnamn": "Nya Västra kajen",
+  "length": 88,
+  "lots_in_planned": "2026-12-17T19:30:00Z",
+  "lots_in_started": "2026-12-17T19:30:00Z",
+  "lots_ut_planned": "2026-12-19T00:00:00Z",
+  "lots_ut_started": null,
+  "mmsi": "210889000",
+  "name": "VISTEN",
+  "shipType": 70
  }
 ]
