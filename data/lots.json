@@ -1,6 +1,62 @@
 {
  "calls": [
   {
+   "assigned": false,
+   "dir": "ut",
+   "finished": null,
+   "from": "5 - Nya Västra kajen - Hargshamn",
+   "kaj": 5,
+   "kajnamn": "Nya Västra kajen",
+   "name": "LONGEON",
+   "ordered": "2026-12-23T21:00:00Z",
+   "planned": "2026-12-23T21:00:00Z",
+   "started": null,
+   "status": "Definitiv",
+   "to": "S 2,5 M SE fyr Svartklubben"
+  },
+  {
+   "assigned": false,
+   "dir": "ut",
+   "finished": null,
+   "from": "4 - Stora kajen - Hargshamn",
+   "kaj": 4,
+   "kajnamn": "Stora kajen",
+   "name": "HELGOLAND",
+   "ordered": "2026-12-23T05:00:00Z",
+   "planned": "2026-12-23T05:00:00Z",
+   "started": null,
+   "status": "Definitiv",
+   "to": "N 3M ENE fyr Svartklubben"
+  },
+  {
+   "assigned": true,
+   "dir": "in",
+   "finished": null,
+   "from": "S 2,5 M SE fyr Svartklubben",
+   "kaj": 4,
+   "kajnamn": "Stora kajen",
+   "name": "HELGOLAND",
+   "ordered": "2026-12-22T05:30:00Z",
+   "planned": "2026-12-22T05:30:00Z",
+   "started": null,
+   "status": "Bekräftad",
+   "to": "4 - Stora kajen - Hargshamn"
+  },
+  {
+   "assigned": true,
+   "dir": "in",
+   "finished": null,
+   "from": "S 2,5 M SE fyr Svartklubben",
+   "kaj": 5,
+   "kajnamn": "Nya Västra kajen",
+   "name": "LONGEON",
+   "ordered": "2026-12-22T05:30:00Z",
+   "planned": "2026-12-22T05:30:00Z",
+   "started": null,
+   "status": "Bekräftad",
+   "to": "5 - Nya Västra kajen - Hargshamn"
+  },
+  {
    "assigned": true,
    "dir": "in",
    "finished": null,
@@ -338,5 +394,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-20T08:31:04Z"
+ "updated": "2026-12-20T10:01:13Z"
 }
