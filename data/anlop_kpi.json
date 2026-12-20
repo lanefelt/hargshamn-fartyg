@@ -194,5 +194,17 @@
   "mmsi": "210889000",
   "name": "VISTEN",
   "shipType": 70
+ },
+ {
+  "anchor_start": null,
+  "arrival": "2026-12-18T08:40:41Z",
+  "departure": "2026-12-20T13:50:42Z",
+  "hours_at_quay": 53.2,
+  "hours_waiting": null,
+  "imo": 9353395,
+  "length": 90,
+  "mmsi": "304936000",
+  "name": "EKNOE",
+  "shipType": 70
  }
 ]
