@@ -9,9 +9,9 @@
    "kajnamn": "Nya Västra kajen",
    "name": "MANGEN",
    "ordered": "2026-12-20T22:30:00Z",
-   "planned": "2026-12-20T22:30:00Z",
+   "planned": "2026-12-21T09:30:00Z",
    "started": null,
-   "status": "Bekräftad",
+   "status": "Definitiv",
    "to": "5 - Nya Västra kajen - Hargshamn"
   },
   {
@@ -338,5 +338,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-19T12:01:19Z"
+ "updated": "2026-12-20T08:01:33Z"
 }
