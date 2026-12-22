@@ -22,10 +22,10 @@
    "kaj": 4,
    "kajnamn": "Stora kajen",
    "name": "HELGOLAND",
-   "ordered": "2026-12-23T08:00:00Z",
+   "ordered": "2026-12-23T08:40:00Z",
    "planned": "2026-12-23T08:40:00Z",
    "started": null,
-   "status": "Definitiv",
+   "status": "Bekräftad",
    "to": "N 3M ENE fyr Svartklubben"
   },
   {
@@ -394,5 +394,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-22T21:31:05Z"
+ "updated": "2026-12-22T22:01:13Z"
 }
