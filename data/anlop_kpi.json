@@ -206,5 +206,21 @@
   "mmsi": "304936000",
   "name": "EKNOE",
   "shipType": 70
+ },
+ {
+  "anchor_start": null,
+  "arrival": "2026-12-21T11:31:04Z",
+  "departure": "2026-12-22T17:50:42Z",
+  "hours_at_quay": 30.3,
+  "hours_waiting": null,
+  "imo": 9923308,
+  "kaj": 5,
+  "kajnamn": "Nya Västra kajen",
+  "length": 87,
+  "lots_in_planned": "2026-12-21T09:30:00Z",
+  "lots_in_started": "2026-12-21T09:25:00Z",
+  "mmsi": "218055710",
+  "name": "MANGEN",
+  "shipType": 70
  }
 ]

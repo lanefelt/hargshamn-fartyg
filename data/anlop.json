@@ -1,6 +1,17 @@
 [
  {
   "anchor_start": null,
+  "arrival": "2026-12-21T11:31:04Z",
+  "before_log": false,
+  "departure": "2026-12-22T17:50:42Z",
+  "hours_at_quay": 30.3,
+  "hours_waiting": null,
+  "imo": 9923308,
+  "mmsi": "218055710",
+  "name": "MANGEN"
+ },
+ {
+  "anchor_start": null,
   "arrival": "2026-12-18T08:40:41Z",
   "before_log": false,
   "departure": "2026-12-20T13:50:42Z",
