@@ -31,7 +31,7 @@
   {
    "assigned": true,
    "dir": "in",
-   "finished": null,
+   "finished": "2026-12-23T08:25:00Z",
    "from": "S 2,5 M SE fyr Svartklubben",
    "kaj": 5,
    "kajnamn": "Nya Västra kajen",
@@ -39,7 +39,7 @@
    "ordered": "2026-12-23T05:45:00Z",
    "planned": "2026-12-23T05:45:00Z",
    "started": "2026-12-23T05:45:00Z",
-   "status": "Pågående",
+   "status": "Avslutad",
    "to": "5 - Nya Västra kajen - Hargshamn"
   },
   {
@@ -394,5 +394,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-23T07:31:06Z"
+ "updated": "2026-12-23T08:31:06Z"
 }
