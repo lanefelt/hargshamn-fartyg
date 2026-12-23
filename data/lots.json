@@ -38,8 +38,8 @@
    "name": "LONGEON",
    "ordered": "2026-12-23T05:45:00Z",
    "planned": "2026-12-23T05:45:00Z",
-   "started": null,
-   "status": "Bekräftad",
+   "started": "2026-12-23T05:45:00Z",
+   "status": "Pågående",
    "to": "5 - Nya Västra kajen - Hargshamn"
   },
   {
@@ -394,5 +394,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-23T05:01:22Z"
+ "updated": "2026-12-23T06:01:23Z"
 }
