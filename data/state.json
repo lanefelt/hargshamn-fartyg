@@ -1,4 +1,14 @@
 {
- "ships": {},
+ "ships": {
+  "231898000": {
+   "anchor_start": "2026-12-24T09:40:48Z",
+   "arrival": null,
+   "before_log": false,
+   "first_seen": "2026-12-24T09:40:48Z",
+   "imo": 9988504,
+   "name": "SPIKEN",
+   "shipType": 70
+  }
+ },
  "started": "2026-11-24T12:38:47Z"
 }
