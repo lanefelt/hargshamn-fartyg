@@ -10,8 +10,8 @@
    "name": "LONGEON",
    "ordered": "2026-12-24T05:00:00Z",
    "planned": "2026-12-24T05:00:00Z",
-   "started": null,
-   "status": "Bekräftad",
+   "started": "2026-12-24T04:50:00Z",
+   "status": "Pågående",
    "to": "S 2,5 M SE fyr Svartklubben"
   },
   {
@@ -394,5 +394,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-23T11:31:08Z"
+ "updated": "2026-12-24T05:01:17Z"
 }
