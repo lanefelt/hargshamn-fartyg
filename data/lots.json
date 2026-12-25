@@ -11,7 +11,7 @@
    "ordered": "2026-12-28T19:00:00Z",
    "planned": "2026-12-28T19:00:00Z",
    "started": null,
-   "status": "Definitiv",
+   "status": "Bekräftad",
    "to": "S 2,5 M SE fyr Svartklubben"
   },
   {
@@ -25,7 +25,7 @@
    "ordered": "2026-12-27T14:30:00Z",
    "planned": "2026-12-27T14:30:00Z",
    "started": null,
-   "status": "Definitiv",
+   "status": "Bekräftad",
    "to": "1 - Lilla kajen - Hargshamn"
   },
   {
@@ -422,5 +422,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-25T18:01:17Z"
+ "updated": "2026-12-25T20:01:12Z"
 }
