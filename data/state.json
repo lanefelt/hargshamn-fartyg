@@ -1,5 +1,14 @@
 {
  "ships": {
+  "209730000": {
+   "anchor_start": "2026-12-26T20:40:42Z",
+   "arrival": null,
+   "before_log": false,
+   "first_seen": "2026-12-26T20:40:42Z",
+   "imo": 9199402,
+   "name": "OPTIMAR",
+   "shipType": 70
+  },
   "231898000": {
    "anchor_start": "2026-12-24T09:40:48Z",
    "arrival": null,
