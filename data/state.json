@@ -8,6 +8,15 @@
    "imo": 9199402,
    "name": "OPTIMAR",
    "shipType": 70
+  },
+  "230714000": {
+   "anchor_start": null,
+   "arrival": "2026-12-26T22:30:28Z",
+   "before_log": false,
+   "first_seen": "2026-12-26T22:30:59Z",
+   "imo": 9000833,
+   "name": "ANNIKA",
+   "shipType": 70
   }
  },
  "started": "2026-11-24T12:38:47Z"
