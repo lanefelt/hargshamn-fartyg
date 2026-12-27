@@ -258,5 +258,17 @@
   "mmsi": "244770997",
   "name": "LONGEON",
   "shipType": 70
+ },
+ {
+  "anchor_start": null,
+  "arrival": "2026-12-26T22:30:28Z",
+  "departure": "2026-12-27T14:40:39Z",
+  "hours_at_quay": 16.2,
+  "hours_waiting": null,
+  "imo": 9000833,
+  "length": 83,
+  "mmsi": "230714000",
+  "name": "ANNIKA",
+  "shipType": 70
  }
 ]

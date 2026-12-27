@@ -1,6 +1,17 @@
 [
  {
   "anchor_start": null,
+  "arrival": "2026-12-26T22:30:28Z",
+  "before_log": false,
+  "departure": "2026-12-27T14:40:39Z",
+  "hours_at_quay": 16.2,
+  "hours_waiting": null,
+  "imo": 9000833,
+  "mmsi": "230714000",
+  "name": "ANNIKA"
+ },
+ {
+  "anchor_start": null,
   "arrival": "2026-12-23T08:01:28Z",
   "before_log": false,
   "departure": "2026-12-24T05:20:54Z",
