@@ -52,8 +52,8 @@
    "name": "OPTIMAR",
    "ordered": "2026-12-27T14:30:00Z",
    "planned": "2026-12-27T14:30:00Z",
-   "started": null,
-   "status": "Bekräftad",
+   "started": "2026-12-27T14:30:00Z",
+   "status": "Pågående",
    "to": "1 - Lilla kajen - Hargshamn"
   },
   {
@@ -450,5 +450,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-27T07:01:20Z"
+ "updated": "2026-12-27T15:01:12Z"
 }
