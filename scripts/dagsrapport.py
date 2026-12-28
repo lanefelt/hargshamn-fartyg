@@ -377,7 +377,7 @@ def kaj_txt(c):
 def status_tag(st):
     # samma färger som märkena på webbsidan
     fg, bg = {'Bekräftad': ('#2E7D32', '#E3F1E4'), 'Pågående': ('#2E7D32', '#E3F1E4'), 'Preliminär': ('#9A5B00', '#FFF4E0'),
-              'Avslutad': ('#ffffff', '#52606D')}.get(st, (MUTED, '#F0F4F8'))
+              'Avslutad': ('#ffffff', '#52606D'), 'Definitiv': ('#0A629E', '#E2EEF7')}.get(st, (MUTED, '#F0F4F8'))
     return pill((st or '').upper(), fg, bg)
 
 
