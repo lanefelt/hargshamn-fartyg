@@ -161,7 +161,8 @@ def on_the_way(ships, now):
         return []
 
 
-HEADICON = {'VID KAJ': 'kaj', 'PÅ REDDEN': 'redd', 'PÅ VÄG IN': 'vag', 'LOTSPLAN': 'lots'}
+HEADICON = {'VID KAJ': 'kaj', 'PÅ REDDEN': 'redd', 'PÅ VÄG IN': 'vag', 'LOTSPLAN': 'lots',
+            'VÄDER OCH VATTEN': 'vader', 'SENASTE DYGNET': 'hist', 'LÄNGRE FRAM ENLIGT BÅTLISTAN': 'plan'}
 
 
 def head(text, c, n=None):
@@ -375,7 +376,8 @@ def kaj_txt(c):
 
 def status_tag(st):
     # samma färger som märkena på webbsidan
-    fg, bg = {'Bekräftad': ('#2E7D32', '#E3F1E4'), 'Pågående': ('#2E7D32', '#E3F1E4'), 'Preliminär': ('#9A5B00', '#FFF4E0')}.get(st, (MUTED, '#F0F4F8'))
+    fg, bg = {'Bekräftad': ('#2E7D32', '#E3F1E4'), 'Pågående': ('#2E7D32', '#E3F1E4'), 'Preliminär': ('#9A5B00', '#FFF4E0'),
+              'Avslutad': ('#ffffff', '#52606D')}.get(st, (MUTED, '#F0F4F8'))
     return pill((st or '').upper(), fg, bg)
 
 
@@ -429,7 +431,8 @@ def lots_rows(show, done, pidx=None, used=None):
         k = kaj_txt(c)
         k = k[:1].upper() + k[1:]
         if done and c.get('started'):
-            k = ' · '.join(x for x in (k, 'lots ombord ' + fmt(c['started']) + ('–' + t(c['finished']).astimezone(TZ).strftime('%H:%M') if c.get('finished') else '')) if x)
+            lo = 'Lots ombord ' + fmt(c['started']) + ('–' + t(c['finished']).astimezone(TZ).strftime('%H:%M') if c.get('finished') else '')
+            k = k + '<br>' + lo if k else lo
         return k
 
     def bx(c):
@@ -451,8 +454,9 @@ def lots_rows(show, done, pidx=None, used=None):
             LINE, INK, c['name'], MUTED, sub(c), bx(c), LINE, status_tag(c.get('status')))
         for c in show)
     th = '<td style="padding:8px 0 6px;border-bottom:2px solid %s;font-size:10px;font-weight:bold;letter-spacing:1px;color:%s;font-family:Arial,Helvetica,sans-serif"%s>%s</td>'
-    hdr = '<tr>' + ''.join(th % (NAVY, MUTED, a, x) for x, a in (('AVSLUTAD' if done else 'PLANERAD', ''), ('', ''), ('FARTYG OCH KAJ', ''), ('STATUS', ' align="right"'))) + '</tr>'
-    return '<div style="background:#ffffff;border-radius:8px;padding:4px 16px 6px"><table role="presentation" width="100%%" cellspacing="0" cellpadding="0">%s%s</table></div>' % (hdr, rows)
+    # samma kolumnbredder i lotsplanen och i avslutade, så att tabellerna linjerar
+    hdr = '<tr>' + ''.join(th % (NAVY, MUTED, a, x) for x, a in (('AVSLUTAD' if done else 'PLANERAD', ' width="24%"'), ('', ' width="12%"'), ('FARTYG OCH KAJ', ' width="44%"'), ('STATUS', ' width="20%" align="right"'))) + '</tr>'
+    return '<div style="background:#ffffff;border-radius:8px;padding:4px 16px 6px"><table role="presentation" width="100%%" cellspacing="0" cellpadding="0" style="table-layout:fixed">%s%s</table></div>' % (hdr, rows)
 
 
 def sanctions_block():
