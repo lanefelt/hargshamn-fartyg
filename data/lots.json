@@ -29,15 +29,15 @@
    "to": "5 - Nya Västra kajen - Hargshamn"
   },
   {
-   "assigned": false,
+   "assigned": true,
    "dir": "ut",
    "finished": null,
    "from": "1 - Lilla kajen - Hargshamn",
    "kaj": 1,
    "kajnamn": "Lilla kajen",
    "name": "OPTIMAR",
-   "ordered": "2026-12-29T00:00:00Z",
-   "planned": "2026-12-29T00:00:00Z",
+   "ordered": "2026-12-29T06:00:00Z",
+   "planned": "2026-12-29T06:00:00Z",
    "started": null,
    "status": "Bekräftad",
    "to": "S 2,5 M SE fyr Svartklubben"
@@ -450,5 +450,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-28T12:31:06Z"
+ "updated": "2026-12-28T18:31:06Z"
 }
