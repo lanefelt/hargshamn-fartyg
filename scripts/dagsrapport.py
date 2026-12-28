@@ -83,6 +83,14 @@ MID = {209: 'Cypern', 210: 'Cypern', 212: 'Cypern', 211: 'Tyskland', 218: 'Tyskl
        376: 'Saint Vincent', 377: 'Saint Vincent', 477: 'Hongkong'}
 
 
+ISO = {'Cypern': 'cy', 'Tyskland': 'de', 'Malta': 'mt', 'Danmark': 'dk', 'Finland': 'fi', 'Storbritannien': 'gb', 'Gibraltar': 'gi',
+       'Nederländerna': 'nl', 'Italien': 'it', 'Irland': 'ie', 'Portugal': 'pt', 'Norge': 'no', 'Polen': 'pl', 'Sverige': 'se',
+       'Turkiet': 'tr', 'Ryssland': 'ru', 'Lettland': 'lv', 'Estland': 'ee', 'Litauen': 'lt', 'Antigua och Barbuda': 'ag',
+       'Bahamas': 'bs', 'Panama': 'pa', 'Marshallöarna': 'mh', 'Singapore': 'sg', 'Liberia': 'lr', 'Barbados': 'bb',
+       'Saint Kitts och Nevis': 'kn', 'Saint Vincent': 'vc', 'Hongkong': 'hk'}
+IKON = PAGE + 'ikoner/'
+
+
 def typ(st):
     st = st or 0
     return 'Lastfartyg' if 70 <= st < 80 else 'Tankfartyg' if 80 <= st < 90 else 'Fartyg'
@@ -153,8 +161,20 @@ def on_the_way(ships, now):
         return []
 
 
-def head(text, c):
-    return '<div style="font-size:12px;font-weight:bold;letter-spacing:2px;color:%s;margin:22px 4px 10px">&#9679; %s</div>' % (c, text)
+HEADICON = {'VID KAJ': 'kaj', 'PÅ REDDEN': 'redd', 'PÅ VÄG IN': 'vag', 'LOTSPLAN': 'lots'}
+
+
+def head(text, c, n=None):
+    """Rubrik för en kategori. De fyra huvudkategorierna får en rund ikon (bild på hargshamn.hamnlogg.se) och antal."""
+    cnt = ('<span style="font-size:12px;font-weight:bold;color:%s;background:#ffffff;border:1px solid %s;border-radius:10px;'
+           'padding:1px 8px;margin-left:6px;letter-spacing:0">%d</span>' % (c, c, n)) if n is not None else ''
+    ic = HEADICON.get(text)
+    if not ic:
+        return '<div style="font-size:12px;font-weight:bold;letter-spacing:2px;color:%s;margin:22px 4px 10px">&#9679; %s</div>' % (c, text)
+    return ('<table role="presentation" cellspacing="0" cellpadding="0" style="margin:24px 4px 10px"><tr>'
+            '<td valign="middle" style="padding-right:8px;line-height:0"><img src="%s%s.png" width="24" height="24" alt="" style="display:block;border:0"></td>'
+            '<td valign="middle" style="font-size:14px;font-weight:bold;letter-spacing:1.5px;color:%s;font-family:Arial,Helvetica,sans-serif">%s%s</td>'
+            '</tr></table>') % (IKON, ic, c, text, cnt)
 
 
 def dg_tag(st):
@@ -168,17 +188,25 @@ def dg_tag(st):
             'padding:2px 6px;border-radius:3px;vertical-align:2px;white-space:nowrap">FARLIGT GODS KAT. %s (%s)</span>') % (new, old)
 
 
-def card(c, name, tag, pin, sub, right='', foot='', dg=''):
-    """Fartygskort i samma upplägg som webbsidan: namn och typ, nål med kaj, detaljer och lotsrad."""
-    pin = ('<div style="font-size:13px;color:%s;margin-top:3px">&#128205; %s</div>' % (INK, pin)) if pin else ''
-    sub = ('<div style="font-size:12px;color:%s;margin-top:2px">%s</div>' % (MUTED, sub)) if sub else ''
+def card(c, name, tag, pin, sub, right='', foot='', dg='', land=''):
+    """Fartygskort: namn, typ och flagga med land på en rad, kajskylt, detaljer och lotsrad."""
+    pin = ('<div style="font-size:13px;color:%s;margin-top:6px">%s</div>' % (INK, pin)) if pin else ''
+    sub = ('<div style="font-size:12px;color:%s;margin-top:3px">%s</div>' % (MUTED, sub)) if sub else ''
     foot = ('<div style="font-size:12px;color:%s;margin-top:8px;padding-top:7px;border-top:1px dashed %s;line-height:1.6">%s</div>' % (INK, LINE, foot)) if foot else ''
+    fl = ''
+    if land:
+        code = ISO.get(land)
+        img = ('<td valign="middle" style="padding-right:4px;line-height:0"><img src="%sflaggor/%s.png" width="16" height="12" alt="" '
+               'style="display:block;border:1px solid %s"></td>' % (IKON, code, LINE)) if code else ''
+        fl = '%s<td valign="middle" style="font-size:10px;font-weight:bold;letter-spacing:1px;color:%s;white-space:nowrap;padding-right:6px">%s</td>' % (img, MUTED, land.upper())
+    title = ('<table role="presentation" cellspacing="0" cellpadding="0"><tr>'
+             '<td valign="middle" style="font-size:17px;font-weight:bold;color:%s;padding-right:8px;line-height:22px">%s</td>'
+             '<td valign="middle" style="padding-right:8px"><span style="display:inline-block;font-size:10px;font-weight:bold;letter-spacing:1px;color:%s;background:#F0F4F8;padding:2px 6px;border-radius:3px">%s</span></td>'
+             '%s<td valign="middle">%s</td></tr></table>') % (NAVY, name, c, tag.upper(), fl, dg)
     return ('<div style="background:#ffffff;border-radius:8px;padding:14px 16px;margin:0 0 10px;font-family:Arial,Helvetica,sans-serif">'
-            '<table role="presentation" width="100%%" cellspacing="0" cellpadding="0"><tr><td valign="top">'
-            '<span style="font-size:17px;font-weight:bold;color:%s">%s</span>'
-            ' <span style="font-size:10px;font-weight:bold;letter-spacing:1px;color:%s;background:#F0F4F8;padding:2px 6px;border-radius:3px;vertical-align:2px">%s</span>'
-            '%s%s%s</td><td align="right" valign="top" style="font-size:15px;font-weight:bold;color:%s;white-space:nowrap;padding-left:8px">%s</td></tr></table>%s</div>'
-            ) % (NAVY, name, c, tag.upper(), dg, pin, sub, NAVY, right, foot)
+            '<table role="presentation" width="100%%" cellspacing="0" cellpadding="0"><tr><td valign="top">%s%s%s</td>'
+            '<td align="right" valign="top" style="font-size:15px;font-weight:bold;color:%s;white-space:nowrap;padding-left:8px">%s</td></tr></table>%s</div>'
+            ) % (title, pin, sub, NAVY, right, foot)
 
 
 def empty(text):
@@ -196,7 +224,7 @@ def timeline(events, now):
     if not events:
         return empty('Inga ankomster eller avgångar senaste dygnet.')
     today = now.astimezone(TZ).date()
-    ic = {'in': (GREEN, '&darr;'), 'ut': (BLUE, '&uarr;'), 'redd': (ORANGE, '&#9875;')}
+    ic = {'in': 'kaj', 'ut': 'avg', 'redd': 'redd'}
     out, group = '', None
     for when, kind, txt in sorted(events, key=lambda x: x[0], reverse=True):
         local = when.astimezone(TZ)
@@ -204,13 +232,11 @@ def timeline(events, now):
         if g != group:
             out += '<div style="font-size:11px;font-weight:bold;letter-spacing:2px;color:%s;margin:%s 0 8px">%s</div>' % (MUTED, '4px' if group is None else '14px', g.upper())
             group = g
-        c, sym = ic[kind]
-        out += ('<table role="presentation" width="100%%" cellspacing="0" cellpadding="0"><tr>'
-                '<td width="48" valign="top" style="font-size:14px;font-weight:bold;color:%s;padding-top:6px;font-family:Arial,Helvetica,sans-serif">%s</td>'
-                '<td width="30" valign="top" align="center"><div style="width:26px;height:26px;border-radius:13px;background:%s;color:#ffffff;font-size:14px;line-height:26px;text-align:center;font-family:Arial,Helvetica,sans-serif">%s</div>'
-                '<div style="width:2px;height:16px;background:%s;margin:0 auto;font-size:0;line-height:0">&nbsp;</div></td>'
-                '<td valign="top" style="font-size:14px;padding:5px 0 0 10px;color:%s;font-family:Arial,Helvetica,sans-serif">%s</td></tr></table>') % (
-            NAVY, local.strftime('%H:%M'), c, sym, LINE, INK, txt)
+        out += ('<table role="presentation" width="100%%" cellspacing="0" cellpadding="0" style="margin-bottom:10px"><tr>'
+                '<td width="48" valign="middle" style="font-size:14px;font-weight:bold;color:%s;font-family:Arial,Helvetica,sans-serif">%s</td>'
+                '<td width="30" valign="middle" align="center" style="line-height:0"><img src="%s%s.png" width="26" height="26" alt="" style="display:block;border:0"></td>'
+                '<td valign="middle" style="font-size:14px;padding-left:10px;color:%s;font-family:Arial,Helvetica,sans-serif">%s</td></tr></table>') % (
+            NAVY, local.strftime('%H:%M'), IKON, ic[kind], INK, txt)
     return '<div style="background:#ffffff;border-radius:8px;padding:14px 16px 4px">%s</div>' % out
 
 
@@ -360,13 +386,19 @@ def pill(txt, fg, bg):
 
 def dir_pill(d):
     # samma bredd på IN och UT
-    fg, bg, txt = ('#2E7D32', '#E3F1E4', '&#8601;&nbsp;IN') if d == 'in' else ('#0A629E', '#E2EEF7', '&#8599;&nbsp;UT')
-    return ('<span style="display:inline-block;width:42px;text-align:center;font-size:10px;font-weight:bold;letter-spacing:1px;color:%s;background:%s;'
-            'padding:2px 0;border-radius:3px;white-space:nowrap">%s</span>') % (fg, bg, txt)
+    fg, ic, txt = ('#2E7D32', 'in', 'IN') if d == 'in' else ('#0A629E', 'ut', 'UT')
+    return ('<table role="presentation" cellspacing="0" cellpadding="0"><tr><td valign="middle" style="padding-right:5px;line-height:0">'
+            '<img src="%s%s.png" width="18" height="18" alt="" style="display:block;border:0"></td>'
+            '<td valign="middle" style="font-size:11px;font-weight:bold;letter-spacing:1px;color:%s;font-family:Arial,Helvetica,sans-serif">%s</td></tr></table>') % (IKON, ic, fg, txt)
 
 
 def kaj_pin(c, prefix):
-    return '%s kaj %d %s' % (prefix, c['kaj'], c.get('kajnamn') or '') if c and c.get('kaj') else ''
+    """Skylt med kajnumret och kajens namn. prefix 'Planerad' ger tillägget planerad."""
+    if not (c and c.get('kaj')):
+        return ''
+    return ('<span style="display:inline-block;font-size:10px;font-weight:bold;letter-spacing:1px;color:#ffffff;background:%s;'
+            'padding:2px 7px;border-radius:3px;margin-right:6px">KAJ %d</span>%s%s') % (
+        NAVY, c['kaj'], c.get('kajnamn') or '', ', planerad' if prefix == 'Planerad' else '')
 
 
 def lots_in(inn):
@@ -575,7 +607,7 @@ def build(now, ships, anlop, coming, lots=None, wx=None, plan=None):
         used.add(pnorm(name))
         return plan_line(c, with_kaj)
 
-    body = sanctions_block() + head('VID KAJ', GREEN)
+    body = sanctions_block() + head('VID KAJ', GREEN, len(quay))
     for m, s in sorted(quay, key=lambda x: x[1].get('arrival') or ''):
         lab, size = info(m, s.get('shipType'))
         typ_, *rest = lab.split(' · ')
@@ -588,37 +620,37 @@ def build(now, ships, anlop, coming, lots=None, wx=None, plan=None):
             w = logg.hours(s.get('anchor_start'), s['arrival'])
             tid = dur((now - t(s['arrival'])).total_seconds() / 3600)
             ank = 'Ankom %s · %s' % (fmt(s['arrival']), ('väntade %s på redden' % dur(w)) if w else 'ingen väntan på redden')
-        pin = ' · '.join(x for x in ((kaj_pin(k, 'Förtöjd vid') or 'Förtöjd vid kaj'), tid) if x)
+        pin = ' · '.join(x for x in ((kaj_pin(k, 'Förtöjd vid') or 'Vid kaj, kajnummer okänt'), tid) if x)
         dest = DESTS.get(str(m), '')
         dep = ('Avgår enligt lotsplanen <b style="color:%s">%s</b>%s<br>%s' % (
             NAVY, fmt(ut['planned']), (' till <b style="color:%s">%s</b>' % (NAVY, cap(dest))) if dest and not DEST.search(dest) else '',
             status_tag(ut.get('status')))) if ut else ''
-        body += card(GREEN, s['name'], typ_, pin, ' · '.join(rest + ([size] if size else [])), '', ank + ('<br>' + dep if dep else '') + bl(s['name']), dg_tag(s.get('shipType')))
+        body += card(GREEN, s['name'], typ_, pin, ' · '.join([size] if size else []), '', ank + ('<br>' + dep if dep else '') + bl(s['name']), dg_tag(s.get('shipType')), rest[0] if rest else '')
     if not quay:
         body += empty('Inget fartyg vid kaj just nu.')
 
-    body += head('PÅ REDDEN', ORANGE)
+    body += head('PÅ REDDEN', ORANGE, len(redd))
     for m, s in sorted(redd, key=lambda x: x[1]['anchor_start']):
         lab, size = info(m, s.get('shipType'))
         typ_, *rest = lab.split(' · ')
         h = (now - t(s['anchor_start'])).total_seconds() / 3600
         inn = next((c for c in lots_for(lots, s['name']) if c['dir'] == 'in' and c.get('status') != 'Avslutad'), None)
         dest = DESTS.get(str(m), '')
-        sub = ' · '.join(rest + ([size] if size else []) + (['Destination ' + cap(dest)] if dest else []))
+        sub = ' · '.join(([size] if size else []) + (['Destination ' + cap(dest)] if dest else []))
         foot = 'Ligger still sedan ' + fmt(s['anchor_start']) + ('<br>' + lots_in(inn) if inn else '') + bl(s['name'], not inn)
-        body += card(ORANGE, s['name'], typ_, kaj_pin(inn, 'Planerad'), sub, dur(h), foot, dg_tag(s.get('shipType')))
+        body += card(ORANGE, s['name'], typ_, kaj_pin(inn, 'Planerad'), sub, dur(h), foot, dg_tag(s.get('shipType')), rest[0] if rest else '')
     if not redd:
         body += empty('Inga fartyg väntar på redden.')
 
-    body += head('PÅ VÄG IN', CYAN)
+    body += head('PÅ VÄG IN', CYAN, len(coming) + len(expected))
     for e, name, m, st in coming[:6]:
         lab, size = info(m, st)
         typ_, *rest = lab.split(' · ')
         inn = next((c for c in lots_for(lots, name) if c['dir'] == 'in' and c.get('status') != 'Avslutad'), None)
         dest = DESTS.get(str(m), '')
-        sub = ' · '.join(rest + ([size] if size else []) + (['Destination ' + cap(dest)] if dest else []))
+        sub = ' · '.join(([size] if size else []) + (['Destination ' + cap(dest)] if dest else []))
         right = '<span style="font-size:13px">' + ('ETA ' + e.astimezone(TZ).strftime('%y-%m-%d %H:%M') if e else 'ETA saknas') + '</span>'
-        body += card(CYAN, name, typ_, kaj_pin(inn, 'Planerad'), sub, right, (lots_in(inn) or '') + bl(name, not inn), dg_tag(st))
+        body += card(CYAN, name, typ_, kaj_pin(inn, 'Planerad'), sub, right, (lots_in(inn) or '') + bl(name, not inn), dg_tag(st), rest[0] if rest else '')
     for c in expected:
         body += card(CYAN, c['name'], 'Lotsplan', kaj_pin(c, 'Planerad'), 'Syns inte i AIS-området än', '', lots_in(c) + bl(c['name']))
     if not coming and not expected:
