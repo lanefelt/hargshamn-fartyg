@@ -25,6 +25,13 @@
   .stat.q { border-color:#2E7D32; } .stat.r { border-color:#C2410C; } .stat.w { border-color:var(--cyan); }
   h2 { font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--blue); margin:18px 0 8px; display:flex; align-items:center; gap:8px; }
   h2 .dot { width:10px; height:10px; border-radius:50%; display:inline-block; }
+  h2 img.hi { width:22px; height:22px; display:block; }
+  .stat .l img { width:14px; height:14px; vertical-align:-2px; margin-right:5px; }
+  .kajp { display:inline-block; font-size:10px; font-weight:bold; letter-spacing:.06em; color:#fff; background:var(--navy); padding:2px 6px; border-radius:3px; margin-right:6px; vertical-align:1px; }
+  .card .nm .fl { display:inline-flex; align-items:center; gap:4px; margin-left:8px; font-size:10px; font-weight:bold; letter-spacing:.08em; color:var(--muted); text-transform:uppercase; vertical-align:2px; }
+  .card .nm .fl img { width:16px; height:12px; border-radius:1px; }
+  .dirt { display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:bold; letter-spacing:.06em; }
+  .dirt img { width:18px; height:18px; } .dirt.in { color:#2E7D32; } .dirt.ut { color:#0A629E; }
   .card { background:#fff; border-radius:6px; padding:10px 12px; margin-bottom:8px; display:grid; grid-template-columns:1fr auto; gap:4px 12px; border:1px solid var(--line); cursor:pointer; }
   .card:hover { border-color:var(--cyan); }
   .card .nm { font-weight:bold; font-size:15px; color:var(--navy); }
@@ -97,7 +104,7 @@
   .b-in { background:#E3F1E4; color:#2E7D32; } .b-ut { background:#E2EEF7; color:#0A629E; }
   .badge.dir, #lots .badge.dir { display:inline-flex; align-items:center; justify-content:center; gap:2px; box-sizing:border-box; width:40px; padding:2px 0; font-size:10px; letter-spacing:.04em; }
   .badge.dir svg { width:11px; height:11px; fill:none; stroke:currentColor; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; }
-  .b-st { background:var(--bg); color:var(--muted); } .b-ok { background:#E3F1E4; color:#2E7D32; } .b-pre { background:#FFF4E0; color:#9A5B00; }
+  .b-st { background:var(--bg); color:var(--muted); } .b-ok { background:#E3F1E4; color:#2E7D32; } .b-pre { background:#FFF4E0; color:#9A5B00; } .b-done { background:#52606D; color:#fff; }
   .wx { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
   .wxc { background:#fff; border-radius:6px; border:1px solid var(--line); padding:12px 14px; }
   .wxc .k { font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:bold; }
@@ -187,15 +194,15 @@ window.LOADER = (() => {
 <main>
   <div class="err" id="err"></div>
   <div class="stats">
-    <div class="stat q"><div class="n" id="nq">–</div><div class="l">Vid kaj</div></div>
-    <div class="stat r"><div class="n" id="nr">–</div><div class="l">Ligger still i närheten</div></div>
-    <div class="stat w"><div class="n" id="nw">–</div><div class="l">På väg till Hargshamn</div></div>
+    <div class="stat q"><div class="n" id="nq">–</div><div class="l"><img src="ikoner/kaj.png" alt="">Vid kaj</div></div>
+    <div class="stat r"><div class="n" id="nr">–</div><div class="l"><img src="ikoner/redd.png" alt="">Ligger still i närheten</div></div>
+    <div class="stat w"><div class="n" id="nw">–</div><div class="l"><img src="ikoner/vag.png" alt="">På väg till Hargshamn</div></div>
   </div>
-  <h2><span class="dot" style="background:#2E7D32"></span>Vid kaj i Hargshamn</h2><div id="lq"></div>
-  <h2><span class="dot" style="background:#C2410C"></span>Ligger still i närheten, till exempel på redden</h2><div id="lr"></div>
-  <h2><span class="dot" style="background:#2BA8E0"></span>På väg till Hargshamn</h2><div id="lw"></div>
-  <h2><span class="dot" style="background:#0A629E"></span>Lotsningar till och från Hargshamn</h2><div id="lots" class="histwrap"></div>
-  <h2 id="vader"><span class="dot" style="background:#2BA8E0"></span>Väder och vatten</h2>
+  <h2><img class="hi" src="ikoner/kaj.png" alt="">Vid kaj i Hargshamn</h2><div id="lq"></div>
+  <h2><img class="hi" src="ikoner/redd.png" alt="">Ligger still i närheten, t.ex. på redden</h2><div id="lr"></div>
+  <h2><img class="hi" src="ikoner/vag.png" alt="">På väg till Hargshamn</h2><div id="lw"></div>
+  <h2><img class="hi" src="ikoner/lots.png" alt="">Lotsningar till och från Hargshamn</h2><div id="lots" class="histwrap"></div>
+  <h2 id="vader"><img class="hi" src="ikoner/vader.png" alt="">Väder och vatten</h2>
   <div class="wx">
     <div class="wxc"><div class="k">Vind i hamnen nu</div><div class="v" id="wxw">–</div><div class="s" id="wxws"></div></div>
     <div class="wxc"><div class="k">Uppmätt vind, Örskär</div><div class="v" id="wxo">–</div><div class="s" id="wxos"></div></div>
@@ -206,7 +213,7 @@ window.LOADER = (() => {
   <div id="wxwarn"></div>
   <div class="ice" id="wxice">Hämtar uppgifter om vintersjöfart …</div>
   <div class="note">Prognos för hamnens position och uppmätt vind och vattenstånd från SMHI (öppna data, CC BY 4.0). Vattenståndet anges relativt årets medelvattenstånd. Rutor markeras orange vid byvind från 14 m/s (kuling) och rött vid vind från 70–110 grader, alltså östlig vind mot samhället Hargshamn väster om hamnen (risk för lukt). Streckad röd ram betyder att östlig vind väntas senare inom samma tretimmarsperiod, med tiden i rutan. Kranarnas egna vindgränser är inte inlagda. Vintersjöfart: Sjöfartsverkets och Fintraffics isbrytarsystem via digitraffic.fi.</div>
-  <h2><span class="dot" style="background:#0B1F33"></span>Senaste anlöp</h2><div id="hist" class="histwrap"></div>
+  <h2><img class="hi" src="ikoner/hist.png" alt="">Senaste anlöp</h2><div id="hist" class="histwrap"></div>
   <div class="sub" id="prenumerera">
     <h3>Få listan med e-post varje morgon</h3>
     <p>Varje morgon kl. 06 skickas fartygen vid kaj, på redden och på väg in, och en tidslinje över senaste dygnets ankomster och avgångar. Öppet för adresser på @hargshamn.se och @sveahamn.se. Hargs Hamn AB är personuppgiftsansvarig, och namn och e-post används bara för utskicket tills du avslutar.</p>
@@ -224,9 +231,10 @@ window.LOADER = (() => {
 const API = 'https://meri.digitraffic.fi/api/ais/v1';
 const HDR = { headers: { 'Digitraffic-User': 'HargsHamnKMA/1.0' } };
 const PIN = '<svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
-const DIRB = d => d==='in'
-  ? '<span class="badge dir b-in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7L7 17M16 17H7V8"/></svg>In</span>'
-  : '<span class="badge dir b-ut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>Ut</span>';
+const DIRB = d => d==='in' ? '<span class="dirt in"><img src="ikoner/in.png" alt="">IN</span>' : '<span class="dirt ut"><img src="ikoner/ut.png" alt="">UT</span>';
+const FLAGS = new Set(['ag','bb','bs','cy','de','dk','ee','fi','gb','gi','hk','ie','it','kn','lr','lt','lv','mh','mt','nl','no','pa','pl','pt','ru','se','sg','tr','vc']);
+const flagSrc = c => FLAGS.has(c.toLowerCase()) ? 'ikoner/flaggor/'+c.toLowerCase()+'.png' : 'https://flagcdn.com/24x18/'+c.toLowerCase()+'.png';
+const KAJ = (n, namn, plan) => n ? '<span class="kajp">KAJ '+esc(n)+'</span>'+esc(namn||'')+(plan ? ', planerad' : '') : (plan ? 'Kaj ej angiven i lotsplanen' : 'Vid kaj, kajnummer okänt');
 // ---------- sanktionskontroll (data/sanktion.json, uppdateras av scripts/sanktion.py) ----------
 const SXL = { EU:'EU:s', UK:'Storbritanniens', US:'USA:s (OFAC)' };
 const sxNorm = n => String(n||'').toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim();
@@ -353,7 +361,7 @@ async function openShip(mmsi, p) {
   const vf = v.imo ? 'https://www.vesselfinder.com/vessels/details/'+v.imo : 'https://www.vesselfinder.com/vessels/details/'+mmsi;
   box.innerHTML = '<div class="hd"><button class="x" onclick="closeShip()" aria-label="Stäng">×</button>'
     + shipSvg(v.shipType)
-    + '<div class="t1">'+esc(TYPELONG(v.shipType))+(f ? ' · <img class="flag" src="https://flagcdn.com/24x18/'+f.code.toLowerCase()+'.png" alt=""> '+esc(f.name) : '')+'</div>'
+    + '<div class="t1">'+esc(TYPELONG(v.shipType))+(f ? ' · <img class="flag" src="'+flagSrc(f.code)+'" alt=""> '+esc(f.name) : '')+'</div>'
     + '<div class="t2">'+esc(v.name || ('MMSI '+mmsi))+'</div>'
     + '<div class="t3">'+(L_ ? num(L_)+' × '+num(B_)+' m' : '')+(v.imo ? ' · IMO '+v.imo : '')+'</div></div>'
     + '<div class="bd">' + (st ? '<div class="st">'+st+'</div>' : '')
@@ -368,7 +376,7 @@ async function openShip(mmsi, p) {
     + '<div class="src">Uppgifterna kommer från fartygets AIS-sändare via Fintraffic och kan vara ofullständiga. Längd och bredd räknas fram ur sändarens mått. Flaggan räknas fram ur MMSI-numret.</div></div>';
 }
 // ---------- lotsningar (Sjöfartsverkets publika lotsplan) ----------
-const STATUS_CLS = { 'Preliminär':'b-pre', 'Definitiv':'b-st', 'Bekräftad':'b-ok', 'Pågående':'b-ok', 'Avslutad':'b-st' };
+const STATUS_CLS = { 'Preliminär':'b-pre', 'Definitiv':'b-st', 'Bekräftad':'b-ok', 'Pågående':'b-ok', 'Avslutad':'b-done' };
 const kajTxt = c => c && c.kaj ? 'kaj '+c.kaj+(c.kajnamn ? ' '+c.kajnamn : '') : '';
 const open_ = c => c.status !== 'Avslutad';
 function lotsFor(name) { const n = String(name||'').trim().toUpperCase(); return LOTS.filter(c => c.name === n); }
@@ -623,14 +631,14 @@ function card(v, p, dist, extra, kind) {
     // vid kaj: kajen enligt lotsplanen och tiden vid kaj enligt loggen
     const k = utOpen || ins[ins.length-1], s = (LOG.ships||{})[String(p.mmsi)];
     const t = s && s.before_log ? ' · sedan före loggstart' : s && s.arrival ? ' · '+dur(since(s.arrival)) : '';
-    meta = PIN+'Förtöjd vid kaj'+(k && k.kaj ? ' '+k.kaj+' '+esc(k.kajnamn||'') : '')+t;
+    meta = KAJ(k && k.kaj, k && k.kajnamn, false)+t;
   } else {
     const nxt = ins.filter(open_)[0];
     meta = (NAV[p.navStat]||'')+(v.destination ? (NAV[p.navStat] ? ' · ' : '')+'Destination '+esc(cap(v.destination)) : '')
-      +(nxt && nxt.kaj ? '<br>'+PIN+'Planerad kaj '+nxt.kaj+' '+esc(nxt.kajnamn||'') : '');
+      +(nxt && nxt.kaj ? '<br>'+KAJ(nxt.kaj, nxt.kajnamn, true) : '');
   }
   const sx = sxFor(v.name, v.imo); if (sx && sx.sure && sx.lists.EU) d.classList.add('sxeu');
-  d.innerHTML = '<div><div class="nm">'+esc(v.name||('MMSI '+p.mmsi))+'<span class="tag">'+TYPE(v.shipType)+'</span>'+dgTag(v.shipType)+sxTags(sx)+'</div><div class="meta">'+meta+'</div></div>'
+  d.innerHTML = '<div><div class="nm">'+esc(v.name||('MMSI '+p.mmsi))+'<span class="tag">'+TYPE(v.shipType)+'</span>'+((f => f ? '<span class="fl"><img src="'+flagSrc(f.code)+'" alt="">'+esc(f.name)+'</span>' : '')(flagOf(p.mmsi)))+dgTag(v.shipType)+sxTags(sx)+'</div><div class="meta">'+meta+'</div></div>'
     +'<div class="right"><b>'+(p.sog!=null?p.sog.toFixed(1)+' knop':'')+'</b><br>'+(extra||dist.toFixed(1)+' km från kaj')+'<br>'+ago(p.timestampExternal)+'</div>';
   if (sx) d.innerHTML += '<div class="sxw'+sxCls(sx)+'">'+sxText(sx)+'</div>';
   const ll = logLine(p.mmsi, kind); if (ll) d.innerHTML += '<div class="log">'+ll+'</div>';
@@ -681,7 +689,7 @@ async function load() {
         d.onclick = () => v ? openShip(v.mmsi) : openPlanned(c);
         const sx = sxFor(c.name, v && v.imo); if (sx && sx.sure && sx.lists.EU) d.classList.add('sxeu');
         d.innerHTML = '<div><div class="nm">'+esc(c.name)+'<span class="tag">Lotsplan</span>'+sxTags(sx)+'</div><div class="meta">'
-          +(c.kaj ? PIN+'Planerad kaj '+esc(c.kaj)+' '+esc(c.kajnamn||'') : 'Kaj ej angiven i lotsplanen')+'</div></div>'
+          +KAJ(c.kaj, c.kajnamn, true)+'</div></div>'
           +'<div class="right">Syns inte i<br>AIS-området än</div>'
           +(sx ? '<div class="sxw'+sxCls(sx)+'">'+sxText(sx)+'</div>' : '')
           +'<div class="log lotsrow">Lots in beställd <b>'+fmt(c.planned)+'</b> <span class="badge '+(STATUS_CLS[c.status]||'b-st')+'">'+esc(c.status)+'</span></div>';
