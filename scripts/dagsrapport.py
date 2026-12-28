@@ -527,7 +527,28 @@ def plan_block(plan, now, used=()):
             ' · '.join(x for x in (kaj, plan_days(c)) if x), cargo_box(c))
     mott = t(plan['received']).astimezone(TZ).strftime('%y-%m-%d %H:%M') if plan.get('received') else ''
     return out + ('<div style="background:#ffffff;border-radius:8px;padding:4px 16px 6px"><table role="presentation" width="100%%" cellspacing="0" cellpadding="0">%s</table>'
-                  '%s</div>') % (rows, '' if used else '<div style="font-size:11px;color:%s;padding:6px 0 4px">Björsbo Shipping, lista mottagen %s. Last och kund visas bara i detta mejl.</div>' % (MUTED, mott))
+                  '%s</div>') % (rows, '')
+
+
+def plan_banner(plan, now):
+    """En rad överst om vilken båtlista uppgifterna bygger på. Orange om listan är äldre än 7 dagar eller inte gick att läsa."""
+    if plan is None:
+        return ''
+    if plan.get('error'):
+        txt, warn = 'Båtlistan kunde inte läsas i morse. Last, kund och ETA från båtlistan saknas i rapporten.', True
+    elif plan.get('received'):
+        r = t(plan['received']).astimezone(TZ)
+        dagar = (now.astimezone(TZ).date() - r.date()).days
+        txt = 'Last, kund och ETA bygger på senast mottagna båtlista, %s.' % r.strftime('%Y-%m-%d')
+        warn = dagar > 7
+        if warn:
+            txt += ' Listan är %d dagar gammal, kontrollera med Björsbo.' % dagar
+    else:
+        return ''
+    if warn:
+        return ('<div style="background:#FFF4E0;border-left:4px solid #E8A33D;padding:7px 10px;font-size:12px;color:%s;'
+                'font-family:Arial,Helvetica,sans-serif">%s</div>') % (INK, txt)
+    return '<div style="font-size:12px;color:%s;padding:2px 6px 0;font-family:Arial,Helvetica,sans-serif">%s</div>' % (MUTED, txt)
 
 
 def plan_note(plan):
@@ -604,7 +625,7 @@ def build(now, ships, anlop, coming, lots=None, wx=None, plan=None):
         body += empty('Inget fartyg har angett Hargshamn som destination.')
     lt = lots_table(lots, now, pidx, used)
     body += plan_block(plan, now, used)
-    body += head('LOTSPLAN', BLUE) + lt + (plan_note(plan) if used else '')
+    body += head('LOTSPLAN', BLUE) + lt
     done = lots_done(lots, now)
     if done:
         body += ('<div style="font-size:11px;font-weight:bold;letter-spacing:2px;color:%s;margin:14px 4px 8px">AVSLUTADE SENASTE DYGNET</div>' % MUTED) + done
@@ -631,9 +652,9 @@ def build(now, ships, anlop, coming, lots=None, wx=None, plan=None):
              'font-weight:bold;font-size:15px;padding:13px;border-radius:6px;font-family:Arial,Helvetica,sans-serif">Öppna kartan och hela listan</a></div>') % (PAGE, NAVY)
     body += ('<div style="font-size:11px;color:%s;padding:8px 4px 4px;line-height:1.5">Källa: Fintraffic, digitraffic.fi, AIS-data under licensen CC BY 4.0. '
              'Lotsningar: Sjöfartsverkets publika lotsplan, planeringsstöd som inte kan läggas till grund för anspråk mot Sjöfartsverket. '
-             'Väder och vattenstånd: SMHI. Vintersjöfart: Sjöfartsverket och Fintraffic. '
+             'Väder och vattenstånd: SMHI. Vintersjöfart: Sjöfartsverket och Fintraffic. %s'
              'Tiderna är svensk tid.<br><a href="%s" style="color:%s">Avsluta eller ändra prenumerationen</a></div>'
-             '<!--ADMIN-->') % (MUTED, FORM_URL, MUTED)
+             '<!--ADMIN-->') % (MUTED, 'Båtlista: Björsbo Shipping. Last och kund visas bara i detta mejl, aldrig på webbsidan. ' if plan else '', FORM_URL, MUTED)
 
     lede = '%s fartyg vid kaj' % (['Inget', 'Ett', 'Två', 'Tre', 'Fyra', 'Fem', 'Sex'][len(quay)] if len(quay) < 7 else len(quay))
     lede += ', %s väntar på redden.' % (['inget', 'ett', 'två', 'tre', 'fyra', 'fem', 'sex'][len(redd)] if len(redd) < 7 else len(redd)) if redd else '.'
@@ -650,6 +671,9 @@ def build(now, ships, anlop, coming, lots=None, wx=None, plan=None):
            '<div style="font-size:14px;color:#B9CCE0;margin-top:4px">%s</div></td></tr>') % (NAVY, CYAN, datum_txt, lede)
     top += ('<tr><td style="background:%s;padding:14px 6px 2px"><table role="presentation" width="100%%" cellspacing="0" cellpadding="0"><tr>%s%s%s</tr></table></td></tr>') % (
         BG, stat(len(quay), 'VID KAJ', GREEN), stat(len(redd), 'PÅ REDDEN', ORANGE), stat(len(coming) + len(expected), 'PÅ VÄG', CYAN))
+    pb = plan_banner(plan, now)
+    if pb:
+        top += '<tr><td style="background:%s;padding:8px 10px 0">%s</td></tr>' % (BG, pb)
     top += '<tr><td style="background:%s;padding:0 12px 18px;border-radius:0 0 10px 10px;font-family:Arial,Helvetica,sans-serif">%s</td></tr>' % (BG, body)
     html = ('<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>'
             '<body style="margin:0;padding:0;background:#E9EEF3"><table role="presentation" width="100%%" cellspacing="0" cellpadding="0" style="background:#E9EEF3">'
