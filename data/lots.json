@@ -25,7 +25,7 @@
    "ordered": "2026-12-30T03:00:00Z",
    "planned": "2026-12-30T03:30:00Z",
    "started": null,
-   "status": "Definitiv",
+   "status": "Bekräftad",
    "to": "5 - Nya Västra kajen - Hargshamn"
   },
   {
@@ -450,5 +450,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-28T09:31:08Z"
+ "updated": "2026-12-28T10:01:19Z"
 }
