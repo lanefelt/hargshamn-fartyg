@@ -36,10 +36,10 @@
    "kaj": 5,
    "kajnamn": "Nya Västra kajen",
    "name": "KAATA",
-   "ordered": "2027-01-04T13:00:00Z",
+   "ordered": "2026-12-31T07:00:00Z",
    "planned": "2026-12-31T07:00:00Z",
    "started": null,
-   "status": "Definitiv",
+   "status": "Bekräftad",
    "to": "S 2,5 M SE fyr Svartklubben"
   },
   {
@@ -50,10 +50,10 @@
    "kaj": 5,
    "kajnamn": "Nya Västra kajen",
    "name": "KAATA",
-   "ordered": "2026-12-30T06:00:00Z",
+   "ordered": "2026-12-30T02:00:00Z",
    "planned": "2026-12-30T02:00:00Z",
    "started": null,
-   "status": "Definitiv",
+   "status": "Bekräftad",
    "to": "5 - Nya Västra kajen - Hargshamn"
   },
   {
@@ -478,5 +478,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-29T10:31:11Z"
+ "updated": "2026-12-29T12:01:17Z"
 }
