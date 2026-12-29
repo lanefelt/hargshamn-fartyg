@@ -389,9 +389,10 @@ def pill(txt, fg, bg):
 def dir_pill(d):
     # samma bredd på IN och UT
     fg, ic, txt = ('#2E7D32', 'in', 'IN') if d == 'in' else ('#0A629E', 'ut', 'UT')
-    return ('<table role="presentation" cellspacing="0" cellpadding="0"><tr><td valign="middle" style="padding-right:5px;line-height:0">'
-            '<img src="%s%s.png" width="18" height="18" alt="" style="display:block;border:0"></td>'
-            '<td valign="middle" style="font-size:11px;font-weight:bold;letter-spacing:1px;color:%s;font-family:Arial,Helvetica,sans-serif">%s</td></tr></table>') % (IKON, ic, fg, txt)
+    # texten under ikonen, som på kort 6, så att kolumnen blir smal
+    return ('<table role="presentation" cellspacing="0" cellpadding="0"><tr><td align="center" style="line-height:0">'
+            '<img src="%s%s.png" width="18" height="18" alt="" style="display:block;border:0;margin:0 auto"></td></tr>'
+            '<tr><td align="center" style="padding-top:2px;font-size:9px;font-weight:bold;letter-spacing:1px;line-height:10px;color:%s;font-family:Arial,Helvetica,sans-serif">%s</td></tr></table>') % (IKON, ic, fg, txt)
 
 
 def kaj_pin(c, prefix):
