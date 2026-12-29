@@ -4,18 +4,18 @@
    "assigned": false,
    "dir": "in",
    "finished": null,
-   "from": "S 2,5 M SE fyr Svartklubben",
+   "from": "Vedkajen - Hallstavik",
    "kaj": 5,
    "kajnamn": "Nya Västra kajen",
-   "name": "KAATA",
-   "ordered": "2027-01-03T14:00:00Z",
-   "planned": "2027-01-03T14:00:00Z",
+   "name": "LETTLAND",
+   "ordered": "2026-12-30T03:00:00Z",
+   "planned": "2027-01-01T15:30:00Z",
    "started": null,
-   "status": "Bekräftad",
+   "status": "Definitiv",
    "to": "5 - Nya Västra kajen - Hargshamn"
   },
   {
-   "assigned": false,
+   "assigned": true,
    "dir": "ut",
    "finished": null,
    "from": "5 - Nya Västra kajen - Hargshamn",
@@ -29,15 +29,15 @@
    "to": "S 2,5 M SE fyr Svartklubben"
   },
   {
-   "assigned": false,
+   "assigned": true,
    "dir": "in",
    "finished": null,
-   "from": "Vedkajen - Hallstavik",
+   "from": "S 2,5 M SE fyr Svartklubben",
    "kaj": 5,
    "kajnamn": "Nya Västra kajen",
-   "name": "LETTLAND",
-   "ordered": "2026-12-30T03:00:00Z",
-   "planned": "2026-12-30T03:30:00Z",
+   "name": "KAATA",
+   "ordered": "2026-12-30T06:00:00Z",
+   "planned": "2026-12-30T06:00:00Z",
    "started": null,
    "status": "Bekräftad",
    "to": "5 - Nya Västra kajen - Hargshamn"
@@ -52,8 +52,8 @@
    "name": "OPTIMAR",
    "ordered": "2026-12-29T06:00:00Z",
    "planned": "2026-12-29T06:00:00Z",
-   "started": null,
-   "status": "Bekräftad",
+   "started": "2026-12-29T06:00:00Z",
+   "status": "Pågående",
    "to": "S 2,5 M SE fyr Svartklubben"
   },
   {
@@ -464,5 +464,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-28T23:01:32Z"
+ "updated": "2026-12-29T06:31:06Z"
 }
