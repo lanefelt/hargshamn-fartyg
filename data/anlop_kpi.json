@@ -270,5 +270,23 @@
   "mmsi": "230714000",
   "name": "ANNIKA",
   "shipType": 70
+ },
+ {
+  "anchor_start": "2026-12-26T20:40:42Z",
+  "arrival": "2026-12-27T16:50:41Z",
+  "departure": "2026-12-29T06:20:45Z",
+  "hours_at_quay": 37.5,
+  "hours_waiting": 20.2,
+  "imo": 9199402,
+  "kaj": 1,
+  "kajnamn": "Lilla kajen",
+  "length": 100,
+  "lots_in_planned": "2026-12-27T14:30:00Z",
+  "lots_in_started": "2026-12-27T14:30:00Z",
+  "lots_ut_planned": "2026-12-29T06:00:00Z",
+  "lots_ut_started": null,
+  "mmsi": "209730000",
+  "name": "OPTIMAR",
+  "shipType": 70
  }
 ]

@@ -1,5 +1,16 @@
 [
  {
+  "anchor_start": "2026-12-26T20:40:42Z",
+  "arrival": "2026-12-27T16:50:41Z",
+  "before_log": false,
+  "departure": "2026-12-29T06:20:45Z",
+  "hours_at_quay": 37.5,
+  "hours_waiting": 20.2,
+  "imo": 9199402,
+  "mmsi": "209730000",
+  "name": "OPTIMAR"
+ },
+ {
   "anchor_start": null,
   "arrival": "2026-12-26T22:30:28Z",
   "before_log": false,
