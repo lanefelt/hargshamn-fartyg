@@ -1,20 +1,6 @@
 {
  "calls": [
   {
-   "assigned": false,
-   "dir": "in",
-   "finished": null,
-   "from": "Vedkajen - Hallstavik",
-   "kaj": 5,
-   "kajnamn": "Nya Västra kajen",
-   "name": "LETTLAND",
-   "ordered": "2026-12-30T03:00:00Z",
-   "planned": "2027-01-01T15:30:00Z",
-   "started": null,
-   "status": "Definitiv",
-   "to": "5 - Nya Västra kajen - Hargshamn"
-  },
-  {
    "assigned": true,
    "dir": "ut",
    "finished": null,
@@ -23,10 +9,24 @@
    "kajnamn": "Nya Västra kajen",
    "name": "LETTLAND",
    "ordered": "2026-12-30T21:00:00Z",
-   "planned": "2026-12-30T21:00:00Z",
+   "planned": "2027-01-03T11:00:00Z",
+   "started": null,
+   "status": "Definitiv",
+   "to": "S 2,5 M SE fyr Svartklubben"
+  },
+  {
+   "assigned": false,
+   "dir": "in",
+   "finished": null,
+   "from": "Vedkajen - Hallstavik",
+   "kaj": 5,
+   "kajnamn": "Nya Västra kajen",
+   "name": "LETTLAND",
+   "ordered": "2027-01-01T15:00:00Z",
+   "planned": "2027-01-01T15:30:00Z",
    "started": null,
    "status": "Bekräftad",
-   "to": "S 2,5 M SE fyr Svartklubben"
+   "to": "5 - Nya Västra kajen - Hargshamn"
   },
   {
    "assigned": true,
@@ -464,5 +464,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-29T06:31:06Z"
+ "updated": "2026-12-29T07:01:35Z"
 }
