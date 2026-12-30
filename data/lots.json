@@ -15,20 +15,6 @@
    "to": "S 2,5 M SE fyr Svartklubben"
   },
   {
-   "assigned": false,
-   "dir": "in",
-   "finished": null,
-   "from": "Vedkajen - Hallstavik",
-   "kaj": 5,
-   "kajnamn": "Nya Västra kajen",
-   "name": "LETTLAND",
-   "ordered": "2027-01-01T15:00:00Z",
-   "planned": "2027-01-01T15:30:00Z",
-   "started": null,
-   "status": "Bekräftad",
-   "to": "5 - Nya Västra kajen - Hargshamn"
-  },
-  {
    "assigned": true,
    "dir": "ut",
    "finished": null,
@@ -478,5 +464,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-30T09:31:15Z"
+ "updated": "2026-12-30T17:01:19Z"
 }
