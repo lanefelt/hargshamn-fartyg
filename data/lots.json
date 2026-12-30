@@ -52,7 +52,7 @@
    "name": "KAATA",
    "ordered": "2026-12-30T02:00:00Z",
    "planned": "2026-12-30T02:00:00Z",
-   "started": "2026-12-30T02:20:00Z",
+   "started": "2026-12-30T02:21:00Z",
    "status": "Pågående",
    "to": "5 - Nya Västra kajen - Hargshamn"
   },
@@ -478,5 +478,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-30T02:31:03Z"
+ "updated": "2026-12-30T03:01:19Z"
 }
