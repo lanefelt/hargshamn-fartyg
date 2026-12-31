@@ -52,6 +52,10 @@
   table.hist td { padding:8px 10px; border-bottom:1px solid var(--line); }
   #lots table.hist td:first-child { white-space:nowrap; font-variant-numeric:tabular-nums; }
   table.hist tr:nth-child(even) td { background:var(--bg); }
+  #hist .mw { display:none; }
+  /* senaste anlöp i mobilen: väntan flyttas in under tiden vid kaj, datumen bryts inte */
+  @media (max-width:600px) { #hist .hw { display:none; } #hist .mw { display:block; color:var(--muted); font-size:10.5px; }
+    #hist table.hist th, #hist table.hist td { padding:7px 5px; font-size:11.5px; } #hist table.hist td { white-space:nowrap; } }
   table.hist td.n { text-align:left; white-space:nowrap; }
   .histwrap { overflow-x:auto; }
   /* avvikelser, kajbeläggning och månadssiffror */
@@ -350,8 +354,8 @@ async function loadLog() {
 function renderHist() {
   const el = document.getElementById('hist');
   if (!HIST.length) { el.innerHTML = '<div class="empty">Inga avslutade anlöp loggade ännu.</div>'; return; }
-  el.innerHTML = '<table class="hist"><tr><th>Fartyg</th><th>Ankom</th><th>Avgick</th><th>Vid kaj</th><th>Väntan på redden</th></tr>'
-    + HIST.slice(0, HISTALL ? 20 : 5).map(a => '<tr class="cl" onclick="openShip('+a.mmsi+')"><td><b>'+a.name+'</b></td><td>'+(a.before_log?'Före loggstart':fmt(a.arrival))+'</td><td>'+fmt(a.departure)+'</td><td class="n">'+dur(a.hours_at_quay)+'</td><td class="n">'+(a.hours_waiting?dur(a.hours_waiting):'')+'</td></tr>').join('')
+  el.innerHTML = '<table class="hist"><tr><th>Fartyg</th><th>Ankom</th><th>Avgick</th><th>Vid kaj</th><th class="hw">Väntan på redden</th></tr>'
+    + HIST.slice(0, HISTALL ? 20 : 5).map(a => '<tr class="cl" onclick="openShip('+a.mmsi+')"><td><b>'+a.name+'</b></td><td>'+(a.before_log?'Före loggstart':fmt(a.arrival))+'</td><td>'+fmt(a.departure)+'</td><td class="n">'+dur(a.hours_at_quay)+(a.hours_waiting?'<small class="mw">väntan '+dur(a.hours_waiting)+'</small>':'')+'</td><td class="n hw">'+(a.hours_waiting?dur(a.hours_waiting):'')+'</td></tr>').join('')
     + '</table>'
     + (HIST.length > 5 ? '<button class="more" onclick="HISTALL=!HISTALL;renderHist()">'+(HISTALL ? 'Visa färre' : 'Visa fler ('+Math.min(HIST.length,20)+' senaste)')+'</button>' : '');
 }
