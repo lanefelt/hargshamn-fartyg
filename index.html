@@ -50,6 +50,40 @@
   table.hist tr:nth-child(even) td { background:var(--bg); }
   table.hist td.n { text-align:left; white-space:nowrap; }
   .histwrap { overflow-x:auto; }
+  /* avvikelser, kajbeläggning och månadssiffror */
+  .dev { background:#FFF4E0; border:1px solid #E8A33D; border-radius:8px; padding:8px 14px 4px; margin:14px 0 4px; }
+  .dev .dh { font-size:12px; font-weight:bold; letter-spacing:1px; color:#C2410C; padding-bottom:4px; }
+  .dev .di { padding:7px 0; border-top:1px solid #F2D9B8; font-size:13px; }
+  .dev .di b.k { display:block; font-size:10px; letter-spacing:1px; color:#C2410C; }
+  .kp { background:#fff; border-radius:8px; padding:12px 14px; }
+  .kp .g { display:grid; grid-template-columns:150px repeat(7, 1fr); gap:3px 1px; align-items:center; }
+  .kp .dh { font-size:10px; font-weight:bold; color:var(--muted); text-align:center; text-transform:uppercase; }
+  .kp .dh.today { color:var(--navy); }
+  .kp .kn { font-size:12px; font-weight:bold; color:var(--navy); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .kp .kn span { font-weight:normal; color:var(--muted); }
+  .kp .c { height:26px; background:#F4F7FA; }
+  .kp .bar { height:26px; color:#fff; font-size:10px; font-weight:bold; padding:0 6px; display:flex; align-items:center; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+  .kp .lst { margin-top:10px; font-size:12px; }
+  .kp .lst div { padding:5px 0; border-top:1px solid #D9E2EC; }
+  .kp .lg { font-size:11px; color:var(--muted); margin-top:8px; }
+  .kp .lg i { display:inline-block; width:10px; height:10px; border-radius:2px; vertical-align:-1px; margin:0 3px 0 8px; }
+  .kp .lg i:first-child { margin-left:0; }
+  .kp .m { display:none; }
+  .kp .m .r { padding:8px 0; border-top:1px solid #D9E2EC; }
+  .kp .m .r:first-child { border-top:0; }
+  .kp .m .hd { display:flex; justify-content:space-between; font-size:12px; font-weight:bold; color:var(--navy); }
+  .kp .m .hd span { font-weight:normal; color:var(--muted); }
+  .kp .m .s { display:grid; grid-template-columns:repeat(7,1fr); gap:2px; margin-top:4px; }
+  .kp .m .s i { height:10px; border-radius:2px; display:block; }
+  .kp .m .s b { font-size:9px; color:var(--muted); text-align:center; font-weight:normal; }
+  .kp .m .it { font-size:12px; margin-top:5px; line-height:17px; }
+  @media (max-width:600px) { .kp .g, .kp .lst { display:none; } .kp .m { display:block; } .kp { padding:4px 14px 10px; } }
+  .mon { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+  .mon div { background:#fff; border-radius:8px; padding:10px 6px; text-align:center; }
+  .mon b { display:block; font-size:20px; color:var(--navy); }
+  .mon span { display:block; font-size:10px; font-weight:bold; letter-spacing:.5px; color:var(--muted); margin-top:4px; text-transform:uppercase; }
+  .mon small { display:block; font-size:11px; color:var(--muted); margin-top:3px; }
+  .monn { font-size:11px; color:var(--muted); margin:6px 4px 0; }
   .sub { background:#fff; border-left:4px solid var(--cyan); border-radius:6px; padding:16px 16px 14px; margin:22px 0 6px; }
   .sub h3 { margin:0 0 4px; font-size:16px; color:var(--navy); }
   .sub p { margin:0 0 12px; font-size:13px; color:var(--muted); line-height:1.45; }
@@ -197,9 +231,11 @@ window.LOADER = (() => {
     <div class="stat r"><div class="n" id="nr">–</div><div class="l">Ligger still i närheten</div></div>
     <div class="stat w"><div class="n" id="nw">–</div><div class="l">På väg till Hargshamn</div></div>
   </div>
+  <div id="dev"></div>
   <h2><img class="hi" src="ikoner/kaj.png" alt="">Vid kaj i Hargshamn</h2><div id="lq"></div>
   <h2><img class="hi" src="ikoner/redd.png" alt="">Ligger still i närheten, t.ex. på redden</h2><div id="lr"></div>
   <h2><img class="hi" src="ikoner/vag.png" alt="">På väg till Hargshamn</h2><div id="lw"></div>
+  <h2><span class="dot" style="background:#0B1F33"></span>Kajbeläggning 7 dagar</h2><div id="kajp" class="kp"></div>
   <h2><img class="hi" src="ikoner/lots.png" alt="">Lotsningar till och från Hargshamn</h2><div id="lots" class="histwrap"></div>
   <h2 id="vader"><img class="hi" src="ikoner/vader.png" alt="">Väder och vatten</h2>
   <div class="wx">
@@ -212,6 +248,7 @@ window.LOADER = (() => {
   <div id="wxwarn"></div>
   <div class="ice" id="wxice">Hämtar uppgifter om vintersjöfart …</div>
   <div class="note">Prognos för hamnens position och uppmätt vind och vattenstånd från SMHI (öppna data, CC BY 4.0). Vattenståndet anges relativt årets medelvattenstånd. Rutor markeras orange vid byvind från 14 m/s (kuling) och rött vid vind från 70–110 grader, alltså östlig vind mot samhället Hargshamn väster om hamnen (risk för lukt). Streckad röd ram betyder att östlig vind väntas senare inom samma tretimmarsperiod, med tiden i rutan. Kranarnas egna vindgränser är inte inlagda. Vintersjöfart: Sjöfartsverkets och Fintraffics isbrytarsystem via digitraffic.fi.</div>
+  <h2 id="monh"><span class="dot" style="background:#0B1F33"></span><span id="mont">Månaden</span> hittills</h2><div id="mon"></div>
   <h2><img class="hi" src="ikoner/hist.png" alt="">Senaste anlöp</h2><div id="hist" class="histwrap"></div>
   <div class="sub" id="prenumerera">
     <h3>Få listan med e-post varje morgon</h3>
@@ -645,6 +682,94 @@ function card(v, p, dist, extra, kind) {
   d.onclick = () => { map.setView([p.lat,p.lon], 13); openShip(p.mmsi, p); };
   return d;
 }
+// avvikelser, kajbeläggning 7 dagar och månadssiffror; bygger bara på AIS, loggen och lotsplanen (aldrig båtlistan)
+const KAJLEN = { 'Lilla kajen':40, 'Stora kajen':100, 'Nya kajen':200, 'Malmkajen':90, 'Färjeläget':40 }, KMARG = 20, KDEL = { 5:'västra', 6:'östra' };
+const VDK = ['sö','må','ti','on','to','fr','lö'];
+const kajNamn = n => String(n||'').replace(/Nya (Västra|Östra) kajen/, 'Nya kajen');
+const dm = d => d.getDate()+'/'+(d.getMonth()+1);
+const lenOf = name => { const v = Object.values(names).find(x => String(x.name||'').trim().toUpperCase() === name); const l = v ? (v.referencePointA||0)+(v.referencePointB||0) : 0; return l || null; };
+function renderExtras(q, s) {
+  const now = Date.now(), H = 3600000;
+  // 1. att kontrollera
+  const dv = [];
+  for (const [v, p] of q) {
+    const n = String(v.name||'').trim().toUpperCase();
+    LOTS.filter(c => c.name===n && c.dir==='ut' && open_(c) && c.planned && new Date(c.planned).getTime() < now-H)
+      .forEach(c => dv.push(['Ligger kvar efter planerad avgång', '<b>'+esc(n)+'</b> skulle lämna kaj '+fmt(c.planned)+' enligt lotsplanen men ligger kvar vid kaj.']));
+  }
+  for (const [v, p] of s) {
+    const n = String(v.name||'').trim().toUpperCase(), l = (LOG.ships||{})[String(p.mmsi)];
+    const h = l && l.anchor_start ? since(l.anchor_start) : 0;
+    if (h > 24 && !LOTS.some(c => c.name===n && c.dir==='in' && open_(c)))
+      dv.push(['Lång väntan på redden', '<b>'+esc(n)+'</b> har legat på redden i '+Math.floor(h)+' timmar utan beställd lots in.']);
+  }
+  document.getElementById('dev').innerHTML = dv.length ? '<div class="dev"><div class="dh">&#9888; ATT KONTROLLERA ('+dv.length+')</div>'
+    + dv.map(([k,t]) => '<div class="di"><b class="k">'+k.toUpperCase()+'</b>'+t+'</div>').join('') + '</div>' : '';
+  // 2. kajbeläggning
+  const occ = {}, kn = {};
+  LOTS.forEach(c => { if (c.kaj) { const k = c.kaj===6 ? 5 : c.kaj; occ[k] = occ[k] || []; if (!kn[k]) kn[k] = kajNamn(c.kajnamn); } });
+  const add = (kaj, a, b, n, nu) => { const k = kaj===6 ? 5 : kaj; occ[k] = occ[k] || []; occ[k].push({ a, b: b || a+36*H, n, nu, l: lenOf(n), del: KDEL[kaj]||'' }); };
+  const inq = new Set();
+  for (const [v, p] of q) {
+    const n = String(v.name||'').trim().toUpperCase(), cs = lotsFor(n), l = (LOG.ships||{})[String(p.mmsi)];
+    const ut = cs.filter(c => c.dir==='ut' && open_(c) && c.kaj).sort((a,b) => (a.planned||'').localeCompare(b.planned||''))[0];
+    const k = ut || cs.filter(c => c.dir==='in' && c.kaj).sort((a,b) => (b.planned||'').localeCompare(a.planned||''))[0];
+    if (k && l && l.arrival) { add(k.kaj, new Date(l.arrival).getTime(), ut ? new Date(ut.planned).getTime() : null, n, true); inq.add(n); }
+  }
+  const byN = {};
+  LOTS.filter(c => c.kaj && c.planned && open_(c)).forEach(c => { (byN[c.name] = byN[c.name] || {})[c.dir] = byN[c.name][c.dir] || c; });
+  Object.entries(byN).forEach(([n, d]) => { if (inq.has(n) || !d.in) return;
+    add(d.in.kaj, new Date(d.in.planned).getTime(), d.ut ? new Date(d.ut.planned).getTime() : null, n, false); });
+  const d0 = new Date(); d0.setHours(0,0,0,0); const days = [...Array(7)].map((_, i) => new Date(d0.getTime() + i*24*H));
+  const state = (on, ql) => !on.length ? '' : on.length===1 ? 'ett' : (on.some(x => !x.l) || !ql) ? 'okand' : (on.reduce((t,x) => t+x.l, 0) + KMARG*(on.length-1) <= ql ? 'delar' : 'krock');
+  const COL = { '':'#E4EAF0', ett:'#4F7FA6', nu:'#0B1F33', delar:'#7FB3D9', okand:'#E8A33D', krock:'#F05252' };
+  const keys = Object.keys(occ).map(Number).sort((a,b) => a-b);
+  let g = '<div class="g"><div></div>'+days.map((d,i) => '<div class="dh'+(i?'':' today')+'">'+VDK[d.getDay()]+'<br><span style="font-weight:normal">'+dm(d)+'</span></div>').join('');
+  let m = '', lst = '';
+  for (const k of keys) {
+    const ql = KAJLEN[kn[k]], v = occ[k].filter(x => x.b > d0.getTime() && x.a < d0.getTime()+7*24*H).sort((a,b) => a.a-b.a);
+    g += '<div class="kn">Kaj '+k+(kn[k] ? ' <span>'+esc(kn[k])+(ql ? ' '+ql+' m' : '')+'</span>' : '')+'</div>';
+    const cells = days.map(d => v.filter(x => x.a < d.getTime()+24*H && x.b > d.getTime()));
+    for (let i = 0; i < 7;) {
+      const on = cells[i], st = state(on, ql);
+      let j = i; while (j+1 < 7 && cells[j+1].length===on.length && cells[j+1].every((x,ix) => x===on[ix])) j++;
+      const span = 'grid-column:span '+(j-i+1);
+      if (!on.length) g += '<div class="c" style="'+span+'"></div>';
+      else if (on.length===1) g += '<div class="bar" style="'+span+';background:'+(on[0].nu ? COL.nu : COL.ett)+'">'+esc(on[0].n)+'</div>';
+      else g += '<div class="bar" style="'+span+';background:'+COL[st]+';color:'+(st==='delar' ? '#0B1F33' : '#fff')+'">'+(st==='krock' ? '&#9888; ' : '')+on.map(x => esc(x.n)).join(' + ')+'</div>';
+      i = j+1;
+    }
+    const items = v.map(x => { const ov = v.filter(y => y.a < x.b && y.b > x.a), st = state(ov, ql);
+      const per = (x.nu ? 'nu' : dm(new Date(x.a)))+'–'+dm(new Date(x.b));
+      const inf = [x.del ? x.del+' delen' : '', x.l ? x.l+' m' : ''].filter(Boolean).join(' · ');
+      return '<b style="color:'+(st==='krock' ? '#B42318' : '#0B1F33')+'">'+esc(x.n)+'</b> '+per+(inf ? ' · '+inf : '')
+        +(st==='krock' ? ' <b style="color:#B42318">&#9888; ryms inte</b>' : st==='okand' ? ' <b style="color:#9A5B00">längd okänd</b>' : ''); });
+    if (items.length) lst += '<div><b>Kaj '+k+'</b> &nbsp; '+items.join(' &nbsp;·&nbsp; ')+'</div>';
+    const n = cells.filter(c => c.length).length;
+    m += '<div class="r"><div class="hd"><div>Kaj '+k+(kn[k] ? ' · <span>'+esc(kn[k])+(ql ? ' '+ql+' m' : '')+'</span>' : '')+'</div><span>'+(n ? n+' av 7 dygn' : 'ledig')+'</span></div>'
+      +'<div class="s">'+days.map(d => '<b>'+VDK[d.getDay()]+'</b>').join('')+cells.map(c => { const st = state(c, ql);
+        return '<i style="background:'+(st==='ett' && c[0].nu ? COL.nu : COL[st])+'"></i>'; }).join('')+'</div>'
+      +(items.length ? '<div class="it">'+items.join('<br>')+'</div>' : '')+'</div>';
+  }
+  g += '</div>';
+  const lg = '<div class="lg"><i style="background:#0B1F33"></i>vid kaj nu<i style="background:#4F7FA6"></i>planerad<i style="background:#7FB3D9"></i>två fartyg som ryms<i style="background:#E8A33D"></i>längd okänd<i style="background:#F05252"></i>ryms inte</div>';
+  document.getElementById('kajp').innerHTML = keys.length ? g + (lst ? '<div class="lst">'+lst+'</div>' : '') + '<div class="m">'+m+'</div>' + lg
+    : '<div class="empty" style="padding:0">Inga planerade anlöp i lotsplanen de närmaste sju dagarna.</div>';
+  // 3. månadssiffror
+  const nowD = new Date(), m0 = new Date(nowD.getFullYear(), nowD.getMonth(), 1), p0 = new Date(nowD.getFullYear(), nowD.getMonth()-1, 1);
+  const calc = (a, b) => { const x = (HIST||[]).filter(r => r.arrival && new Date(r.arrival) >= a && new Date(r.arrival) < b);
+    const qh = x.map(r => r.hours_at_quay).filter(Boolean), w = x.map(r => r.hours_waiting).filter(Boolean), avg = a => a.length ? a.reduce((t,v) => t+v, 0)/a.length : null;
+    return [x.length, avg(qh), w.length, avg(w)]; };
+  const cur = calc(m0, new Date(now+24*H)), prev = calc(p0, m0);
+  const first = Math.min(...(HIST||[]).filter(r => r.arrival).map(r => new Date(r.arrival).getTime()));
+  const full = isFinite(first) && first <= p0.getTime();
+  const hh = v => v==null ? '–' : (Math.round(v*10)/10).toString().replace('.',',')+' h';
+  const f = [v => String(v), hh, v => String(v), hh], lab = ['Anlöp','Snitt vid kaj','Väntade','Snitt väntan'];
+  document.getElementById('mont').textContent = nowD.toLocaleDateString('sv-SE', { month:'long' }).replace(/^./, c => c.toUpperCase());
+  document.getElementById('mon').innerHTML = '<div class="mon">'+cur.map((v,i) => '<div><b>'+f[i](v)+'</b><span>'+lab[i]+'</span>'
+      +(full && v!=null && prev[i]!=null ? '<small>'+((v-prev[i]) > 0 ? '+' : '')+f[i](v-prev[i]).replace(' h',' h')+' mot förra mån.</small>' : '')+'</div>').join('')+'</div>'
+    +(full || !isFinite(first) ? '' : '<div class="monn">Jämförelse med förra månaden visas när loggen har en hel månad bakåt (loggen startade '+new Date(first).toLocaleDateString('sv-SE')+').</div>');
+}
 async function load() {
   try {
     await loadLog();
@@ -693,6 +818,7 @@ async function load() {
           +(sx ? '<div class="sxw'+sxCls(sx)+'">'+sxText(sx)+'</div>' : '')
           +'<div class="log lotsrow">Lots in beställd <b>'+fmt(c.planned)+'</b> <span class="badge '+(STATUS_CLS[c.status]||'b-st')+'">'+esc(c.status)+'</span></div>';
         el.appendChild(d); }); }
+    try { renderExtras(q, s); } catch(e) { console.log('extras', e); }
     document.getElementById('nq').textContent=q.length; document.getElementById('nr').textContent=s.length; document.getElementById('nw').textContent=w.length+exp.length;
     document.getElementById('upd').textContent = 'Uppdaterad '+new Date().toLocaleTimeString('sv-SE',{hour:'2-digit',minute:'2-digit'});
     document.getElementById('err').style.display='none';
