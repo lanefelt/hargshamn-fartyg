@@ -1,14 +1,4 @@
 {
- "ships": {
-  "215908000": {
-   "anchor_start": null,
-   "arrival": "2026-12-30T04:10:42Z",
-   "before_log": false,
-   "first_seen": "2026-12-30T04:10:44Z",
-   "imo": 9184823,
-   "name": "KAATA",
-   "shipType": 70
-  }
- },
+ "ships": {},
  "started": "2026-11-24T12:38:47Z"
 }

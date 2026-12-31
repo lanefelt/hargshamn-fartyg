@@ -288,5 +288,23 @@
   "mmsi": "209730000",
   "name": "OPTIMAR",
   "shipType": 70
+ },
+ {
+  "anchor_start": null,
+  "arrival": "2026-12-30T04:10:42Z",
+  "departure": "2026-12-31T07:20:45Z",
+  "hours_at_quay": 27.2,
+  "hours_waiting": null,
+  "imo": 9184823,
+  "kaj": 5,
+  "kajnamn": "Nya Västra kajen",
+  "length": 95,
+  "lots_in_planned": "2026-12-30T02:00:00Z",
+  "lots_in_started": "2026-12-30T02:21:00Z",
+  "lots_ut_planned": "2026-12-31T07:00:00Z",
+  "lots_ut_started": null,
+  "mmsi": "215908000",
+  "name": "KAATA",
+  "shipType": 70
  }
 ]

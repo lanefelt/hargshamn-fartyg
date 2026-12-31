@@ -1,5 +1,16 @@
 [
  {
+  "anchor_start": null,
+  "arrival": "2026-12-30T04:10:42Z",
+  "before_log": false,
+  "departure": "2026-12-31T07:20:45Z",
+  "hours_at_quay": 27.2,
+  "hours_waiting": null,
+  "imo": 9184823,
+  "mmsi": "215908000",
+  "name": "KAATA"
+ },
+ {
   "anchor_start": "2026-12-26T20:40:42Z",
   "arrival": "2026-12-27T16:50:41Z",
   "before_log": false,
