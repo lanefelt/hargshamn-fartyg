@@ -55,9 +55,14 @@ def t(s):
     return datetime.strptime(s, '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=timezone.utc) if s else None
 
 
+def nolink(x):
+    # icke-brytande bindestreck och ordfogare: telefonens e-postapp gör inte datumet till en länk och raden bryts inte mitt i
+    return x.replace('-', '&#8209;').replace(' ', '&#8288;&nbsp;&#8288;').replace(':', '&#8288;:&#8288;')
+
+
 def fmt(s):
     d = t(s)
-    return d.astimezone(TZ).strftime('%y-%m-%d %H:%M') if d else ''
+    return nolink(d.astimezone(TZ).strftime('%y-%m-%d %H:%M')) if d else ''
 
 
 def dur(h):
@@ -197,13 +202,17 @@ def card(c, name, tag, pin, sub, right='', foot='', dg='', land=''):
     fl = ''
     if land:
         code = ISO.get(land)
-        img = ('<td valign="middle" style="padding-right:4px;line-height:0"><img src="%sflaggor/%s.png" width="16" height="12" alt="" '
-               'style="display:block;border:1px solid %s"></td>' % (IKON, code, LINE)) if code else ''
-        fl = '%s<td valign="middle" style="font-size:10px;font-weight:bold;letter-spacing:1px;color:%s;white-space:nowrap;padding-right:6px">%s</td>' % (img, MUTED, land.upper())
+        img = ('<img src="%sflaggor/%s.png" width="16" height="12" alt="" style="border:1px solid %s;vertical-align:-1px;margin-right:5px">' % (IKON, code, LINE)) if code else ''
+        fl = '%s<b style="font-size:10px;letter-spacing:1px">%s</b>' % (img, land.upper())
+    if fl or sub:
+        # flagga, land, storlek och destination som en löpande rad, så att den bryts snyggt i mobilen
+        rest = sub.replace('<div style="font-size:12px;color:%s;margin-top:3px">' % MUTED, '').replace('</div>', '') if sub else ''
+        fl = '<div style="font-size:12px;color:%s;margin-top:3px;line-height:17px">%s%s%s</div>' % (MUTED, fl, ' &middot; ' if fl and rest else '', rest)
+        sub = ''
     title = ('<table role="presentation" cellspacing="0" cellpadding="0"><tr>'
              '<td valign="middle" style="font-size:17px;font-weight:bold;color:%s;padding-right:8px;line-height:22px">%s</td>'
              '<td valign="middle" style="padding-right:8px"><span style="display:inline-block;font-size:10px;font-weight:bold;letter-spacing:1px;color:%s;background:#F0F4F8;padding:2px 6px;border-radius:3px">%s</span></td>'
-             '%s<td valign="middle">%s</td></tr></table>') % (NAVY, name, c, tag.upper(), fl, dg)
+             '<td valign="middle">%s</td></tr></table>%s') % (NAVY, name, c, tag.upper(), dg, fl)
     return ('<div style="background:#ffffff;border-radius:8px;padding:14px 16px;margin:0 0 10px;font-family:Arial,Helvetica,sans-serif">'
             '<table role="presentation" width="100%%" cellspacing="0" cellpadding="0"><tr><td valign="top">%s%s%s</td>'
             '<td align="right" valign="top" style="font-size:15px;font-weight:bold;color:%s;white-space:nowrap;padding-left:8px">%s</td></tr></table>%s</div>'
@@ -215,9 +224,9 @@ def empty(text):
 
 
 def stat(n, label, c):
-    return ('<td width="33%%" style="padding:0 4px"><div style="background:#ffffff;border-radius:8px;padding:12px 6px;text-align:center;border-bottom:4px solid %s">'
+    return ('<td width="33%%" style="padding:0 3px"><div style="background:#ffffff;border-radius:8px;padding:12px 4px;text-align:center;border-bottom:4px solid %s">'
             '<div style="font-size:30px;font-weight:bold;color:%s;line-height:1;font-family:Arial,Helvetica,sans-serif">%d</div>'
-            '<div style="font-size:11px;font-weight:bold;letter-spacing:1px;color:%s;margin-top:6px;font-family:Arial,Helvetica,sans-serif">%s</div></div></td>') % (c, NAVY, n, MUTED, label)
+            '<div style="font-size:10px;font-weight:bold;letter-spacing:.5px;color:%s;margin-top:6px;font-family:Arial,Helvetica,sans-serif">%s</div></div></td>') % (c, NAVY, n, MUTED, label)
 
 
 def timeline(events, now):
@@ -405,7 +414,7 @@ def kaj_pin(c, prefix):
 
 
 def lots_in(inn):
-    return ('Lots in beställd <b style="color:%s">%s</b><br>%s' % (NAVY, fmt(inn['planned']), status_tag(inn.get('status')))) if inn else ''
+    return ('Lots in beställd <b style="color:%s">%s</b>&nbsp; %s' % (NAVY, fmt(inn['planned']), status_tag(inn.get('status')))) if inn else ''
 
 
 def lots_table(lots, now, pidx=None, used=None):
@@ -432,7 +441,7 @@ def lots_rows(show, done, pidx=None, used=None):
         k = kaj_txt(c)
         k = k[:1].upper() + k[1:]
         if done and c.get('started'):
-            lo = 'Lots ombord ' + fmt(c['started']) + ('–' + t(c['finished']).astimezone(TZ).strftime('%H:%M') if c.get('finished') else '')
+            lo = 'Lots ombord ' + fmt(c['started']) + ('–' + nolink(t(c['finished']).astimezone(TZ).strftime('%H:%M')) if c.get('finished') else '')
             k = k + '<br>' + lo if k else lo
         return k
 
@@ -443,21 +452,23 @@ def lots_rows(show, done, pidx=None, used=None):
         if used is not None:
             used.add(pnorm(c['name']))
         col, lab = cargo_kind(p.get('last'))
-        return ('<br><span style="font-size:12px;color:%s"><span style="display:inline-block;width:8px;height:8px;border-radius:4px;background:%s;vertical-align:0"></span>'
-                ' <b style="color:%s">%s</b>%s</span>') % (
+        return ('<div style="font-size:12px;color:%s;margin-top:2px"><span style="display:inline-block;width:8px;height:8px;border-radius:4px;background:%s;vertical-align:0"></span>'
+                '&nbsp; <b style="color:%s">%s</b>%s</div>') % (
             MUTED, col, NAVY, p.get('last') or 'Last ej angiven', (' · ' + p['kund']) if p.get('kund') and p['kund'] != p.get('last') else '')
+    # en rad per lotsning i två kolumner, så att det får plats i en mobil: ikonen till vänster,
+    # tid och status överst, sedan fartyget, kajen och lasten
     rows = ''.join(
-        '<tr><td style="padding:8px 0;border-bottom:1px solid %s;font-size:13px;font-weight:bold;color:%s;white-space:nowrap;font-family:Arial,Helvetica,sans-serif">%s</td>'
-        '<td style="padding:8px 6px;border-bottom:1px solid %s;font-size:11px;font-weight:bold;color:%s;font-family:Arial,Helvetica,sans-serif">%s</td>'
-        '<td style="padding:8px 0;border-bottom:1px solid %s;font-size:13px;color:%s;font-family:Arial,Helvetica,sans-serif"><b>%s</b><br><span style="color:%s;font-size:12px">%s</span>%s</td>'
-        '<td align="right" style="padding:8px 0;border-bottom:1px solid %s">%s</td></tr>' % (
-            LINE, NAVY, when(c), LINE, GREEN if c['dir'] == 'in' else BLUE, dir_pill(c['dir']),
-            LINE, INK, c['name'], MUTED, sub(c), bx(c), LINE, status_tag(c.get('status')))
+        '<tr><td width="34" valign="top" style="padding:10px 0;border-bottom:1px solid %s">%s</td>'
+        '<td valign="top" style="padding:10px 0 10px 8px;border-bottom:1px solid %s;font-family:Arial,Helvetica,sans-serif">'
+        '<table role="presentation" width="100%%" cellspacing="0" cellpadding="0"><tr>'
+        '<td valign="middle" style="font-size:13px;font-weight:bold;color:%s;white-space:nowrap">%s</td>'
+        '<td align="right" valign="middle">%s</td></tr></table>'
+        '<div style="font-size:14px;font-weight:bold;color:%s;margin-top:3px">%s</div>'
+        '<div style="font-size:12px;color:%s;margin-top:1px">%s</div>%s</td></tr>' % (
+            LINE, dir_pill(c['dir']), LINE, NAVY, when(c), status_tag(c.get('status')),
+            INK, c['name'], MUTED, sub(c), bx(c))
         for c in show)
-    th = '<td style="padding:8px 0 6px;border-bottom:2px solid %s;font-size:10px;font-weight:bold;letter-spacing:1px;color:%s;font-family:Arial,Helvetica,sans-serif"%s>%s</td>'
-    # samma kolumnbredder i lotsplanen och i avslutade, så att tabellerna linjerar
-    hdr = '<tr>' + ''.join(th % (NAVY, MUTED, a, x) for x, a in (('AVSLUTAD' if done else 'PLANERAD', ' width="24%"'), ('', ' width="12%"'), ('FARTYG OCH KAJ', ' width="44%"'), ('STATUS', ' width="20%" align="right"'))) + '</tr>'
-    return '<div style="background:#ffffff;border-radius:8px;padding:4px 16px 6px"><table role="presentation" width="100%%" cellspacing="0" cellpadding="0" style="table-layout:fixed">%s%s</table></div>' % (hdr, rows)
+    return '<div style="background:#ffffff;border-radius:8px;padding:2px 16px 4px"><table role="presentation" width="100%%" cellspacing="0" cellpadding="0">%s</table></div>' % rows
 
 
 def sanctions_block():
@@ -515,10 +526,11 @@ def cargo_kind(last):
 
 def plan_meta(c, with_kaj=False):
     d = datetime.strptime(c['eta'], '%Y-%m-%d') if c.get('eta') else None
-    parts = ['BÅTLISTAN', ('ETA ' + VD[d.weekday()] + ' ' + d.strftime('%y-%m-%d')) if d else ('I hamn' if c.get('i_hamn') else '')]
+    parts = [('ETA ' + VD[d.weekday()] + ' ' + nolink(d.strftime('%y-%m-%d'))) if d and not c.get('i_hamn') else '']
     if with_kaj and c.get('kaj'):
         parts.append(('Kaj %s %s' % (c['kaj'], c.get('kajnamn') or '')).strip())
-    parts.append(plan_days(c))
+    if not c.get('i_hamn'):
+        parts.append(plan_days(c))
     return ' · '.join(p for p in parts if p)
 
 
@@ -527,11 +539,10 @@ def cargo_box(c, meta=''):
     col, lab = cargo_kind(c.get('last'))
     last = c.get('last') or 'Last ej angiven'
     kund = ('<span style="color:%s;font-weight:normal"> &middot; %s</span>' % (MUTED, c['kund'])) if c.get('kund') and c['kund'] != c.get('last') else ''
-    meta = ('<div style="font-size:11px;color:%s;margin-top:3px">%s</div>' % (MUTED, meta)) if meta else ''
-    return ('<div style="margin-top:8px;background:%s;border-left:3px solid %s;border-radius:0 6px 6px 0;padding:7px 10px;font-family:Arial,Helvetica,sans-serif">'
-            '<div style="font-size:10px;font-weight:bold;letter-spacing:1px;color:%s">%s</div>'
-            '<div style="font-size:13px;font-weight:bold;color:%s;margin-top:2px">%s%s</div>%s</div>') % (
-        BG, col, col, lab.upper(), NAVY, last, kund, meta)
+    meta = ('<span style="color:%s;font-weight:normal;font-size:12px"> &middot; %s</span>' % (MUTED, meta)) if meta else ''
+    return ('<div style="margin-top:6px;font-size:13px;font-weight:bold;color:%s;font-family:Arial,Helvetica,sans-serif">'
+            '<span style="display:inline-block;width:8px;height:8px;border-radius:4px;background:%s;vertical-align:1px"></span>&nbsp; %s%s%s</div>') % (
+        NAVY, col, last, kund, meta)
 
 
 def plan_line(c, with_kaj=False):
@@ -576,7 +587,7 @@ def plan_banner(plan, now):
     elif plan.get('received'):
         r = t(plan['received']).astimezone(TZ)
         dagar = (now.astimezone(TZ).date() - r.date()).days
-        txt = 'Last, kund och ETA bygger på senast mottagna båtlista, %s.' % r.strftime('%Y-%m-%d')
+        txt = 'Last, kund och ETA bygger på senast mottagna båtlista, %s.' % nolink(r.strftime('%Y-%m-%d'))
         warn = dagar > 7
         if warn:
             txt += ' Listan är %d dagar gammal, kontrollera med Björsbo.' % dagar
@@ -627,7 +638,7 @@ def build(now, ships, anlop, coming, lots=None, wx=None, plan=None):
             ank = 'Ankom %s · %s' % (fmt(s['arrival']), ('väntade %s på redden' % dur(w)) if w else 'ingen väntan på redden')
         pin = ' · '.join(x for x in ((kaj_pin(k, 'Förtöjd vid') or 'Vid kaj, kajnummer okänt'), tid) if x)
         dest = DESTS.get(str(m), '')
-        dep = ('Avgår enligt lotsplanen <b style="color:%s">%s</b>%s<br>%s' % (
+        dep = ('Avgår enligt lotsplanen <b style="color:%s">%s</b>%s&nbsp; %s' % (
             NAVY, fmt(ut['planned']), (' till <b style="color:%s">%s</b>' % (NAVY, cap(dest))) if dest and not DEST.search(dest) else '',
             status_tag(ut.get('status')))) if ut else ''
         body += card(GREEN, s['name'], typ_, pin, ' · '.join([size] if size else []), '', ank + ('<br>' + dep if dep else '') + bl(s['name']), dg_tag(s.get('shipType')), rest[0] if rest else '')
@@ -654,7 +665,9 @@ def build(now, ships, anlop, coming, lots=None, wx=None, plan=None):
         inn = next((c for c in lots_for(lots, name) if c['dir'] == 'in' and c.get('status') != 'Avslutad'), None)
         dest = DESTS.get(str(m), '')
         sub = ' · '.join(([size] if size else []) + (['Destination ' + cap(dest)] if dest else []))
-        right = '<span style="font-size:13px">' + ('ETA ' + e.astimezone(TZ).strftime('%y-%m-%d %H:%M') if e else 'ETA saknas') + '</span>'
+        # ETA på två rader, så att kortets titelrad får plats i en mobil
+        right = ('<span style="font-size:10px;letter-spacing:1px;color:%s">ETA</span><br><span style="font-size:13px">%s</span>' % (
+            MUTED, nolink(e.astimezone(TZ).strftime('%y-%m-%d %H:%M')))) if e else '<span style="font-size:12px">ETA saknas</span>'
         body += card(CYAN, name, typ_, kaj_pin(inn, 'Planerad'), sub, right, (lots_in(inn) or '') + bl(name, not inn), dg_tag(st), rest[0] if rest else '')
     for c in expected:
         body += card(CYAN, c['name'], 'Lotsplan', kaj_pin(c, 'Planerad'), 'Syns inte i AIS-området än', '', lots_in(c) + bl(c['name']))
