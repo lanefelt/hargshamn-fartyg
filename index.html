@@ -27,6 +27,18 @@
   /* avsnittsrubriker på färgade fält */
   h2.sec { margin:26px 0 8px; padding:8px 12px; border-radius:8px; background:var(--hb, #E6EBF1); color:var(--hc, #0B1F33); font-size:13px; flex-wrap:wrap; }
   .more { display:block; margin:8px auto 0; background:#fff; border:1px solid #D9E2EC; border-radius:6px; padding:7px 14px; font:bold 12px Arial,Helvetica,sans-serif; color:var(--navy); cursor:pointer; }
+  /* snabbmeny, mindre karta i mobilen, kortare väderdel */
+  .nav { position:sticky; top:0; z-index:900; display:flex; gap:6px; overflow-x:auto; padding:8px 12px; background:rgba(244,247,250,.96); border-bottom:1px solid var(--line); scrollbar-width:none; }
+  .nav::-webkit-scrollbar { display:none; }
+  .nav a { flex:0 0 auto; font:bold 11px Arial,Helvetica,sans-serif; letter-spacing:.06em; text-transform:uppercase; text-decoration:none; color:var(--hc,#0B1F33); background:var(--hb,#E6EBF1); padding:6px 10px; border-radius:14px; }
+  h2.sec { scroll-margin-top:52px; }
+  .mapw { position:relative; }
+  .mapbtn { display:none; position:absolute; right:10px; bottom:12px; z-index:800; background:#fff; border:1px solid var(--line); border-radius:6px; padding:6px 10px; font:bold 12px Arial,Helvetica,sans-serif; color:var(--navy); box-shadow:0 1px 4px rgba(0,0,0,.15); }
+  @media (max-width:600px) { #map { height:30vh; min-height:210px; } .mapw.big #map { height:70vh; } .mapbtn { display:block; } }
+  .fc.all { flex-wrap:wrap; } .fc.all div { flex:0 0 calc(12.5% - 5px); } @media (max-width:600px) { .fc.all div { flex-basis:calc(25% - 5px); } }
+  .fc.all .day { flex:0 0 100% !important; writing-mode:horizontal-tb; transform:none; text-align:left; text-transform:capitalize; font-size:11px; margin:6px 0 0 2px; }
+  .fcmore { display:block; margin:2px auto 8px; background:#fff; border:1px solid var(--line); border-radius:6px; padding:6px 12px; font:bold 12px Arial,Helvetica,sans-serif; color:var(--navy); cursor:pointer; }
+  details.om { margin:8px 2px 0; font-size:11px; color:var(--muted); } details.om summary { cursor:pointer; font-weight:bold; color:var(--blue); } details.om .note { margin-top:6px; }
   h2.sec small { flex-basis:100%; margin:2px 0 0 30px; font-size:11px; letter-spacing:0; text-transform:none; font-weight:normal; color:#52606D; }
   h2 .dot { width:10px; height:10px; border-radius:50%; display:inline-block; }
   h2 img.hi { width:22px; height:22px; display:block; }
@@ -231,7 +243,10 @@ window.LOADER = (() => {
   <div class="upd"><b id="upd">Hämtar …</b>uppdateras varannan minut</div>
   <a class="subl" href="#prenumerera">Prenumerera</a>
 </header>
-<div id="map"></div>
+<div class="mapw" id="mapw"><div id="map"></div><button class="mapbtn" id="mapbtn" onclick="const w=document.getElementById('mapw');w.classList.toggle('big');this.textContent=w.classList.contains('big')?'Mindre karta':'Större karta';setTimeout(()=>map.invalidateSize(),250)">Större karta</button></div>
+<nav class="nav" aria-label="Avsnitt">
+  <a href="#s-kaj" style="--hc:#2E7D32;--hb:#E3F1E4">Kaj</a><a href="#s-redd" style="--hc:#C2410C;--hb:#FBE9DF">Redd</a><a href="#s-vag" style="--hc:#1A7FAE;--hb:#DFF2FA">På väg</a><a href="#s-kajp">Kajplan</a><a href="#s-lots" style="--hc:#0A629E;--hb:#E2EEF7">Lots</a><a href="#vader" style="--hc:#1A7FAE;--hb:#DFF2FA">Väder</a><a href="#s-hist">Anlöp</a><a href="#monh">Siffror</a>
+</nav>
 <main>
   <div class="err" id="err"></div>
   <div class="stats">
@@ -240,11 +255,11 @@ window.LOADER = (() => {
     <div class="stat w"><div class="n" id="nw">–</div><div class="l">På väg in</div></div>
   </div>
   <div id="dev"></div>
-  <h2 class="sec" style="--hc:#2E7D32;--hb:#E3F1E4"><img class="hi" src="ikoner/kaj.png" alt="">Vid kaj</h2><div id="lq"></div>
-  <h2 class="sec" style="--hc:#C2410C;--hb:#FBE9DF"><img class="hi" src="ikoner/redd.png" alt="">På redden och i närheten<small>Fartyg som ligger still utanför kaj</small></h2><div id="lr"></div>
-  <h2 class="sec" style="--hc:#1A7FAE;--hb:#DFF2FA"><img class="hi" src="ikoner/vag.png" alt="">På väg in<small>Fartyg med Hargshamn som destination eller beställd lots in</small></h2><div id="lw"></div>
-  <h2 class="sec" style="--hc:#0B1F33;--hb:#E6EBF1"><img class="hi" src="ikoner/plan.png" alt="">Kajbeläggning<small>Sju dagar framåt enligt lotsplanen och AIS</small></h2><div id="kajp" class="kp"></div>
-  <h2 class="sec" style="--hc:#0A629E;--hb:#E2EEF7"><img class="hi" src="ikoner/lots.png" alt="">Lotsplan<small>Lotsningar till och från Hargshamn</small></h2><div id="lots" class="histwrap"></div>
+  <h2 id="s-kaj" class="sec" style="--hc:#2E7D32;--hb:#E3F1E4"><img class="hi" src="ikoner/kaj.png" alt="">Vid kaj</h2><div id="lq"></div>
+  <h2 id="s-redd" class="sec" style="--hc:#C2410C;--hb:#FBE9DF"><img class="hi" src="ikoner/redd.png" alt="">På redden och i närheten<small>Fartyg som ligger still utanför kaj</small></h2><div id="lr"></div>
+  <h2 id="s-vag" class="sec" style="--hc:#1A7FAE;--hb:#DFF2FA"><img class="hi" src="ikoner/vag.png" alt="">På väg in<small>Fartyg med Hargshamn som destination eller beställd lots in</small></h2><div id="lw"></div>
+  <h2 id="s-kajp" class="sec" style="--hc:#0B1F33;--hb:#E6EBF1"><img class="hi" src="ikoner/plan.png" alt="">Kajbeläggning<small>Sju dagar framåt enligt lotsplanen och AIS</small></h2><div id="kajp" class="kp"></div>
+  <h2 id="s-lots" class="sec" style="--hc:#0A629E;--hb:#E2EEF7"><img class="hi" src="ikoner/lots.png" alt="">Lotsplan<small>Lotsningar till och från Hargshamn</small></h2><div id="lots" class="histwrap"></div>
   <h2 id="vader" class="sec" style="--hc:#1A7FAE;--hb:#DFF2FA"><img class="hi" src="ikoner/vader.png" alt="">Väder och vatten</h2>
   <div class="wx">
     <div class="wxc"><div class="k">Vind i hamnen nu</div><div class="v" id="wxw">–</div><div class="s" id="wxws"></div></div>
@@ -252,11 +267,12 @@ window.LOADER = (() => {
     <div class="wxc"><div class="k">Vattenstånd, Forsmark</div><div class="v" id="wxs">–</div><div class="s" id="wxss"></div></div>
   </div>
   <div class="fc" id="wxfc"></div>
+  <button class="fcmore" id="fcmore" onclick="FCALL=!FCALL;loadWeather()">Visa 48 timmar</button>
   <div id="wxodor"></div>
   <div id="wxwarn"></div>
   <div class="ice" id="wxice">Hämtar uppgifter om vintersjöfart …</div>
-  <div class="note">Prognos för hamnens position och uppmätt vind och vattenstånd från SMHI (öppna data, CC BY 4.0). Vattenståndet anges relativt årets medelvattenstånd. Rutor markeras orange vid byvind från 14 m/s (kuling) och rött vid vind från 70–110 grader, alltså östlig vind mot samhället Hargshamn väster om hamnen (risk för lukt). Streckad röd ram betyder att östlig vind väntas senare inom samma tretimmarsperiod, med tiden i rutan. Kranarnas egna vindgränser är inte inlagda. Vintersjöfart: Sjöfartsverkets och Fintraffics isbrytarsystem via digitraffic.fi.</div>
-  <h2 class="sec" style="--hc:#0B1F33;--hb:#E6EBF1"><img class="hi" src="ikoner/hist.png" alt="">Senaste anlöp</h2><div id="hist" class="histwrap"></div>
+  <details class="om"><summary>Om väderdatan</summary><div class="note">Prognos för hamnens position och uppmätt vind och vattenstånd från SMHI (öppna data, CC BY 4.0). Vattenståndet anges relativt årets medelvattenstånd. Rutor markeras orange vid byvind från 14 m/s (kuling) och rött vid vind från 70–110 grader, alltså östlig vind mot samhället Hargshamn väster om hamnen (risk för lukt). Streckad röd ram betyder att östlig vind väntas senare inom samma tretimmarsperiod, med tiden i rutan. Kranarnas egna vindgränser är inte inlagda. Vintersjöfart: Sjöfartsverkets och Fintraffics isbrytarsystem via digitraffic.fi.</div></details>
+  <h2 id="s-hist" class="sec" style="--hc:#0B1F33;--hb:#E6EBF1"><img class="hi" src="ikoner/hist.png" alt="">Senaste anlöp</h2><div id="hist" class="histwrap"></div>
   <h2 id="monh" class="sec" style="--hc:#0B1F33;--hb:#E6EBF1"><img class="hi" src="ikoner/siffror.png" alt=""><span id="mont">Månaden</span> i siffror<small>Från månadens början till i dag</small></h2><div id="mon"></div>
   <div class="sub" id="prenumerera">
     <h3>Få listan med e-post varje morgon</h3>
@@ -335,7 +351,7 @@ const NAV = {0:'Under gång',1:'Ankrad',2:'Ej manöverbar',3:'Begränsad manöve
 const TYPE = t => t>=70&&t<80?'Lastfartyg':t>=80&&t<90?'Tankfartyg':t>=60&&t<70?'Passagerarfartyg':t===52?'Bogserbåt':t===50?'Lotsbåt':t===30?'Fiskefartyg':'Övrigt';
 const big = t => t>=70 && t<90;           // last- och tankfartyg
 const names = {};
-let LOG = { ships:{} }, HIST = [], LOTS = [], SX = null, HISTALL = false;  // HISTALL nollställs varje gång sidan öppnas
+let LOG = { ships:{} }, HIST = [], LOTS = [], SX = null, HISTALL = false, FCALL = false;  // HISTALL nollställs varje gång sidan öppnas
 const tz = { timeZone:'Europe/Stockholm' };
 // ÅÅ-MM-DD HH:MM i svensk tid
 const fmt = t => { if (!t) return ''; const p = Object.fromEntries(new Intl.DateTimeFormat('sv-SE', { ...tz, year:'2-digit', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23' }).formatToParts(new Date(t)).map(x => [x.type, x.value])); return p.year+'-'+p.month+'-'+p.day+' '+p.hour+':'+p.minute; };
@@ -483,7 +499,9 @@ async function loadWeather() {
     document.getElementById('wxws').textContent = 'Från '+dirTxt(c.wind_from_direction)+', byar '+n1(c.wind_speed_of_gust)+' m/s · '+n1(c.air_temperature)+' °C · '+(SKY[c.symbol_code]||'')+' (prognos)';
     let html = '', lastDay = '';
     const H = 3600e3, odorAt = new Set(ts.filter(t => ODOR(t.data.wind_from_direction)).map(t => new Date(t.time).getTime()));
-    const fcN = Math.max(5, Math.min(17, Math.floor((document.getElementById('wxfc').clientWidth - 40) / 50)));   // så många rutor som får plats utan scroll
+    // tolv timmar i grundläget, 48 timmar när man trycker på Visa 48 timmar (börjar om på tolv när sidan öppnas)
+    const fcN = FCALL ? 16 : 4;
+    document.getElementById('wxfc').classList.toggle('all', FCALL); document.getElementById('fcmore').textContent = FCALL ? 'Visa 12 timmar' : 'Visa 48 timmar';
     ts.filter((t,i) => new Date(t.time).getUTCHours() % 3 === 0).slice(0,fcN).forEach(t => {
       const d = new Date(t.time), day = d.toLocaleDateString('sv-SE',{...tz,weekday:'short'});
       if (day !== lastDay) { html += '<div class="day">'+day+'</div>'; lastDay = day; }
