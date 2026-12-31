@@ -194,7 +194,7 @@
 </style>
 </head>
 <body>
-<!-- laddskärm: radar, ringen följer de verkliga hämtningarna vid första laddningen, prickarna är de fem senaste anlöpen -->
+<!-- laddskärm: radar. Varje statusrad följer de verkliga hämtningarna, fartygen i radarn är de som ligger i närheten nu, kompletterade med de senaste anlöpen -->
 <div id="ld" aria-live="polite" aria-label="Loading">
 <style>
 #ld{position:fixed;inset:0;z-index:9999;background:#06121F;transition:opacity .5s ease;display:flex;align-items:center;justify-content:center}
@@ -206,14 +206,28 @@
 <svg id="ldS" viewBox="0 0 280 460" role="img" aria-label="Hamnlogg Hargs Hamn loading"></svg>
 </div>
 <script>
-// Laddskärm. Räknar hämtningar under första laddningen och driver ringen och stegen. Stängs när load() är klar, tidigast efter 3 s och senast efter 10 s.
+// Laddskärm. Stängs när load() är klar, tidigast efter cirka 4 s och senast efter 10 s.
 window.LOADER = (() => {
-  const el = document.getElementById('ld'), s = document.getElementById('ldS'), t0 = performance.now(), MIN = 3000;
-  const NS = 'http://www.w3.org/2000/svg', CX = 140, CY = 150, RR = 92, C = 2 * Math.PI * RR, GL = '#7FD3F7', GW = '#E6F6FD', GD = 'rgba(43,168,224,';
+  const el = document.getElementById('ld'), s = document.getElementById('ldS'), t0 = performance.now(), MIN = 4200;
+  const NS = 'http://www.w3.org/2000/svg', CX = 140, CY = 150, RR = 92, C = 2 * Math.PI * RR, GL = '#7FD3F7', GW = '#E6F6FD', GD = 'rgba(43,168,224,', WARN = '#F0A442';
+  const HOME = [60.1686, 18.4890], RANGE_KM = 25, RMAX = 80;
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let started = 0, done = 0, shown = 0, finished = false, closing = false, closeAt = 0;
+  let finished = false, closing = false, closeAt = 0, LIVE = null, NAMES = {}, CALLS = [];
+  // vilka hämtningar som hör till vilken statusrad
+  const GROUPS = [/digitraffic\.fi\/api\/ais|data\/state\.json/, /data\/lots\.json/, /smhi\.se|winter-navigation/];
+  const G = GROUPS.map(() => ({ n:0, done:0, bad:0 }));
   const of = window.fetch.bind(window);
-  window.fetch = (...a) => { if (!finished) started++; return of(...a).finally(() => { if (!finished) done++; }); };
+  window.fetch = (...a) => {
+    const u = String(a[0] && a[0].url || a[0]), gi = finished ? -1 : GROUPS.findIndex(re => re.test(u)), g = G[gi];
+    if (g) g.n++;
+    const p = of(...a);
+    p.then(r => {
+      if (g) { g.done++; if (!r.ok) g.bad++; }
+      if (r.ok && !finished && /\/locations\?latitude=/.test(u)) r.clone().json().then(j => { LIVE = (j.features || []).map(f => ({ mmsi:f.properties.mmsi, sog:f.properties.sog || 0, lon:f.geometry.coordinates[0], lat:f.geometry.coordinates[1] })); }).catch(() => {});
+      if (r.ok && !finished && /\/vessels\?from=/.test(u)) r.clone().json().then(j => { (j || []).forEach(v => { NAMES[v.mmsi] = v; }); }).catch(() => {});
+    }, () => { if (g) { g.done++; g.bad++; } });
+    return p;
+  };
   const mk = (p, t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
   mk(s, 'circle', { cx:CX, cy:CY, r:86, fill:'#06121F', opacity:.9 });
   [28, 50, 72].forEach(r => mk(s, 'circle', { cx:CX, cy:CY, r, fill:'none', stroke:GD + '.22)' }));
@@ -222,15 +236,29 @@ window.LOADER = (() => {
   const sw = mk(s, 'g', {});
   for (let k = 0; k < 14; k++) { const a = -k * .05, b = -(k + 1) * .05; mk(sw, 'path', { d:`M${CX} ${CY}L${CX + 82 * Math.cos(a)} ${CY + 82 * Math.sin(a)}A82 82 0 0 0 ${CX + 82 * Math.cos(b)} ${CY + 82 * Math.sin(b)}Z`, fill:GD + (.3 * (1 - k / 14)).toFixed(3) + ')' }); }
   mk(sw, 'line', { x1:CX, y1:CY, x2:CX + 82, y2:CY, stroke:GL, 'stroke-width':1.6 });
-  // de fem senaste anlöpen. Varje fartyg placeras en bit framför svepet när dess del av laddningen är klar och syns först när svepet har passerat det
-  const RAD = [60, 70, 46, 66, 54], BL = []; let NAMES = [];
-  of('data/anlop.json?t=' + Date.now(), { cache:'no-store' }).then(r => r.json()).then(d => { NAMES = (Array.isArray(d) ? d : []).slice(0, 5).map(x => 'MV ' + String(x.name || '').trim().toUpperCase()); }).catch(() => {});
-  const place = (i, sa) => {
-    const a = sa + .5 + Math.random() * .7, r = RAD[i], px = CX + r * Math.cos(a), py = CY + r * Math.sin(a), g = mk(s, 'g', { opacity:0 }), left = Math.cos(a) < -.2;
-    mk(g, 'rect', { x:px - 2.5, y:py - 2.5, width:5, height:5, fill:'none', stroke:GL, 'stroke-width':1.2 });
-    const t = mk(g, 'text', { x:left ? px - 6 : px + 6, y:py - 4, fill:GL, 'font-family':'Courier New,monospace', 'font-size':7.5, 'font-weight':'bold', 'text-anchor':left ? 'end' : 'start' });
-    t.textContent = NAMES[i]; BL.push({ a:a % (2 * Math.PI), i, g });
+  const blips = mk(s, 'g', {}), BL = [];
+  // fartyg i närheten nu: fylld ruta på sin riktiga bäring och ungefärliga avstånd. Senaste anlöp: ihålig, svagare ruta med avgångsdatum i ytterkanten
+  const blip = (a, r, label, live) => {
+    const px = CX + r * Math.cos(a), py = CY + r * Math.sin(a), g = mk(blips, 'g', { opacity:0 }), left = Math.cos(a) < -.2;
+    mk(g, 'rect', { x:px - 2.5, y:py - 2.5, width:5, height:5, fill:live ? GL : 'none', stroke:GL, 'stroke-width':1.2, opacity:live ? 1 : .7 });
+    const t = mk(g, 'text', { x:left ? px - 6 : px + 6, y:py - 4, fill:live ? GW : GL, opacity:live ? 1 : .75, 'font-family':'Courier New,monospace', 'font-size':7.5, 'font-weight':'bold', 'text-anchor':left ? 'end' : 'start' });
+    t.textContent = label; let n = a % (2 * Math.PI); if (n < 0) n += 2 * Math.PI; BL.push({ a:n, g, live });
   };
+  const MON = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+  of('data/anlop.json?t=' + Date.now(), { cache:'no-store' }).then(r => r.json()).then(d => { CALLS = (Array.isArray(d) ? d : []).slice(0, 5); }).catch(() => {});
+  let livePlaced = false, callsPlaced = 0;
+  function placeLive() {
+    if (livePlaced || !LIVE) return; livePlaced = true;
+    const km = (p) => { const dx = (p.lon - HOME[1]) * Math.cos(HOME[0] * Math.PI / 180) * 111.32, dy = (p.lat - HOME[0]) * 110.57; return [dx, dy, Math.hypot(dx, dy)]; };
+    LIVE.map(p => ({ p, v:NAMES[p.mmsi] || {}, k:km(p) })).filter(x => x.k[2] <= RANGE_KM && (x.v.shipType || 0) >= 70 && (x.v.shipType || 0) < 90)
+      .sort((a, b) => a.k[2] - b.k[2]).slice(0, 5)
+      .forEach(x => blip(Math.atan2(-x.k[1], x.k[0]), 30 + (RMAX - 30) * x.k[2] / RANGE_KM, 'MV ' + String(x.v.name || x.p.mmsi).trim().toUpperCase(), true));
+  }
+  function placeCall(sa) {
+    const live = BL.filter(b => b.live).length; if (live + callsPlaced >= 5 || callsPlaced >= CALLS.length) return;
+    const c = CALLS[callsPlaced++], d = new Date(c.departure || c.arrival || Date.now());
+    blip(sa + .5 + Math.random() * .7, 70 + (callsPlaced % 2) * 6, String(c.name || '').trim().toUpperCase() + ' ' + d.getDate() + ' ' + MON[d.getMonth()], false);
+  }
   const hub = mk(s, 'g', {});
   mk(hub, 'circle', { cx:CX, cy:CY, r:25, fill:'#06121F', stroke:GD + '.5)' });
   mk(hub, 'image', { x:CX - 19, y:CY - 12.5, width:38, height:25, href:'data:image/png;base64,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' });
@@ -239,47 +267,58 @@ window.LOADER = (() => {
   const dot = mk(s, 'rect', { width:5, height:5, fill:GW });
   const ct = mk(s, 'text', { x:CX, y:282, fill:GD + '.75)', 'font-family':'Courier New,monospace', 'font-size':20, 'letter-spacing':2, 'text-anchor':'middle' });
   mk(s, 'text', { x:CX, y:298, fill:GD + '.45)', 'font-family':'Courier New,monospace', 'font-size':8, 'letter-spacing':3, 'text-anchor':'middle' }).textContent = 'HAMNLOGG · HARGS HAMN';
+  // mörk platta bakom raderna så att det digitala regnet inte stör läsningen
+  mk(s, 'rect', { x:10, y:320, width:260, height:116, rx:6, fill:'#06121F', opacity:.88 });
   const STEPS = ['Fetching vessels (AIS)', 'Reading pilot schedule', 'Parsing weather & sea level', 'Checking deviations', 'Port status: live'];
   const L = STEPS.map((_, i) => mk(s, 'text', { x:20, y:336 + i * 20, fill:GL, 'font-family':'Courier New,monospace', 'font-size':10.5 }));
-  const T0 = [0, 0, 0, 0, 0]; let step = -1;
+  const T0 = [0, 0, 0, 0, 0], RES = ['', '', '', '', '']; let step = 0, typedAll = 0;
+  // resultat för en rad: null = pågår, annars OK, PARTIAL, UNAVAILABLE eller PENDING (inte klar när skärmen stängs)
+  const result = (i) => {
+    if (i === 3) return finished ? 'OK' : null;
+    const g = G[i];
+    if (g.n && g.done === g.n) return g.bad === 0 ? 'OK' : g.bad === g.n ? 'UNAVAILABLE' : 'PARTIAL';
+    return performance.now() - t0 > 9000 ? 'PENDING' : null;
+  };
+  const frac = (i) => { if (i === 3) return finished ? 1 : 0; const g = G[i]; return g.n ? g.done / g.n : 0; };
   const cv = document.getElementById('ldRain'), cx = cv.getContext('2d'), FS = 18, CH = '0123456789ABCDEFNESW°.:/<>=+'.split('');
-  let drops = [], lastR = 0;
+  let drops = [], lastR = 0, shown = 0;
   const size = () => { cv.width = innerWidth * 2; cv.height = innerHeight * 2; drops = [...Array(Math.ceil(cv.width / (FS * 2)))].map(() => Math.random() * cv.height / (FS * 2) - 8); cx.fillStyle = '#06121F'; cx.fillRect(0, 0, cv.width, cv.height); };
   size(); addEventListener('resize', size);
   function rain(now) { if (now - lastR < 85) return; lastR = now; cx.fillStyle = 'rgba(6,18,31,.16)'; cx.fillRect(0, 0, cv.width, cv.height); cx.font = (FS * 2) + 'px Courier New,monospace';
     drops.forEach((y, i) => { cx.fillStyle = Math.random() < .06 ? 'rgba(230,246,253,.8)' : 'rgba(43,168,224,.3)'; cx.fillText(CH[Math.random() * CH.length | 0], i * FS * 2, y * FS * 2); drops[i] = y * FS * 2 > cv.height && Math.random() > .97 ? 0 : y + .5; }); }
+  const TYPE = 32, typed = (i, now) => now - T0[i] > (STEPS[i].length + 2) * TYPE;
   function frame(now) {
     if (!el.isConnected) return;
-    const real = started ? done / started : 0, tmin = Math.min(1, (now - t0) / MIN);
-    // laddningen styr hur långt det får gå, men ringen väntar in texten så att procent och rad hör ihop
-    const raw = closing ? 1 : Math.min(.95, Math.min(real, tmin + .05) * .95), want = raw >= 1 ? 4 : Math.min(3, Math.floor(raw * 4));
-    while (step < want && (step < 0 || (now - T0[step] > (STEPS[step].length + 2) * 32 + 250 && shown >= (step + 1) / 4 - .01))) { step++; T0[step] = now; }
-    const target = Math.min(raw, (step + 1) / 4);
-    shown += (target - shown) * (closing ? .08 : .06); if (Math.abs(target - shown) < .002) shown = target;
+    // en rad får sitt resultat när dess hämtningar är klara och raden är färdigskriven, först då börjar nästa rad. Minst 3 s totalt.
+    const tmin = Math.min(1, (now - t0) / MIN);
+    while (step < 4 && !RES[step] && typed(step, now) && (now - t0) >= MIN * (step + 1) / 5 && result(step)) { RES[step] = result(step); step++; T0[step] = now; }
+    const target = step >= 4 ? 1 : Math.min(tmin, (step + Math.min(.95, frac(step))) / 4);
+    shown += (target - shown) * .07; if (Math.abs(target - shown) < .002) shown = target;
     if (!RM) rain(now);
     ring.setAttribute('stroke-dashoffset', C * (1 - shown)); const a = -Math.PI / 2 + shown * 2 * Math.PI;
     dot.setAttribute('x', CX + RR * Math.cos(a) - 2.5); dot.setAttribute('y', CY + RR * Math.sin(a) - 2.5);
     ct.textContent = String(Math.round(shown * 100)).padStart(3, '0') + ' %';
     const sa = RM ? 0 : (now / 5000 % 1) * 2 * Math.PI; sw.setAttribute('transform', `rotate(${sa * 180 / Math.PI} ${CX} ${CY})`);
-    for (let k = BL.length; k < NAMES.length && shown >= (k + 1) / 5 - .001; k++) place(k, sa);
+    if (RES[0]) placeLive();
+    if (step >= 1 && callsPlaced < step) placeCall(sa);
     BL.forEach(b => { let d = (sa - b.a) % (2 * Math.PI); if (d < 0) d += 2 * Math.PI;
       if (!b.seen && (RM || (b.pd !== undefined && d < b.pd))) b.seen = true;
       b.pd = d; b.g.setAttribute('opacity', b.seen ? (RM ? 1 : Math.max(.55, 1 - d / 3)).toFixed(2) : 0); });
     const blink = Math.floor(now / 400) % 2;
     L.forEach((t, i) => { if (i > step) { t.textContent = ''; return; }
-      const full = '> ' + STEPS[i], n = RM ? full.length : Math.floor((now - T0[i]) / 32);
-      if (i < step && i < 4) { t.textContent = (n >= full.length ? '> ' + STEPS[i].padEnd(27, '.') + ' OK' : full.slice(0, n)); t.setAttribute('fill', GD + '.6)'); }
+      const full = '> ' + STEPS[i], n = RM ? full.length : Math.floor((now - T0[i]) / TYPE);
+      if (RES[i] && i < 4) { const r = RES[i]; t.textContent = '> ' + STEPS[i].padEnd(r === 'OK' ? 27 : 30 - r.length, '.') + ' ' + r; t.setAttribute('fill', r === 'OK' ? GD + '.6)' : WARN); }
       else { t.textContent = full.slice(0, n) + (blink ? '_' : ' '); t.setAttribute('fill', i === 4 ? GW : GL);
-        if (i === 4 && n >= full.length && !closeAt && (BL.length === NAMES.length && BL.every(x => x.seen) || now - T0[4] > 3000)) closeAt = now + 700; } });
+        if (i === 4 && n >= full.length) { if (!typedAll) typedAll = now; if (!closeAt && (BL.every(x => x.seen) || now - typedAll > 2500)) closeAt = Math.max(now + 700, t0 + 5800); } } });
     if (closeAt && now > closeAt) { el.classList.add('out'); setTimeout(() => el.remove(), 550); return; }
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
-  const finish = () => { if (finished) return; finished = true; const w = Math.max(0, MIN - (performance.now() - t0)); setTimeout(() => { closing = true; }, w);
+  const finish = () => { if (finished) return; finished = true; setTimeout(() => { closing = true; }, 0);
     // reserv om animationerna är pausade (dold flik): stäng ändå
-    setTimeout(() => { if (el.isConnected) { el.classList.add('out'); setTimeout(() => el.remove(), 550); } }, w + 8000); };
+    setTimeout(() => { if (el.isConnected) { el.classList.add('out'); setTimeout(() => el.remove(), 550); } }, Math.max(0, MIN - (performance.now() - t0)) + 9000); };
   setTimeout(finish, 10000);
-  // stäng så snart första fartygskortet eller ett felmeddelande syns, resten fylls på som vanligt
+  // load() är klar när första fartygskortet eller ett felmeddelande syns, resten fylls på som vanligt
   const mo = new MutationObserver(() => { if (document.querySelector('.card') || (document.getElementById('err') || {}).style?.display === 'block') { mo.disconnect(); finish(); } });
   addEventListener('DOMContentLoaded', () => mo.observe(document.body, { childList:true, subtree:true, attributes:true, attributeFilter:['style'] }));
   return { done: finish };
