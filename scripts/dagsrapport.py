@@ -8,7 +8,7 @@ om vilka som får mejlet.
 Övriga mottagare hämtas från formuläret "Prenumerera på fartygslistan". Senaste anmälan per
 adress gäller, och bara adresser på @hargshamn.se och @sveahamn.se tas med.
 """
-import os, sys, smtplib, ssl, json, re, urllib.request
+import os, sys, smtplib, ssl, json, re, gzip, urllib.request
 from datetime import datetime, timezone, timedelta
 from email.message import EmailMessage
 from email.utils import formatdate, make_msgid
@@ -258,9 +258,13 @@ def timeline(events, now):
 
 
 def getj(url, headers=None):
-    req = urllib.request.Request(url, headers={'User-Agent': 'HargsHamnKMA/1.0', **(headers or {})})
+    # digitraffic svarar 406 om anropet inte accepterar gzip, därför begärs gzip och packas upp här
+    req = urllib.request.Request(url, headers={'User-Agent': 'HargsHamnKMA/1.0', 'Accept-Encoding': 'gzip', **(headers or {})})
     with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
+        raw = r.read()
+        if r.headers.get('Content-Encoding') == 'gzip':
+            raw = gzip.decompress(raw)
+        return json.loads(raw)
 
 
 DIRS = ['N', 'NNO', 'NO', 'ONO', 'O', 'OSO', 'SO', 'SSO', 'S', 'SSV', 'SV', 'VSV', 'V', 'VNV', 'NV', 'NNV']

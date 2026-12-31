@@ -7,7 +7,7 @@ redden, lägger till vid kaj och lämnar kaj.
 data/state.json  fartyg som just nu är i närområdet och följs
 data/anlop.json  avslutade anlöp (senaste överst)
 """
-import json, math, os, urllib.request, gzip
+import json, math, os, time, urllib.error, urllib.request, gzip
 from datetime import datetime, timezone
 
 API = 'https://meri.digitraffic.fi/api/ais/v1'
@@ -18,12 +18,21 @@ DATA = os.path.join(os.path.dirname(__file__), '..', 'data')
 
 
 def get(path):
-    req = urllib.request.Request(API + path, headers={'Digitraffic-User': 'HargsHamnKMA/1.0', 'Accept-Encoding': 'gzip'})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        raw = r.read()
-        if r.headers.get('Content-Encoding') == 'gzip':
-            raw = gzip.decompress(raw)
-        return json.loads(raw)
+    # digitraffic nekar ibland tillfälligt (403, 429 eller 5xx), då görs två nya försök efter 30 och 60 sekunder
+    for wait in (30, 60, None):
+        req = urllib.request.Request(API + path, headers={'Digitraffic-User': 'HargsHamnKMA/1.0', 'Accept-Encoding': 'gzip'})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                raw = r.read()
+                if r.headers.get('Content-Encoding') == 'gzip':
+                    raw = gzip.decompress(raw)
+                return json.loads(raw)
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as e:
+            code = getattr(e, 'code', None)
+            if wait is None or (code is not None and code not in (403, 429) and code < 500):
+                raise
+            print('AIS-hämtning misslyckades (%s), nytt försök om %d s' % (code or e, wait))
+            time.sleep(wait)
 
 
 def km(a, b):
