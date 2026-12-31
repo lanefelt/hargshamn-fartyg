@@ -38,8 +38,8 @@
    "name": "KAATA",
    "ordered": "2026-12-31T07:00:00Z",
    "planned": "2026-12-31T07:00:00Z",
-   "started": null,
-   "status": "Bekräftad",
+   "started": "2026-12-31T07:00:00Z",
+   "status": "Pågående",
    "to": "S 2,5 M SE fyr Svartklubben"
   },
   {
@@ -478,5 +478,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2026-12-30T17:31:10Z"
+ "updated": "2026-12-31T07:31:04Z"
 }
