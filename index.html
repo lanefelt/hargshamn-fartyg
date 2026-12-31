@@ -24,6 +24,10 @@
   .stat .l { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); font-weight:bold; }
   .stat.q { border-color:#2E7D32; } .stat.r { border-color:#C2410C; } .stat.w { border-color:var(--cyan); }
   h2 { font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--blue); margin:18px 0 8px; display:flex; align-items:center; gap:8px; }
+  /* avsnittsrubriker på färgade fält */
+  h2.sec { margin:26px 0 8px; padding:8px 12px; border-radius:8px; background:var(--hb, #E6EBF1); color:var(--hc, #0B1F33); font-size:13px; flex-wrap:wrap; }
+  .more { display:block; margin:8px auto 0; background:#fff; border:1px solid #D9E2EC; border-radius:6px; padding:7px 14px; font:bold 12px Arial,Helvetica,sans-serif; color:var(--navy); cursor:pointer; }
+  h2.sec small { flex-basis:100%; margin:2px 0 0 30px; font-size:11px; letter-spacing:0; text-transform:none; font-weight:normal; color:#52606D; }
   h2 .dot { width:10px; height:10px; border-radius:50%; display:inline-block; }
   h2 img.hi { width:22px; height:22px; display:block; }
   .kajp { display:inline-block; font-size:10px; font-weight:bold; letter-spacing:.06em; color:#fff; background:var(--navy); padding:2px 6px; border-radius:3px; margin-right:6px; vertical-align:1px; }
@@ -228,16 +232,16 @@ window.LOADER = (() => {
   <div class="err" id="err"></div>
   <div class="stats">
     <div class="stat q"><div class="n" id="nq">–</div><div class="l">Vid kaj</div></div>
-    <div class="stat r"><div class="n" id="nr">–</div><div class="l">Ligger still i närheten</div></div>
-    <div class="stat w"><div class="n" id="nw">–</div><div class="l">På väg till Hargshamn</div></div>
+    <div class="stat r"><div class="n" id="nr">–</div><div class="l">På redden</div></div>
+    <div class="stat w"><div class="n" id="nw">–</div><div class="l">På väg in</div></div>
   </div>
   <div id="dev"></div>
-  <h2><img class="hi" src="ikoner/kaj.png" alt="">Vid kaj i Hargshamn</h2><div id="lq"></div>
-  <h2><img class="hi" src="ikoner/redd.png" alt="">Ligger still i närheten, t.ex. på redden</h2><div id="lr"></div>
-  <h2><img class="hi" src="ikoner/vag.png" alt="">På väg till Hargshamn</h2><div id="lw"></div>
-  <h2><span class="dot" style="background:#0B1F33"></span>Kajbeläggning 7 dagar</h2><div id="kajp" class="kp"></div>
-  <h2><img class="hi" src="ikoner/lots.png" alt="">Lotsningar till och från Hargshamn</h2><div id="lots" class="histwrap"></div>
-  <h2 id="vader"><img class="hi" src="ikoner/vader.png" alt="">Väder och vatten</h2>
+  <h2 class="sec" style="--hc:#2E7D32;--hb:#E3F1E4"><img class="hi" src="ikoner/kaj.png" alt="">Vid kaj</h2><div id="lq"></div>
+  <h2 class="sec" style="--hc:#C2410C;--hb:#FBE9DF"><img class="hi" src="ikoner/redd.png" alt="">På redden och i närheten<small>Fartyg som ligger still utanför kaj</small></h2><div id="lr"></div>
+  <h2 class="sec" style="--hc:#1A7FAE;--hb:#DFF2FA"><img class="hi" src="ikoner/vag.png" alt="">På väg in<small>Fartyg med Hargshamn som destination eller beställd lots in</small></h2><div id="lw"></div>
+  <h2 class="sec" style="--hc:#0B1F33;--hb:#E6EBF1"><img class="hi" src="ikoner/plan.png" alt="">Kajbeläggning<small>Sju dagar framåt enligt lotsplanen och AIS</small></h2><div id="kajp" class="kp"></div>
+  <h2 class="sec" style="--hc:#0A629E;--hb:#E2EEF7"><img class="hi" src="ikoner/lots.png" alt="">Lotsplan<small>Lotsningar till och från Hargshamn</small></h2><div id="lots" class="histwrap"></div>
+  <h2 id="vader" class="sec" style="--hc:#1A7FAE;--hb:#DFF2FA"><img class="hi" src="ikoner/vader.png" alt="">Väder och vatten</h2>
   <div class="wx">
     <div class="wxc"><div class="k">Vind i hamnen nu</div><div class="v" id="wxw">–</div><div class="s" id="wxws"></div></div>
     <div class="wxc"><div class="k">Uppmätt vind, Örskär</div><div class="v" id="wxo">–</div><div class="s" id="wxos"></div></div>
@@ -248,8 +252,8 @@ window.LOADER = (() => {
   <div id="wxwarn"></div>
   <div class="ice" id="wxice">Hämtar uppgifter om vintersjöfart …</div>
   <div class="note">Prognos för hamnens position och uppmätt vind och vattenstånd från SMHI (öppna data, CC BY 4.0). Vattenståndet anges relativt årets medelvattenstånd. Rutor markeras orange vid byvind från 14 m/s (kuling) och rött vid vind från 70–110 grader, alltså östlig vind mot samhället Hargshamn väster om hamnen (risk för lukt). Streckad röd ram betyder att östlig vind väntas senare inom samma tretimmarsperiod, med tiden i rutan. Kranarnas egna vindgränser är inte inlagda. Vintersjöfart: Sjöfartsverkets och Fintraffics isbrytarsystem via digitraffic.fi.</div>
-  <h2 id="monh"><span class="dot" style="background:#0B1F33"></span><span id="mont">Månaden</span> hittills</h2><div id="mon"></div>
-  <h2><img class="hi" src="ikoner/hist.png" alt="">Senaste anlöp</h2><div id="hist" class="histwrap"></div>
+  <h2 class="sec" style="--hc:#0B1F33;--hb:#E6EBF1"><img class="hi" src="ikoner/hist.png" alt="">Senaste anlöp</h2><div id="hist" class="histwrap"></div>
+  <h2 id="monh" class="sec" style="--hc:#0B1F33;--hb:#E6EBF1"><img class="hi" src="ikoner/siffror.png" alt=""><span id="mont">Månaden</span> i siffror<small>Från månadens början till i dag</small></h2><div id="mon"></div>
   <div class="sub" id="prenumerera">
     <h3>Få listan med e-post varje morgon</h3>
     <p>Varje morgon kl. 06 skickas fartygen vid kaj, på redden och på väg in, och en tidslinje över senaste dygnets ankomster och avgångar. Öppet för adresser på @hargshamn.se och @sveahamn.se. Hargs Hamn AB är personuppgiftsansvarig, och namn och e-post används bara för utskicket tills du avslutar.</p>
@@ -327,7 +331,7 @@ const NAV = {0:'Under gång',1:'Ankrad',2:'Ej manöverbar',3:'Begränsad manöve
 const TYPE = t => t>=70&&t<80?'Lastfartyg':t>=80&&t<90?'Tankfartyg':t>=60&&t<70?'Passagerarfartyg':t===52?'Bogserbåt':t===50?'Lotsbåt':t===30?'Fiskefartyg':'Övrigt';
 const big = t => t>=70 && t<90;           // last- och tankfartyg
 const names = {};
-let LOG = { ships:{} }, HIST = [], LOTS = [], SX = null;
+let LOG = { ships:{} }, HIST = [], LOTS = [], SX = null, HISTALL = false;  // HISTALL nollställs varje gång sidan öppnas
 const tz = { timeZone:'Europe/Stockholm' };
 // ÅÅ-MM-DD HH:MM i svensk tid
 const fmt = t => { if (!t) return ''; const p = Object.fromEntries(new Intl.DateTimeFormat('sv-SE', { ...tz, year:'2-digit', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23' }).formatToParts(new Date(t)).map(x => [x.type, x.value])); return p.year+'-'+p.month+'-'+p.day+' '+p.hour+':'+p.minute; };
@@ -340,11 +344,16 @@ async function loadLog() {
   try { SX = await (await fetch('data/sanktion.json?t='+Date.now())).json(); } catch(e) { SX = null; }
   renderLots();
   if (LOG.started) document.getElementById('logstart').textContent = 'Loggningen av ankomster och avgångar startade '+fmt(LOG.started)+'. ';
+  renderHist();
+}
+// senaste anlöp: fem rader, "Visa fler" ger upp till 20; börjar alltid på fem när sidan öppnas
+function renderHist() {
   const el = document.getElementById('hist');
   if (!HIST.length) { el.innerHTML = '<div class="empty">Inga avslutade anlöp loggade ännu.</div>'; return; }
   el.innerHTML = '<table class="hist"><tr><th>Fartyg</th><th>Ankom</th><th>Avgick</th><th>Vid kaj</th><th>Väntan på redden</th></tr>'
-    + HIST.slice(0,20).map(a => '<tr class="cl" onclick="openShip('+a.mmsi+')"><td><b>'+a.name+'</b></td><td>'+(a.before_log?'Före loggstart':fmt(a.arrival))+'</td><td>'+fmt(a.departure)+'</td><td class="n">'+dur(a.hours_at_quay)+'</td><td class="n">'+(a.hours_waiting?dur(a.hours_waiting):'')+'</td></tr>').join('')
-    + '</table>';
+    + HIST.slice(0, HISTALL ? 20 : 5).map(a => '<tr class="cl" onclick="openShip('+a.mmsi+')"><td><b>'+a.name+'</b></td><td>'+(a.before_log?'Före loggstart':fmt(a.arrival))+'</td><td>'+fmt(a.departure)+'</td><td class="n">'+dur(a.hours_at_quay)+'</td><td class="n">'+(a.hours_waiting?dur(a.hours_waiting):'')+'</td></tr>').join('')
+    + '</table>'
+    + (HIST.length > 5 ? '<button class="more" onclick="HISTALL=!HISTALL;renderHist()">'+(HISTALL ? 'Visa färre' : 'Visa fler ('+Math.min(HIST.length,20)+' senaste)')+'</button>' : '');
 }
 function logLine(mmsi, kind) {
   const s = (LOG.ships||{})[String(mmsi)];
