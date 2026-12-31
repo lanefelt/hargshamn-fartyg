@@ -170,21 +170,24 @@ def on_the_way(ships, now):
         return []
 
 
-HEADICON = {'VID KAJ': 'kaj', 'PÅ REDDEN': 'redd', 'PÅ VÄG IN': 'vag', 'LOTSPLAN': 'lots',
-            'VÄDER OCH VATTEN': 'vader', 'SENASTE DYGNET': 'hist', 'LÄNGRE FRAM ENLIGT BÅTLISTAN': 'plan'}
+# rubrikerna ligger på färgade fält, som på kort 6: (ikon, textfärg, fältfärg)
+HEADICON = {'VID KAJ': ('kaj', '#2E7D32', '#E3F1E4'), 'PÅ REDDEN': ('redd', '#C2410C', '#FBE9DF'), 'PÅ VÄG IN': ('vag', '#1A7FAE', '#DFF2FA'),
+            'LÄNGRE FRAM ENLIGT BÅTLISTAN': ('plan', NAVY, '#E6EBF1'), 'KAJBELÄGGNING': ('plan', NAVY, '#E6EBF1'),
+            'LOTSPLAN': ('lots', BLUE, '#E2EEF7'), 'VÄDER OCH VATTEN': ('vader', '#1A7FAE', '#DFF2FA'),
+            'SENASTE DYGNET': ('hist', NAVY, '#E6EBF1'), 'I SIFFROR': ('siffror', NAVY, '#E6EBF1')}
 
 
-def head(text, c, n=None):
-    """Rubrik för en kategori. De fyra huvudkategorierna får en rund ikon (bild på hargshamn.hamnlogg.se) och antal."""
+def head(text, c, n=None, sub=''):
+    """Avsnittsrubrik på ett färgat fält med rund ikon, antal och en grå underrubrik vid behov."""
+    ic, fg, bg = HEADICON.get(text) or next((v for k, v in HEADICON.items() if text.endswith(k)), (None, c, '#E6EBF1'))
     cnt = ('<span style="font-size:12px;font-weight:bold;color:%s;background:#ffffff;border:1px solid %s;border-radius:10px;'
-           'padding:1px 8px;margin-left:6px;letter-spacing:0">%d</span>' % (c, c, n)) if n is not None else ''
-    ic = HEADICON.get(text)
-    if not ic:
-        return '<div style="font-size:12px;font-weight:bold;letter-spacing:2px;color:%s;margin:22px 4px 10px">&#9679; %s</div>' % (c, text)
-    return ('<table role="presentation" cellspacing="0" cellpadding="0" style="margin:24px 4px 10px"><tr>'
-            '<td valign="middle" style="padding-right:8px;line-height:0"><img src="%s%s.png" width="24" height="24" alt="" style="display:block;border:0"></td>'
-            '<td valign="middle" style="font-size:14px;font-weight:bold;letter-spacing:1.5px;color:%s;font-family:Arial,Helvetica,sans-serif">%s%s</td>'
-            '</tr></table>') % (IKON, ic, c, text, cnt)
+           'padding:1px 8px;margin-left:6px;letter-spacing:0">%d</span>' % (fg, fg, n)) if n is not None else ''
+    img = ('<td width="32" valign="middle" style="line-height:0"><img src="%s%s.png" width="24" height="24" alt="" style="display:block;border:0"></td>' % (IKON, ic)) if ic else ''
+    sub = ('<div style="font-size:11px;font-weight:normal;letter-spacing:0;color:%s;margin-top:2px">%s</div>' % (MUTED, sub)) if sub else ''
+    return ('<table role="presentation" width="100%%" cellspacing="0" cellpadding="0" style="margin:26px 0 10px"><tr>'
+            '<td style="background:%s;border-radius:8px;padding:8px 12px"><table role="presentation" cellspacing="0" cellpadding="0"><tr>%s'
+            '<td valign="middle" style="font-size:14px;font-weight:bold;letter-spacing:1.5px;color:%s;font-family:Arial,Helvetica,sans-serif">%s%s%s</td>'
+            '</tr></table></td></tr></table>') % (bg, img, fg, text, cnt, sub)
 
 
 def dg_tag(st):
@@ -712,7 +715,7 @@ def build(now, ships, anlop, coming, lots=None, wx=None, plan=None):
         body += empty('Inget fartyg har angett Hargshamn som destination.')
     lt = lots_table(lots, now, pidx, used)
     body += plan_block(plan, now, used)
-    body += head('KAJBELÄGGNING 7 DAGAR', NAVY) + kajplan.gantt_compact(now, occ)
+    body += head('KAJBELÄGGNING', NAVY, sub='Sju dagar framåt enligt lotsplanen, båtlistan och AIS') + kajplan.gantt_compact(now, occ)
     body += head('LOTSPLAN', BLUE) + lt
     done = lots_done(lots, now)
     if done:
@@ -734,10 +737,10 @@ def build(now, ships, anlop, coming, lots=None, wx=None, plan=None):
             ev.append((t(a['arrival']), 'in', '<b>%s</b> kom till kaj' % a['name']))
         if a.get('anchor_start') and t(a['anchor_start']) >= day:
             ev.append((t(a['anchor_start']), 'redd', '<b>%s</b> la sig på redden' % a['name']))
+    body += head('SENASTE DYGNET', BLUE) + timeline(ev, now)
     if anlop:
         mon = ['JANUARI', 'FEBRUARI', 'MARS', 'APRIL', 'MAJ', 'JUNI', 'JULI', 'AUGUSTI', 'SEPTEMBER', 'OKTOBER', 'NOVEMBER', 'DECEMBER'][now.astimezone(TZ).month - 1]
-        body += head(mon + ' HITTILLS', NAVY) + kajplan.month_stats(anlop, now)
-    body += head('SENASTE DYGNET', BLUE) + timeline(ev, now)
+        body += head(mon + ' I SIFFROR', NAVY, sub='Från månadens början till i dag') + kajplan.month_stats(anlop, now)
 
     body += ('<div style="margin:20px 0 8px"><a href="%s" style="display:block;background:%s;color:#ffffff;text-decoration:none;text-align:center;'
              'font-weight:bold;font-size:15px;padding:13px;border-radius:6px;font-family:Arial,Helvetica,sans-serif">Öppna kartan och hela listan</a></div>') % (PAGE, NAVY)
