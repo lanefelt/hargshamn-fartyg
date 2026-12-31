@@ -17,6 +17,7 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, os.path.dirname(__file__))
 import logg
 import batlista
+import kajplan
 
 TZ = ZoneInfo('Europe/Stockholm')
 PAGE = 'https://hargshamn.hamnlogg.se/'
@@ -106,6 +107,7 @@ def cap(x):
 
 
 DESTS = {}
+LENS = {}  # mmsi -> längd i meter från Digitraffic
 
 
 def info(mmsi, st=None):
@@ -124,6 +126,8 @@ def info(mmsi, st=None):
         br = (v.get('referencePointC') or 0) + (v.get('referencePointD') or 0)
         if ln and br:
             size = '%d × %d m' % (ln, br)
+        if ln:
+            LENS[str(mmsi)] = ln
         DESTS[str(mmsi)] = v.get('destination') or ''
         if st is None:
             parts[0] = typ(v.get('shipType'))
@@ -623,7 +627,40 @@ def build(now, ships, anlop, coming, lots=None, wx=None, plan=None):
         used.add(pnorm(name))
         return plan_line(c, with_kaj)
 
-    body = sanctions_block() + head('VID KAJ', GREEN, len(quay))
+    # avvikelser, kajbeläggning och månadssiffror
+    byname = {}
+    for m, s in ships.items():
+        byname[(s.get('name') or '').strip().upper()] = m
+    for e_, n_, m_, _ in coming:
+        byname[n_.strip().upper()] = m_
+    for r in anlop or []:
+        if r.get('name') and r.get('mmsi'):
+            byname.setdefault(r['name'].strip().upper(), r['mmsi'])
+    need = {c['name'].strip().upper() for c in lots if c.get('kaj')} | {c['name'].strip().upper() for c in (plan or {}).get('calls', []) if c.get('kaj')} | set(byname)
+    lens = {}
+    for n_ in need:
+        m_ = byname.get(n_)
+        if m_:
+            if str(m_) not in LENS:
+                info(m_)
+            if LENS.get(str(m_)):
+                lens[n_] = LENS[str(m_)]
+    qk = {}
+    for m, s in quay:
+        if s.get('arrival'):
+            ls = lots_for(lots, s['name'])
+            k_ = next((c for c in ls if c['dir'] == 'ut' and c.get('kaj')), None) or next((c for c in reversed(ls) if c['dir'] == 'in' and c.get('kaj')), None)
+            kk = (k_ or {}).get('kaj') or (pidx.get(pnorm(s['name'])) or {}).get('kaj')
+            if kk:
+                qk[s['name'].strip().upper()] = (kk, t(s['arrival']))
+    lotsU = [dict(c, name=c['name'].strip().upper()) for c in lots]
+    planU = {'calls': [dict(c, name=c['name'].strip().upper()) for c in (plan or {}).get('calls', [])]} if plan else None
+    devs = kajplan.deviations(now, [(s['name'].strip().upper(), t(s['arrival'])) for m, s in quay if s.get('arrival')],
+                              [(s['name'].strip().upper(), t(s['anchor_start'])) for m, s in redd], lotsU, planU,
+                              {(s.get('name') or '').strip().upper() for s in ships.values()} | {n_.strip().upper() for _, n_, _, _ in coming}
+                              | {r['name'].strip().upper() for r in (anlop or []) if r.get('name') and r.get('arrival') and t(r['arrival']) > now - timedelta(days=10)})
+    occ = kajplan.occupancy(now, qk, lotsU, planU, lens=lens)
+    body = sanctions_block() + kajplan.dev_block(devs) + head('VID KAJ', GREEN, len(quay))
     for m, s in sorted(quay, key=lambda x: x[1].get('arrival') or ''):
         lab, size = info(m, s.get('shipType'))
         typ_, *rest = lab.split(' · ')
@@ -675,6 +712,7 @@ def build(now, ships, anlop, coming, lots=None, wx=None, plan=None):
         body += empty('Inget fartyg har angett Hargshamn som destination.')
     lt = lots_table(lots, now, pidx, used)
     body += plan_block(plan, now, used)
+    body += head('KAJBELÄGGNING 7 DAGAR', NAVY) + kajplan.gantt_compact(now, occ)
     body += head('LOTSPLAN', BLUE) + lt
     done = lots_done(lots, now)
     if done:
@@ -696,6 +734,9 @@ def build(now, ships, anlop, coming, lots=None, wx=None, plan=None):
             ev.append((t(a['arrival']), 'in', '<b>%s</b> kom till kaj' % a['name']))
         if a.get('anchor_start') and t(a['anchor_start']) >= day:
             ev.append((t(a['anchor_start']), 'redd', '<b>%s</b> la sig på redden' % a['name']))
+    if anlop:
+        mon = ['JANUARI', 'FEBRUARI', 'MARS', 'APRIL', 'MAJ', 'JUNI', 'JULI', 'AUGUSTI', 'SEPTEMBER', 'OKTOBER', 'NOVEMBER', 'DECEMBER'][now.astimezone(TZ).month - 1]
+        body += head(mon + ' HITTILLS', NAVY) + kajplan.month_stats(anlop, now)
     body += head('SENASTE DYGNET', BLUE) + timeline(ev, now)
 
     body += ('<div style="margin:20px 0 8px"><a href="%s" style="display:block;background:%s;color:#ffffff;text-decoration:none;text-align:center;'
