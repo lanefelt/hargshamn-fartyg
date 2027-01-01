@@ -1,7 +1,7 @@
 {
  "calls": [
   {
-   "assigned": false,
+   "assigned": true,
    "dir": "ut",
    "finished": null,
    "from": "5 - Nya Västra kajen - Hargshamn",
@@ -478,5 +478,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2027-01-01T07:30:55Z"
+ "updated": "2027-01-01T14:01:09Z"
 }
