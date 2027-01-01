@@ -1,4 +1,14 @@
 {
- "ships": {},
+ "ships": {
+  "255806245": {
+   "anchor_start": null,
+   "arrival": "2027-01-01T16:18:16Z",
+   "before_log": false,
+   "first_seen": "2027-01-01T16:20:41Z",
+   "imo": 9237022,
+   "name": "LETTLAND",
+   "shipType": 70
+  }
+ },
  "started": "2026-11-24T12:38:47Z"
 }
