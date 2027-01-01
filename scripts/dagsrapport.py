@@ -61,6 +61,44 @@ def nolink(x):
     return x.replace('-', '&#8209;').replace(' ', '&#8288;&nbsp;&#8288;').replace(':', '&#8288;:&#8288;')
 
 
+# telefonernas e-postappar gör datum och klockslag till blå länkar. Sista passet på hela mejlet lägger osynliga
+# tecken (U+200C) mellan siffrorna i alla datum och tider i texten, så att appen inte känner igen dem, och
+# stilen i huvudet neutraliserar det som ändå blir länkar i Apple Mail.
+_MON = r'(?:jan|feb|mar|apr|maj|jun|jul|aug|sep|okt|nov|dec)[a-zåäö]*'
+_RUN = re.compile(r'\d[\d\-\u2011:./]*\d')
+_DM = re.compile(r'(\d{1,2})[ \u00a0](' + _MON + r')', re.I)
+ZW = '\u200c'
+
+
+def _antilink_text(x):
+    x = x.replace('&#8209;', '\u2011').replace('&#8288;', '')
+    x = _DM.sub(lambda m: m.group(1) + ZW + '\u00a0' + ZW + m.group(2), x)
+    return _RUN.sub(lambda m: ZW.join(m.group(0)) if re.search(r'[\-\u2011:./]', m.group(0)) else m.group(0), x)
+
+
+def antilink(html):
+    # bara text mellan taggar, aldrig attribut eller stilar
+    parts = re.split(r'(<[^>]*>)', html)
+    inside = False
+    for i, p in enumerate(parts):
+        if p.startswith('<'):
+            tag = p[1:7].lower()
+            if tag.startswith('style') or tag.startswith('title'):
+                inside = True
+            elif tag.startswith('/style') or tag.startswith('/title'):
+                inside = False
+            continue
+        if not inside and p:
+            parts[i] = _antilink_text(p)
+    return ''.join(parts)
+
+
+HEADFIX = ('<meta name="format-detection" content="telephone=no,date=no,address=no,email=no,url=no">'
+           '<meta name="x-apple-disable-message-reformatting">'
+           '<style>a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important;font-size:inherit!important;'
+           'font-family:inherit!important;font-weight:inherit!important;line-height:inherit!important}</style>')
+
+
 def fmt(s):
     d = t(s)
     return nolink(d.astimezone(TZ).strftime('%y-%m-%d %H:%M')) if d else ''
@@ -773,13 +811,13 @@ def build(now, ships, anlop, coming, lots=None, wx=None, plan=None):
     if pb:
         top += '<tr><td style="background:%s;padding:8px 10px 0">%s</td></tr>' % (BG, pb)
     top += '<tr><td style="background:%s;padding:0 12px 18px;border-radius:0 0 10px 10px;font-family:Arial,Helvetica,sans-serif">%s</td></tr>' % (BG, body)
-    html = ('<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>'
+    html = ('<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' + HEADFIX + '</head>'
             '<body style="margin:0;padding:0;background:#E9EEF3"><table role="presentation" width="100%%" cellspacing="0" cellpadding="0" style="background:#E9EEF3">'
             '<tr><td align="center" style="padding:16px 10px"><table role="presentation" width="100%%" cellspacing="0" cellpadding="0" '
             'style="max-width:600px;font-family:Arial,Helvetica,sans-serif;color:%s">%s</table></td></tr></table></body></html>') % (INK, top)
     text = 'Fartyg i Hargshamn, %s\n%s\nVid kaj: %s\nPå redden: %s\nSe %s' % (
         datum_txt, lede, ', '.join(s['name'] for _, s in quay) or 'inga', ', '.join(s['name'] for _, s in redd) or 'inga', PAGE)
-    return html, text
+    return antilink(html), text
 
 
 def plan_full():
