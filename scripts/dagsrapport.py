@@ -67,12 +67,14 @@ def nolink(x):
 _MON = r'(?:jan|feb|mar|apr|maj|jun|jul|aug|sep|okt|nov|dec)[a-zåäö]*'
 _RUN = re.compile(r'\d[\d\-\u2011:./]*\d')
 _DM = re.compile(r'(\d{1,2})[ \u00a0](' + _MON + r')', re.I)
+_MAIL = re.compile(r'[\w.+-]+@[\w-]+(?:\.[\w-]+)+')
 ZW = '\u200c'
 
 
 def _antilink_text(x):
     x = x.replace('&#8209;', '\u2011').replace('&#8288;', '')
     x = _DM.sub(lambda m: m.group(1) + ZW + '\u00a0' + ZW + m.group(2), x)
+    x = _MAIL.sub(lambda m: m.group(0).replace('@', ZW + '@' + ZW).replace('.', ZW + '.' + ZW), x)
     return _RUN.sub(lambda m: ZW.join(m.group(0)) if re.search(r'[\-\u2011:./]', m.group(0)) else m.group(0), x)
 
 
