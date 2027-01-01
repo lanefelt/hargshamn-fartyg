@@ -608,22 +608,32 @@ def plan_block(plan, now, used=()):
     if plan.get('error'):
         return head('LÄNGRE FRAM ENLIGT BÅTLISTAN', NAVY) + empty('Båtlistan kunde inte läsas i morse (%s). Kontrollera att Björsbos mall inte har ändrats.' % plan['error'])
     today = now.astimezone(TZ).date().isoformat()
-    calls = sorted([c for c in plan['calls'] if c.get('eta') and c['eta'] >= today and pnorm(c['name']) not in used], key=lambda c: c['eta'])
+    # med kommer anlöp med ETA från i dag, och anlöp som har bokade kajdagar framåt även om ETA saknas eller redan passerat,
+    # så att samma fartyg står här som i kajbeläggningen
+    def kommande(c):
+        return (c.get('eta') and c['eta'] >= today) or (c.get('kaj') and c.get('till') and c['till'] >= today)
+    calls = sorted([c for c in plan['calls'] if kommande(c) and pnorm(c['name']) not in used],
+                   key=lambda c: c['eta'] if c.get('eta') and c['eta'] >= today else c.get('fran') or c['till'])
     vd = VD
     out = head('LÄNGRE FRAM ENLIGT BÅTLISTAN', NAVY)
     if not calls:
         return out + empty('Inga fler kommande anlöp i den senaste båtlistan.')
     rows = ''
     for c in calls:
-        d = datetime.strptime(c['eta'], '%Y-%m-%d')
+        if c.get('eta') and c['eta'] >= today:
+            d = datetime.strptime(c['eta'], '%Y-%m-%d')
+            when = 'ETA %s %s' % (vd[d.weekday()], d.strftime('%y-%m-%d'))
+        else:
+            d = datetime.strptime(c.get('fran') or c['till'], '%Y-%m-%d')
+            when = 'Kaj bokad %s %s' % (vd[d.weekday()], d.strftime('%y-%m-%d'))
         kaj = ('Kaj %s %s' % (c['kaj'], c.get('kajnamn') or '')).strip() if c.get('kaj') else 'Kaj ej angiven'
         rows += ('<tr><td style="padding:10px 0;border-bottom:1px solid %s;font-family:Arial,Helvetica,sans-serif">'
                  '<table role="presentation" width="100%%" cellspacing="0" cellpadding="0"><tr>'
                  '<td style="font-size:14px;font-weight:bold;color:%s">%s</td>'
-                 '<td align="right" style="font-size:12px;font-weight:bold;color:%s;white-space:nowrap">ETA %s %s</td></tr></table>'
+                 '<td align="right" style="font-size:12px;font-weight:bold;color:%s;white-space:nowrap">%s</td></tr></table>'
                  '<div style="font-size:12px;color:%s;margin-top:2px">%s</div>%s</td></tr>') % (
-            LINE, NAVY, c['name'], NAVY, vd[d.weekday()], d.strftime('%y-%m-%d'), MUTED,
-            ' · '.join(x for x in (kaj, plan_days(c)) if x), cargo_box(c))
+            LINE, NAVY, c['name'], NAVY, when, MUTED,
+            ' · '.join(x for x in (kaj, plan_days(c), '' if c.get('eta') and c['eta'] >= today else 'ETA saknas i båtlistan' if not c.get('eta') else 'ETA i båtlistan har passerat') if x), cargo_box(c))
     mott = t(plan['received']).astimezone(TZ).strftime('%y-%m-%d %H:%M') if plan.get('received') else ''
     return out + ('<div style="background:#ffffff;border-radius:8px;padding:4px 16px 6px"><table role="presentation" width="100%%" cellspacing="0" cellpadding="0">%s</table>'
                   '%s</div>') % (rows, '')
