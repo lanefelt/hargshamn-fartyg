@@ -22,8 +22,8 @@
    "kaj": 5,
    "kajnamn": "Nya Västra kajen",
    "name": "LETTLAND",
-   "ordered": "2027-01-03T12:15:00Z",
-   "planned": "2027-01-03T12:15:00Z",
+   "ordered": "2027-01-02T18:30:00Z",
+   "planned": "2027-01-02T18:30:00Z",
    "started": null,
    "status": "Bekräftad",
    "to": "S 2,5 M SE fyr Svartklubben"
@@ -492,5 +492,5 @@
   }
  ],
  "source": "https://app.sjofartsverket.se/pilotinfo",
- "updated": "2027-01-02T09:30:57Z"
+ "updated": "2027-01-02T10:30:59Z"
 }
